@@ -936,6 +936,7 @@ if(CFG.stockSheet){
       $('#fcats').innerHTML=CATS.filter(c=>P.some(p=>p.cat===c.id)).map(c=>`<a href="#shop" data-c="${c.id}">${esc(c.name)}</a>`).join('')+VGRP.map(g=>`<a href="#shop" data-c="${g.id}">${esc(g.name)}</a>`).join('')}
     cart=cart.filter(i=>byId(i.id)&&byId(i.id).stock!==0);cart.forEach(i=>{const p=byId(i.id);if(p.stock!=null){const over=inCart(i.id)-p.stock;if(over>0)i.q=Math.max(0,i.q-over)}});cart=cart.filter(i=>i.q>0);
     save();$('#cc').textContent=count();renderGrid();if(document.body.classList.contains('open')&&step==='cart')renderDrawer();
+    {const m=location.hash.match(/^#p=([\w-]+)/);if(m&&document.body.classList.contains('pv')){P.some(x=>x.code.toLowerCase()===m[1].toLowerCase())?openFromHash():closeView()}}
   }).catch(e=>console.warn('Stock sheet load failed',e));
 }
 }
