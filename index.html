@@ -19,6 +19,8 @@
 <meta name="twitter:image" content="https://annamalaiyartex.pages.dev/img/fam-models.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "ANNAMALAIYAAR TEX", "alternateName": "அண்ணாமலையார் டெக்ஸ்", "url": "https://annamalaiyartex.pages.dev/", "logo": "https://annamalaiyartex.pages.dev/img/logo.png", "contactPoint": [{"@type": "ContactPoint", "telephone": "+91-9080690940", "contactType": "customer service", "availableLanguage": ["Tamil", "English"]}], "email": "annamalaiyaar280@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "#15/165-A, Salem Main Road", "addressLocality": "Elampillai, Salem", "postalCode": "637502", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}, "sameAs": ["https://www.instagram.com/annamalaiyaar_tex_a_t_/", "https://www.youtube.com/@annamalaiyaartex", "https://www.facebook.com/share/19yfqiex3F/"], "taxID": "33BCOPG2324J1ZR"}, {"@type": "WebSite", "name": "ANNAMALAIYAAR TEX", "url": "https://annamalaiyartex.pages.dev/", "potentialAction": {"@type": "SearchAction", "target": "https://annamalaiyartex.pages.dev/?q={search_term_string}", "query-input": "required name=search_term_string"}}]}</script>
 <link rel="icon" href="img/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+Tamil:wght@500;700;800&family=Mukta+Malar:wght@400;600;800&display=swap" rel="stylesheet">
@@ -194,6 +196,10 @@ body.pv .totop,body.open .totop{display:none}
 .soc a{width:40px;height:40px;border-radius:50%;display:grid!important;place-items:center;border:1px solid #e9cf8c66;color:var(--gold2)!important;padding:0!important}
 .soc a:hover{background:#ffffff14}
 .soc svg{width:20px;height:20px;fill:currentColor}
+.instb{background:var(--gold,#c9a24a);color:#3e0710;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
+.hapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.hapgrid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block}
+.pinb{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}.pinb b{display:block;margin-bottom:6px;color:var(--mar)}.pinr{display:flex;gap:8px}.pinr input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}.pinr button{padding:9px 16px;border:0;border-radius:10px;background:var(--mar);color:#fff;font:inherit;font-weight:600;cursor:pointer}#pinout{margin-top:8px;font-size:14px}
+.trk input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:6px 0 12px}.trk button{padding:11px 20px;border:0;border-radius:10px;background:#1f8a4c;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .page{padding:30px clamp(20px,4vw,40px) 34px;max-width:760px}
 .page h2{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--mar);margin-bottom:6px}
 .page h3{font-family:'Noto Serif Tamil',serif;color:var(--mar);font-size:18px;margin:20px 0 6px}
@@ -302,7 +308,7 @@ label{display:block;font-weight:600;margin:12px 0 4px}
   <div class="top">
     <a class="brand" href="#top" aria-label="Annamalaiyaar Tex home"><img src="img/logo-banner.png" alt="ANNAMALAIYAAR TEX – அண்ணாமலையார் டெக்ஸ்"></a>
     <div class="hs"><input id="hq" type="search" autocomplete="off" data-i18n-ph="hsearch" aria-label="Search"><div class="sug" id="sug" hidden></div></div>
-    <nav class="nav"><a href="#collections" data-i18n="nav_col"></a><a href="#shop" data-go="all" data-i18n="nav_sar"></a><a href="#shop" data-go="vest" data-i18n="nav_vest"></a><a href="#page=contact" data-pg="contact" data-i18n="nav_contact"></a></nav>
+    <nav class="nav"><a href="#collections" data-i18n="nav_col"></a><a href="#shop" data-go="all" data-i18n="nav_sar"></a><a href="#shop" data-go="vest" data-i18n="nav_vest"></a><a href="#page=track" data-pg="track" data-i18n="trk"></a><a href="#page=contact" data-pg="contact" data-i18n="nav_contact"></a><button class="instb" id="instBtn" hidden data-i18n="install"></button></nav>
     <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
     <label class="langw"><span aria-hidden="true">🌐</span><select id="lang" aria-label="Language"></select></label>
     <button class="wtop" id="openWish" aria-label="Wishlist">♡<span id="wc">0</span></button>
@@ -342,6 +348,16 @@ label{display:block;font-weight:600;margin:12px 0 4px}
   <div class="nagrid" id="nagrid"></div>
 </div></section>
 
+<section class="band" id="recent" hidden><div class="wrap">
+  <div class="shead"><h2 data-i18n="rec_h"></h2><div class="orn">✦</div></div>
+  <div class="nagrid" id="recgrid"></div>
+</div></section>
+
+<section class="band" id="happy" hidden><div class="wrap">
+  <div class="shead"><div class="caps" data-i18n="hap_kick"></div><h2 data-i18n="hap_h"></h2><div class="orn">✦</div></div>
+  <div class="hapgrid" id="hapgrid"></div>
+</div></section>
+
 <section class="band fam" id="family"><div class="wrap">
   <div class="shead"><div class="caps" data-i18n="fam_kick"></div><h2 data-i18n="fam_h"></h2><div class="en" data-i18n="fam_sub"></div><div class="orn">✦</div></div>
   <div class="fgrid">
@@ -378,7 +394,7 @@ label{display:block;font-weight:600;margin:12px 0 4px}
   <div class="cols">
     <div class="fbrand"><img src="img/logo.png" alt="ANNAMALAIYAAR TEX"><p class="ta" data-i18n="h1"></p><p id="faddr"></p><div class="soc" id="soc"></div><div id="fgrp"></div></div>
     <div><h3 data-i18n="shop"></h3><div id="fcats"></div></div>
-    <div><h3 data-i18n="help"></h3><a href="#page=about" data-pg="about" data-i18n="about"></a><a href="#page=shipping" data-pg="shipping" data-i18n="ship"></a><a href="#page=returns" data-pg="returns" data-i18n="ret"></a><a href="#page=privacy" data-pg="privacy" data-i18n="priv"></a><a href="#page=terms" data-pg="terms" data-i18n="terms"></a><a href="#page=contact" data-pg="contact" data-i18n="nav_contact"></a></div>
+    <div><h3 data-i18n="help"></h3><a href="#page=about" data-pg="about" data-i18n="about"></a><a href="#page=shipping" data-pg="shipping" data-i18n="ship"></a><a href="#page=returns" data-pg="returns" data-i18n="ret"></a><a href="#page=privacy" data-pg="privacy" data-i18n="priv"></a><a href="#page=terms" data-pg="terms" data-i18n="terms"></a><a href="#page=track" data-pg="track" data-i18n="trk"></a><a href="#page=contact" data-pg="contact" data-i18n="nav_contact"></a></div>
     <div><h3 data-i18n="nav_contact"></h3><div id="contactInfo"></div></div>
   </div>
   <div class="copy"><span>© 2026 ANNAMALAIYAAR TEX</span><span class="ta" data-i18n="quote"></span></div>
@@ -459,6 +475,18 @@ fam_view:{ta:'பாருங்கள் →',en:'Shop now →',hi:'देख�
 fam_soon:{ta:'விரைவில்',en:'Coming soon',hi:'जल्द आ रहा है',te:'త్వరలో',kn:'ಶೀಘ್ರದಲ್ಲೇ',ml:'ഉടൻ വരുന്നു'},
 ann_pongal:{ta:'🌾 பொங்கல் சிறப்பு — சேலை + வேட்டி + சட்டை இணை உடைத் தொகுப்புகள் வந்துவிட்டன! 🌾',en:'🌾 Pongal Special — new Combo Sets (Saree + Vesti + Shirt) are here! 🌾',hi:'🌾 पोंगल स्पेशल — नए कॉम्बो सेट (साड़ी + वेष्टी + शर्ट) 🌾',te:'🌾 పొంగల్ స్పెషల్ — కొత్త కాంబో సెట్లు (చీర + పంచె + షర్ట్) 🌾',kn:'🌾 ಪೊಂಗಲ್ ವಿಶೇಷ — ಹೊಸ ಕಾಂಬೋ ಸೆಟ್‌ಗಳು (ಸೀರೆ + ಪಂಚೆ + ಶರ್ಟ್) 🌾',ml:'🌾 പൊങ്കൽ സ്പെഷ്യൽ — പുതിയ കോംബോ സെറ്റുകൾ (സാരി + മുണ്ട് + ഷർട്ട്) 🌾'},
 new_kick:{ta:'புதிய வரவு',en:'Just arrived',hi:'नया आगमन',te:'కొత్తగా వచ్చినవి',kn:'ಹೊಸ ಆಗಮನ',ml:'പുതിയ വരവ്'},
+rec_h:{ta:'நீங்கள் பார்த்தவை',en:'Recently viewed',hi:'हाल ही में देखे गए',te:'ఇటీవల చూసినవి',kn:'ಇತ್ತೀಚೆಗೆ ನೋಡಿದವು',ml:'അടുത്തിടെ കണ്ടവ'},
+hap_kick:{ta:'எங்கள் வாடிக்கையாளர்கள்',en:'Our customers',hi:'हमारे ग्राहक',te:'మా కస్టమర్లు',kn:'ನಮ್ಮ ಗ್ರಾಹಕರು',ml:'ഞങ്ങളുടെ ഉപഭോക്താക്കൾ'},
+hap_h:{ta:'மகிழ்ச்சியான வாடிக்கையாளர்கள்',en:'Happy Customers',hi:'खुश ग्राहक',te:'సంతోషంగా ఉన్న కస్టమర్లు',kn:'ಸಂತೋಷದ ಗ್ರಾಹಕರು',ml:'സന്തുഷ്ട ഉപഭോക്താക്കൾ'},
+trk:{ta:'Order நிலை',en:'Track order',hi:'ऑर्डर ट्रैक करें',te:'ఆర్డర్ ట్రాక్',kn:'ಆರ್ಡರ್ ಟ್ರ್ಯಾಕ್',ml:'ഓർഡർ ട്രാക്ക്'},
+install:{ta:'📲 App-ஆக நிறுவு',en:'📲 Install app',hi:'📲 ऐप इंस्टॉल करें',te:'📲 యాప్ ఇన్‌స్టాల్',kn:'📲 ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್',ml:'📲 ആപ്പ് ഇൻസ്റ്റാൾ'},
+pin_h:{ta:'Delivery சரிபார்க்க',en:'Check delivery',hi:'डिलीवरी जांचें',te:'డెలివరీ చెక్ చేయండి',kn:'ಡೆಲಿವರಿ ಪರಿಶೀಲಿಸಿ',ml:'ഡെലിവറി പരിശോധിക്കുക'},
+pin_ph:{ta:'உங்கள் Pincode',en:'Your pincode',hi:'आपका पिनकोड',te:'మీ పిన్‌కోడ్',kn:'ನಿಮ್ಮ ಪಿನ್‌ಕೋಡ್',ml:'നിങ്ങളുടെ പിൻകോഡ്'},
+pin_btn:{ta:'பார்',en:'Check',hi:'जांचें',te:'చూడండి',kn:'ನೋಡಿ',ml:'നോക്കുക'},
+pin_err:{ta:'சரியான 6 இலக்க Pincode கொடுங்கள்.',en:'Please enter a valid 6-digit pincode.',hi:'कृपया सही 6 अंकों का पिनकोड डालें।',te:'సరైన 6 అంకెల పిన్‌కోడ్ ఇవ్వండి.',kn:'ಸರಿಯಾದ 6 ಅಂಕಿಯ ಪಿನ್‌ಕೋಡ್ ನೀಡಿ.',ml:'ശരിയായ 6 അക്ക പിൻകോഡ് നൽകുക.'},
+pin_ok:{ta:'✓ {pin}-க்கு இலவச delivery — payment-க்கு பின் சுமார் {d} நாளில் வந்து சேரும்.',en:'✓ Free delivery to {pin} — reaches you in about {d} days after payment.',hi:'✓ {pin} पर मुफ़्त डिलीवरी — भुगतान के बाद लगभग {d} दिन में पहुँचेगा।',te:'✓ {pin} కి ఉచిత డెలివరీ — చెల్లింపు తర్వాత సుమారు {d} రోజుల్లో చేరుతుంది.',kn:'✓ {pin} ಗೆ ಉಚಿತ ಡೆಲಿವರಿ — ಪಾವತಿಯ ನಂತರ ಸುಮಾರು {d} ದಿನಗಳಲ್ಲಿ ತಲುಪುತ್ತದೆ.',ml:'✓ {pin} ലേക്ക് സൗജന്യ ഡെലിവറി — പണമടച്ച ശേഷം ഏകദേശം {d} ദിവസത്തിനുള്ളിൽ എത്തും.'},
+pongal_cd:{ta:'🌾 பொங்கலுக்கு இன்னும் {n} நாள் — புதிய Combo Sets (சேலை + வேட்டி + சட்டை) வந்துவிட்டன! 🌾',en:'🌾 Pongal in {n} days — new Combo Sets (Saree + Vesti + Shirt) are here! 🌾',hi:'🌾 पोंगल में {n} दिन बाकी — नए कॉम्बो सेट (साड़ी + वेष्टि + शर्ट) आ गए! 🌾',te:'🌾 పొంగల్‌కు {n} రోజులు — కొత్త కాంబో సెట్లు (చీర + పంచె + చొక్కా) వచ్చాయి! 🌾',kn:'🌾 ಪೊಂಗಲ್‌ಗೆ {n} ದಿನ — ಹೊಸ ಕಾಂಬೊ ಸೆಟ್‌ಗಳು (ಸೀರೆ + ಪಂಚೆ + ಶರ್ಟ್) ಬಂದಿವೆ! 🌾',ml:'🌾 പൊങ്കലിന് {n} ദിവസം — പുതിയ കോംബോ സെറ്റുകൾ (സാരി + മുണ്ട് + ഷർട്ട്) എത്തി! 🌾'},
+pongal_day:{ta:'🌾 இனிய பொங்கல் நல்வாழ்த்துகள்! புதிய Combo Sets பாருங்கள் 🌾',en:'🌾 Happy Pongal! See our new Combo Sets 🌾',hi:'🌾 पोंगल की शुभकामनाएँ! नए कॉम्बो सेट देखें 🌾',te:'🌾 పొంగల్ శుభాకాంక్షలు! కొత్త కాంబో సెట్లు చూడండి 🌾',kn:'🌾 ಪೊಂಗಲ್ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು! ಹೊಸ ಕಾಂಬೊ ಸೆಟ್‌ಗಳನ್ನು ನೋಡಿ 🌾',ml:'🌾 പൊങ്കൽ ആശംസകൾ! പുതിയ കോംബോ സെറ്റുകൾ കാണൂ 🌾'},
 new_h:{ta:'புதிய வடிவமைப்புகள்',en:'New Arrivals',hi:'नए डिज़ाइन',te:'కొత్త డిజైన్లు',kn:'ಹೊಸ ವಿನ್ಯಾಸಗಳು',ml:'പുതിയ ഡിസൈനുകൾ'},
 ann:{ta:'✦ சுபமுகூர்த்தப் பட்டுச் சேலை தயாரிப்பாளர் · நேரடி விற்பனை · UPI payment · WhatsApp order உதவி ✦',en:'✦ Makers of auspicious wedding silk sarees · Direct sale · UPI payment · WhatsApp order help ✦',hi:'✦ शुभ मुहूर्त रेशमी साड़ी निर्माता · सीधी बिक्री · UPI भुगतान · WhatsApp ऑर्डर सहायता ✦',te:'✦ శుభముహూర్తపు పట్టు చీరల తయారీదారులు · నేరుగా అమ్మకం · UPI చెల్లింపు · WhatsApp ఆర్డర్ సహాయం ✦',kn:'✦ ಶುಭಮುಹೂರ್ತದ ರೇಷ್ಮೆ ಸೀರೆ ತಯಾರಕರು · ನೇರ ಮಾರಾಟ · UPI ಪಾವತಿ · WhatsApp ಆರ್ಡರ್ ಸಹಾಯ ✦',ml:'✦ ശുഭമുഹൂർത്ത പട്ടുസാരി നിർമ്മാതാക്കൾ · നേരിട്ടുള്ള വിൽപ്പന · UPI പേയ്‌മെന്റ് · WhatsApp ഓർഡർ സഹായം ✦'},
 nav_col:{ta:'தொகுப்புகள்',en:'Collections',hi:'संग्रह',te:'సేకరణలు',kn:'ಸಂಗ್ರಹಗಳು',ml:'ശേഖരങ്ങൾ'},
@@ -651,6 +679,13 @@ let tileData;const mkTiles=()=>tileData=[...CATS.filter(c=>P.some(p=>p.cat===c.i
   {id:'vest',en:'Vesti Shirts',ta:'வேட்டி சட்டைகள்',img:P.find(p=>p.kind==='vesti')?.img,n:P.filter(p=>p.kind==='vesti').length,from:Math.min(...P.filter(p=>p.kind==='vesti').map(p=>p.price))}];mkTiles();
 function renderTiles(){$('#tiles').innerHTML=tileData.map(t=>`<button class="tile" data-c="${t.id}"><img src="${t.img}" alt="${esc(t.en)}" loading="lazy" referrerpolicy="no-referrer"><div class="tin">${LANG==='ta'?`<div class="tta">${esc(t.ta)}</div>`:''}<h3>${esc(t.id==='vest'?T('nav_vest'):t.en)}</h3><div class="tmeta"><span>${t.n} ${T('designs')}</span><span>${LANG==='en'?'From ':''}<b>${rs(t.from)}</b>${LANG==='en'?'':' '+T('from')}</span></div></div></button>`).join('')}
 renderTiles();
+const pinDays=v=>{const a=+v.slice(0,2),b=+v.slice(0,3);if(a>=60&&a<=66)return '3–4';if((a>=50&&a<=59)||(a>=67&&a<=69))return '4–6';if((a>=78&&a<=79)||(a>=17&&a<=19)||b===744)return '7–10';return '5–8'};
+let recent=[];try{recent=JSON.parse(localStorage.getItem('at_recent')||'[]')}catch(e){recent=[]}
+function addRecent(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,12);try{localStorage.setItem('at_recent',JSON.stringify(recent))}catch(e){}renderRecent()}
+function renderRecent(){const L=recent.map(id=>P.find(p=>p.id===id)).filter(Boolean).slice(0,8);$('#recent').hidden=!L.length;$('#recgrid').innerHTML=L.map(p=>`<a class="na" href="#p=${p.code}"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer"><div>${esc(p.code)}<b>${rs(p.price)}</b></div></a>`).join('')}
+/* Happy customers: put photos in img/ as cust-01.jpg, cust-02.jpg ... and list them here */
+const CUST=[];
+function renderHappy(){$('#happy').hidden=!CUST.length;$('#hapgrid').innerHTML=CUST.map(u=>`<img src="${u}" alt="Happy customer" loading="lazy">`).join('')}
 function renderNew(){const c=CATS.find(c=>P.some(p=>p.cat===c.id));if(!c)return;const L=P.filter(p=>p.cat===c.id&&p.stock!==0).sort((a,b)=>b.id.localeCompare(a.id,undefined,{numeric:true})).slice(0,8);$('#nagrid').innerHTML=L.map(p=>`<a class="na" href="#p=${p.code}"><span class="nb">NEW</span><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"><div>${esc(p.code)}<b>${rs(p.price)}</b></div></a>`).join('')}
 renderNew();
 $('#tiles').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){$('#q').value='';setCat(b.dataset.c);$('#shop').scrollIntoView()}});
@@ -719,6 +754,7 @@ function openView(id){
     <div class="vi"><div class="vlabel">${esc(colName)} ✦ ANNAMALAIYAAR TEX</div><div class="vrow"><span class="code">Code: ${esc(p.code)}</span>${isHot(p)?'<span class="hotb" style="position:static">🔥 Hot</span>':''}${offOf(p)?`<span class="offb" style="position:static">−${offOf(p)}%</span>`:''}</div><h2>${esc(p.name)}</h2>${LANG==='ta'?`<div class="ta">${esc(p.ta)}</div>`:''}
     <div class="vrow"><button class="lbtn" id="vwish" data-id="${p.id}" aria-pressed="${isWish(p.id)}">${isWish(p.id)?T('wish_saved'):T('wish_save')}</button><button class="lbtn" id="vshare">↗ ${T('share')}</button></div>
     ${priceHTML(p)}${stockLine}
+    <div class="pinb"><b>🚚 ${T('pin_h')}</b><div class="pinr"><input id="pin" inputmode="numeric" maxlength="6" placeholder="${T('pin_ph')}" value="${esc(cust.pin||'')}"><button id="pinbtn">${T('pin_btn')}</button></div><div id="pinout"></div></div>
     ${needsSize(p)?`<div>${p.cat==='combo'?'Shirt size:':'Size:'}</div><div class="sz" id="vsz">${SIZES.map(z=>`<button data-z="${z}" aria-pressed="false">${z}</button>`).join('')}</div><div class="err" id="vse"></div>`:''}
     <div class="qty">${T('qty')} <button id="vm" aria-label="Decrease">−</button><b id="vqn">1</b><button id="vp" aria-label="Increase">+</button></div>
     <button class="big" id="vadd"${p.stock===0?' disabled':''}>${T('add')}</button>${p.stock===0?`<a class="big alt" href="${waAsk(p)}" target="_blank" rel="noopener">${T('ask_wa')}</a>`:`<button class="big alt" id="vbuy">${T('buy')}</button>`}
@@ -742,6 +778,8 @@ function openView(id){
   $('#vshare').onclick=async()=>{const url=location.origin+location.pathname+'#p='+p.code;try{if(navigator.share)await navigator.share({title:p.name,text:`${p.name} – ${p.code} – ${rs(p.price)}`,url});else{await navigator.clipboard.writeText(url);$('#vshare').textContent=T('link_copied');toast(T('link_copied'))}}catch(e){}};
   document.body.classList.add('pv');
   $('#vclose').onclick=closeView;
+  {const chk=()=>{const v=$('#pin').value.trim();$('#pinout').textContent=/^[1-9]\d{5}$/.test(v)?T('pin_ok').replace('{pin}',v).replace('{d}',pinDays(v)):T('pin_err');if(/^[1-9]\d{5}$/.test(v)){cust.pin=v;try{localStorage.setItem('at_pin',v)}catch(e){}}};$('#pinbtn').onclick=chk;$('#pin').onkeydown=e=>{if(e.key==='Enter')chk()};if($('#pin').value)chk()}
+  addRecent(p.id);
   $('#vm').onclick=()=>{vq=Math.max(1,vq-1);$('#vqn').textContent=vq};
   $('#vp').onclick=()=>{if(vq<left(id))vq++;$('#vqn').textContent=vq};
   const needSize=()=>{if(needsSize(p)&&!vs){$('#vse').textContent=T('size_err');$('#vsz').scrollIntoView({block:'center'});return true}return false};
@@ -836,7 +874,7 @@ function applyLang(){
   if(!document.body.classList.contains('open'))$('#dt').textContent=T('your_cart');
   const ci2=[CFG.phone&&`Phone: ${esc(CFG.phone)}`,CFG.email&&`Email: ${esc(CFG.email)}`,...[CFG.whatsapp,CFG.whatsapp2].filter(Boolean).map(n=>`<a href="https://wa.me/${esc(n)}">WhatsApp: ${esc(n.slice(2))}</a>`)].filter(Boolean);
   $('#contactInfo').innerHTML=ci2.length?ci2.join('<br>'):T('contact_soon');
-  try{$('#annt').textContent=T(ANNS[annI])}catch(e){}
+  try{$('#annt').textContent=annTxt(ANNS[annI])}catch(e){}
   try{$('#fgrp').innerHTML=grpBtn()}catch(e){}
   renderCats();renderTiles();renderGrid();
   if(document.body.classList.contains('open'))renderDrawer();
@@ -846,16 +884,18 @@ $('#lang').addEventListener('change',e=>{LANG=e.target.value;try{localStorage.se
 applyLang();
 $('#wc').textContent=wish.length;$('#openWish').onclick=openWish;
 /* rotating announcement */
+const PONGAL=Date.UTC(2027,0,14,18,30);/* 15 Jan 2027 00:00 IST */
+const annTxt=k=>{if(k!=='ann_pongal')return T(k);const n=Math.ceil((PONGAL-Date.now())/864e5);return n>0?T('pongal_cd').replace('{n}',n):n>-4?T('pongal_day'):T(k)};
 const ANNS=['ann_pongal','ann','ann5','ann2','ann4','ann3'];let annI=0;
-const showAnn=d=>{annI=(annI+d+ANNS.length)%ANNS.length;const t=$('#annt');t.style.opacity=0;setTimeout(()=>{t.textContent=T(ANNS[annI]);t.style.opacity=1},200)};
+const showAnn=d=>{annI=(annI+d+ANNS.length)%ANNS.length;const t=$('#annt');t.style.opacity=0;setTimeout(()=>{t.textContent=annTxt(ANNS[annI]);t.style.opacity=1},200)};
 
 /* ☰ mobile menu */
 {const mb=$('#menuBtn'),nv=document.querySelector('.nav');mb.onclick=e=>{e.stopPropagation();const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰'};
  document.addEventListener('click',e=>{if(nv.classList.contains('open')&&(e.target.closest('.nav a')||!e.target.closest('.nav'))){nv.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='☰'}})}
 /* Pongal banner → combo collection */
-$('#annt').textContent=T(ANNS[annI]);
+$('#annt').textContent=annTxt(ANNS[annI]);
 $('#annt').style.cursor='pointer';$('#annt').addEventListener('click',()=>{if(ANNS[annI]==='ann_pongal'&&CATS.some(c=>c.id==='combo')){$('#q').value='';setCat('combo');$('#shop').scrollIntoView()}});
-$('#annt').textContent=T(ANNS[annI]);$('#annp').onclick=()=>{showAnn(-1);restartAnn()};$('#annn').onclick=()=>{showAnn(1);restartAnn()};
+$('#annt').textContent=annTxt(ANNS[annI]);$('#annp').onclick=()=>{showAnn(-1);restartAnn()};$('#annn').onclick=()=>{showAnn(1);restartAnn()};
 let annTimer;const restartAnn=()=>{clearInterval(annTimer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)annTimer=setInterval(()=>showAnn(1),5000)};restartAnn();
 /* back to top */
 window.addEventListener('scroll',()=>$('#totop').classList.toggle('on',scrollY>700),{passive:true});
@@ -887,6 +927,10 @@ const socHTML=()=>[CFG.instagram&&`<a href="${CFG.instagram}" target="_blank" re
 const grpBtn=()=>CFG.waGroup?`<a class="grp" href="${CFG.waGroup}" target="_blank" rel="noopener">${ICON.wa}<span>${T('join_grp')}</span></a>`:'';
 const waL=n=>`<a href="https://wa.me/${n}" target="_blank" rel="noopener">+${n.slice(0,2)} ${n.slice(2)}</a>`;
 const PAGES={
+track:{en:()=>`<h2>${T('trk')}</h2><p>Enter your Order ID (it starts with <b>AT</b>, you got it when you placed the order) and your mobile number. We will reply on WhatsApp with your parcel status and tracking number.</p>
+<form class="trk" id="trkf"><label>Order ID<input id="trkid" required placeholder="AT1234567" autocomplete="off"></label><label>Mobile number<input id="trkph" required inputmode="tel" placeholder="10-digit mobile"></label><button type="submit">✆ Ask on WhatsApp</button></form>`,
+ta:()=>`<h2>Order நிலை</h2><p>உங்கள் Order ID (<b>AT</b> என்று தொடங்கும், order செய்தபோது கிடைத்தது) மற்றும் mobile எண் கொடுங்கள். உங்கள் parcel நிலை மற்றும் tracking எண்ணை WhatsApp-ல் அனுப்புவோம்.</p>
+<form class="trk" id="trkf"><label>Order ID<input id="trkid" required placeholder="AT1234567" autocomplete="off"></label><label>Mobile எண்<input id="trkph" required inputmode="tel" placeholder="10 இலக்க mobile"></label><button type="submit">✆ WhatsApp-ல் கேளுங்கள்</button></form>`},
 about:{en:()=>`<h2>About ANNAMALAIYAAR TEX</h2>
 <p>ANNAMALAIYAAR TEX is a saree house from Elampillai, Salem — the home of Elampillai silk. We make and sell wedding and festive silk sarees directly to you, with no middlemen.</p>
 <ul><li>Exclusive Elampillai silk sarees</li><li>Wholesale price, premium quality</li><li>Every saree has its own code — just tell us the code to order</li><li>Free shipping all over India, order help on WhatsApp</li></ul>
@@ -928,12 +972,19 @@ function openPage(k){const pg=PAGES[k];if(!pg)return;
   $('#view').innerHTML=`<button class="x vx" id="vclose" aria-label="Close">×</button><div class="page">${(pg[LANG]||pg.en)()}</div>`;
   $('#vclose').onclick=closeView;document.body.classList.add('pv');$('#view').scrollTop=0;
   try{history.replaceState(null,'','#page='+k)}catch(e){}}
+document.addEventListener('submit',e=>{if(e.target.id!=='trkf')return;e.preventDefault();const id=$('#trkid').value.trim().toUpperCase(),ph=$('#trkph').value.trim();window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, please share the status of my order.\nOrder ID: ${id}\nMobile: ${ph}`)}`,'_blank','noopener')});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pg]');if(a){e.preventDefault();openPage(a.dataset.pg)}});
 $('#soc').innerHTML=socHTML();$('#fgrp').innerHTML=grpBtn();$('#faddr').textContent=CFG.address;
 
 openFromHash();window.addEventListener('hashchange',openFromHash);
 {const q0=new URLSearchParams(location.search).get('q');if(q0){$('#hq').value=q0;showAll(q0)}}
 
+try{const sp=localStorage.getItem('at_pin');if(sp&&!cust.pin)cust.pin=sp}catch(e){}
+renderRecent();renderHappy();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
+$('#instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').hidden=true};
+addEventListener('appinstalled',()=>{$('#instBtn').hidden=true});
 window.__AT={P,CATS,FILTERS,byId,get tiles(){return tileData}};
 /* Google Sheet-லிருந்து stock / விலை */
 function parseCSV(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
@@ -958,7 +1009,7 @@ if(CFG.stockSheet){
       mkTiles();renderTiles();renderCats();
       $('#fcats').innerHTML=CATS.filter(c=>P.some(p=>p.cat===c.id)).map(c=>`<a href="#shop" data-c="${c.id}">${esc(c.name)}</a>`).join('')+VGRP.map(g=>`<a href="#shop" data-c="${g.id}">${esc(g.name)}</a>`).join('')}
     cart=cart.filter(i=>byId(i.id)&&byId(i.id).stock!==0);cart.forEach(i=>{const p=byId(i.id);if(p.stock!=null){const over=inCart(i.id)-p.stock;if(over>0)i.q=Math.max(0,i.q-over)}});cart=cart.filter(i=>i.q>0);
-    save();$('#cc').textContent=count();renderGrid();renderNew();if(document.body.classList.contains('open')&&step==='cart')renderDrawer();
+    save();$('#cc').textContent=count();renderGrid();renderNew();renderRecent();if(document.body.classList.contains('open')&&step==='cart')renderDrawer();
     {const m=location.hash.match(/^#p=([\w-]+)/);if(m&&document.body.classList.contains('pv')){P.some(x=>x.code.toLowerCase()===m[1].toLowerCase())?openFromHash():closeView()}}
   }).catch(e=>console.warn('Stock sheet load failed',e));
 }
