@@ -572,6 +572,7 @@ const CFG = {
 const OLDIMG = 'https://6b0ed5b00f399b420879b8cc--annamalaiyartex.netlify.app/';
 /* ======= விலை பட்டியல் (₹) — விலை மாற்ற இங்கே மட்டும் மாற்றவும் ======= */
 const CATS = [
+  {id:'combo',     name:'Combo Set (Saree + Vesti + Shirt)', ta:'இணை உடைத் தொகுப்பு (சேலை + வேட்டி + சட்டை)', price:1625, n:11, local:true},
   {id:'banarasi',  name:'Banarasi Saree', ta:'காசிப் பட்டுச் சேலை', price:825, n:2, local:true},
   {id:'kubera',    name:'Kubera Pattu Saree', ta:'குபேரப் பட்டுச் சேலை', price:765, n:6, local:true},
   {id:'digital',   name:'Digital Print Saree', ta:'எண்ணியல் அச்சுச் சேலை', price:765, n:62, local:true},
@@ -612,7 +613,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
 /* ======= சேலை Code — ஒவ்வொரு collection-க்கும் ஒரு சுருக்கம் ======= */
-const CODE={digital:'DPS',tissuewed:'TWS',vairaoosisoft:'VSS',vairaoosi:'VOS',ruthratcham:'RTC',kollam:'KLM',poontamil:'PTM',narayana:'NRC',kubera:'KPS',banarasi:'BNS',premium:'PSS',jimiki:'JMK',softsilk:'SFS',newcol:'NEW',rust:'RST',cf1:'CF1',cf2:'CF2',ch1:'CH1',ch2:'CH2',wf:'WFS',wh:'WHS',tf:'TFS'};
+const CODE={digital:'DPS',tissuewed:'TWS',vairaoosisoft:'VSS',vairaoosi:'VOS',ruthratcham:'RTC',kollam:'KLM',poontamil:'PTM',narayana:'NRC',kubera:'KPS',banarasi:'BNS',combo:'CMB',premium:'PSS',jimiki:'JMK',softsilk:'SFS',newcol:'NEW',rust:'RST',cf1:'CF1',cf2:'CF2',ch1:'CH1',ch2:'CH2',wf:'WFS',wh:'WHS',tf:'TFS'};
 const P=[];CATS.forEach(c=>{for(let i=1;i<=c.n;i++){const k=String(i).padStart(2,'0'),img=(c.local?'':OLDIMG)+'img/'+c.id+'-'+k+'.jpg';P.push({id:c.id+'-'+k,code:'AT-'+(CODE[c.id]||c.id.toUpperCase())+'-'+k,cat:c.id,kind:'saree',tag:c.name.split(' ')[0],name:((c.names&&c.names[i])||c.name)+' – Design '+k,ta:(c.tas&&c.tas[i])||c.ta,price:(c.prices&&c.prices[i])||c.price,img,imgs:[img]})}});
 const VN={};VDATA.forEach(([cid,col,ids])=>{const c=VCATS.find(x=>x.id===cid);if(!c||!ids.length)return;VN[cid]=(VN[cid]||0)+1;const vcode='AT-'+(CODE[cid]||cid.toUpperCase())+'-'+String(VN[cid]).padStart(2,'0');
   const colour=col.replace(/ Tissue$/,''),slug=(colour||'white').toLowerCase().replace(/[^a-z0-9]+/g,'-');
