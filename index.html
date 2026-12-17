@@ -196,6 +196,12 @@ body.pv .totop,body.open .totop{display:none}
 .soc a{width:40px;height:40px;border-radius:50%;display:grid!important;place-items:center;border:1px solid #e9cf8c66;color:var(--gold2)!important;padding:0!important}
 .soc a:hover{background:#ffffff14}
 .soc svg{width:20px;height:20px;fill:currentColor}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px}.pchips b{font-size:14px;color:var(--mut);margin-right:4px}.pchips button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.pchips button[aria-pressed=true]{background:var(--mar);color:#fff;border-color:var(--mar)}
+.muhrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.md{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.md b{display:block;font-size:28px;color:var(--mar);font-family:'Cormorant Garamond',serif}.md span{font-size:13px;color:var(--mut)}
+.mcal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.mcal div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--ivory)}.mcal h4{margin:0 0 4px;color:var(--mar)}
+.sgt{width:100%;border-collapse:collapse;margin:8px 0}.sgt td,.sgt th{border:1px solid var(--line);padding:7px 10px;text-align:center}.sgt th{background:var(--ivory)}
+.sgl{background:none;border:0;color:var(--mar);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:4px 0}
+.notify{display:block;width:100%;padding:13px;border:2px solid var(--mar);background:#fff;color:var(--mar);border-radius:12px;font:inherit;font-weight:700;text-align:center;text-decoration:none;margin-top:8px}
 .instb{background:var(--gold,#c9a24a);color:#3e0710;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
 .hapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.hapgrid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block}
 .pinb{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}.pinb b{display:block;margin-bottom:6px;color:var(--mar)}.pinr{display:flex;gap:8px}.pinr input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}.pinr button{padding:9px 16px;border:0;border-radius:10px;background:var(--mar);color:#fff;font:inherit;font-weight:600;cursor:pointer}#pinout{margin-top:8px;font-size:14px}
@@ -308,7 +314,7 @@ label{display:block;font-weight:600;margin:12px 0 4px}
   <div class="top">
     <a class="brand" href="#top" aria-label="Annamalaiyaar Tex home"><img src="img/logo-banner.png" alt="ANNAMALAIYAAR TEX – அண்ணாமலையார் டெக்ஸ்"></a>
     <div class="hs"><input id="hq" type="search" autocomplete="off" data-i18n-ph="hsearch" aria-label="Search"><div class="sug" id="sug" hidden></div></div>
-    <nav class="nav"><a href="#collections" data-i18n="nav_col"></a><a href="#shop" data-go="all" data-i18n="nav_sar"></a><a href="#shop" data-go="vest" data-i18n="nav_vest"></a><a href="#page=track" data-pg="track" data-i18n="trk"></a><a href="#page=contact" data-pg="contact" data-i18n="nav_contact"></a><button class="instb" id="instBtn" hidden data-i18n="install"></button></nav>
+    <nav class="nav"><a href="#collections" data-i18n="nav_col"></a><a href="#shop" data-go="all" data-i18n="nav_sar"></a><a href="#shop" data-go="vest" data-i18n="nav_vest"></a><a href="#page=wholesale" data-pg="wholesale" data-i18n="whl"></a><a href="#page=track" data-pg="track" data-i18n="trk"></a><a href="#page=contact" data-pg="contact" data-i18n="nav_contact"></a><button class="instb" id="instBtn" hidden data-i18n="install"></button></nav>
     <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
     <label class="langw"><span aria-hidden="true">🌐</span><select id="lang" aria-label="Language"></select></label>
     <button class="wtop" id="openWish" aria-label="Wishlist">♡<span id="wc">0</span></button>
@@ -348,6 +354,12 @@ label{display:block;font-weight:600;margin:12px 0 4px}
   <div class="nagrid" id="nagrid"></div>
 </div></section>
 
+<section class="band muh" id="muh"><div class="wrap">
+  <div class="shead"><div class="caps" data-i18n="muh_kick"></div><h2 data-i18n="muh_h"></h2><div class="orn">✦</div></div>
+  <div class="muhrow" id="muhrow"></div>
+  <p style="text-align:center;margin-top:14px"><a class="lbtn" href="#page=muhurtham" data-pg="muhurtham" data-i18n="muh_all" style="text-decoration:none;display:inline-block"></a></p>
+</div></section>
+
 <section class="band" id="recent" hidden><div class="wrap">
   <div class="shead"><h2 data-i18n="rec_h"></h2><div class="orn">✦</div></div>
   <div class="nagrid" id="recgrid"></div>
@@ -381,11 +393,12 @@ label{display:block;font-weight:600;margin:12px 0 4px}
   <div class="bar">
     <span id="count"></span>
     <input id="q" type="search" data-i18n-ph="search" aria-label="Search">
-    <select id="pf" aria-label="Price"><option value="" data-i18n="pr_all"></option><option value="0-500" data-i18n="pr_500"></option><option value="500-1000" data-i18n="pr_1000"></option><option value="1000-2000" data-i18n="pr_2000"></option><option value="2000-99999" data-i18n="pr_up"></option></select>
+    <select id="pf" aria-label="Price"><option value="" data-i18n="pr_all"></option><option value="0-1000" data-i18n="pr_u1k"></option><option value="1000-1500" data-i18n="pr_1k"></option><option value="1500-2000" data-i18n="pr_15k"></option><option value="2000-99999" data-i18n="pr_up"></option></select>
     <select id="sort" aria-label="Sort by">
       <option value="f" data-i18n="sort_f"></option><option value="lh" data-i18n="sort_lh"></option><option value="hl" data-i18n="sort_hl"></option><option value="az" data-i18n="sort_az"></option><option value="za" data-i18n="sort_za"></option>
     </select>
   </div>
+  <div class="pchips" id="pchips"><b data-i18n="budget"></b><button data-pr="0-1000" data-i18n="pr_u1k"></button><button data-pr="1000-1500" data-i18n="pr_1k"></button><button data-pr="1500-2000" data-i18n="pr_15k"></button><button data-pr="2000-99999" data-i18n="pr_up"></button></div>
   <div class="grid" id="grid"></div>
   <button class="more" id="more" hidden data-i18n="more"></button>
 </div></section>
@@ -394,7 +407,7 @@ label{display:block;font-weight:600;margin:12px 0 4px}
   <div class="cols">
     <div class="fbrand"><img src="img/logo.png" alt="ANNAMALAIYAAR TEX"><p class="ta" data-i18n="h1"></p><p id="faddr"></p><div class="soc" id="soc"></div><div id="fgrp"></div></div>
     <div><h3 data-i18n="shop"></h3><div id="fcats"></div></div>
-    <div><h3 data-i18n="help"></h3><a href="#page=about" data-pg="about" data-i18n="about"></a><a href="#page=shipping" data-pg="shipping" data-i18n="ship"></a><a href="#page=returns" data-pg="returns" data-i18n="ret"></a><a href="#page=privacy" data-pg="privacy" data-i18n="priv"></a><a href="#page=terms" data-pg="terms" data-i18n="terms"></a><a href="#page=track" data-pg="track" data-i18n="trk"></a><a href="#page=contact" data-pg="contact" data-i18n="nav_contact"></a></div>
+    <div><h3 data-i18n="help"></h3><a href="#page=about" data-pg="about" data-i18n="about"></a><a href="#page=shipping" data-pg="shipping" data-i18n="ship"></a><a href="#page=returns" data-pg="returns" data-i18n="ret"></a><a href="#page=privacy" data-pg="privacy" data-i18n="priv"></a><a href="#page=terms" data-pg="terms" data-i18n="terms"></a><a href="#page=wholesale" data-pg="wholesale" data-i18n="whl"></a><a href="#page=muhurtham" data-pg="muhurtham" data-i18n="muh_h"></a><a href="#page=sizeguide" data-pg="sizeguide" data-i18n="sg"></a><a href="#page=track" data-pg="track" data-i18n="trk"></a><a href="#page=contact" data-pg="contact" data-i18n="nav_contact"></a></div>
     <div><h3 data-i18n="nav_contact"></h3><div id="contactInfo"></div></div>
   </div>
   <div class="copy"><span>© 2026 ANNAMALAIYAAR TEX</span><span class="ta" data-i18n="quote"></span></div>
@@ -475,6 +488,16 @@ fam_view:{ta:'பாருங்கள் →',en:'Shop now →',hi:'देख�
 fam_soon:{ta:'விரைவில்',en:'Coming soon',hi:'जल्द आ रहा है',te:'త్వరలో',kn:'ಶೀಘ್ರದಲ್ಲೇ',ml:'ഉടൻ വരുന്നു'},
 ann_pongal:{ta:'🌾 பொங்கல் சிறப்பு — சேலை + வேட்டி + சட்டை இணை உடைத் தொகுப்புகள் வந்துவிட்டன! 🌾',en:'🌾 Pongal Special — new Combo Sets (Saree + Vesti + Shirt) are here! 🌾',hi:'🌾 पोंगल स्पेशल — नए कॉम्बो सेट (साड़ी + वेष्टी + शर्ट) 🌾',te:'🌾 పొంగల్ స్పెషల్ — కొత్త కాంబో సెట్లు (చీర + పంచె + షర్ట్) 🌾',kn:'🌾 ಪೊಂಗಲ್ ವಿಶೇಷ — ಹೊಸ ಕಾಂಬೋ ಸೆಟ್‌ಗಳು (ಸೀರೆ + ಪಂಚೆ + ಶರ್ಟ್) 🌾',ml:'🌾 പൊങ്കൽ സ്പെഷ്യൽ — പുതിയ കോംബോ സെറ്റുകൾ (സാരി + മുണ്ട് + ഷർട്ട്) 🌾'},
 new_kick:{ta:'புதிய வரவு',en:'Just arrived',hi:'नया आगमन',te:'కొత్తగా వచ్చినవి',kn:'ಹೊಸ ಆಗಮನ',ml:'പുതിയ വരവ്'},
+budget:{ta:'உங்கள் பட்ஜெட்:',en:'Your budget:',hi:'आपका बजट:',te:'మీ బడ్జెట్:',kn:'ನಿಮ್ಮ ಬಜೆಟ್:',ml:'നിങ്ങളുടെ ബജറ്റ്:'},
+pr_u1k:{ta:'₹1,000-க்குள்',en:'Under ₹1,000',hi:'₹1,000 से कम',te:'₹1,000 లోపు',kn:'₹1,000 ಒಳಗೆ',ml:'₹1,000-ൽ താഴെ'},
+pr_1k:{ta:'₹1,000 – ₹1,500',en:'₹1,000 – ₹1,500',hi:'₹1,000 – ₹1,500',te:'₹1,000 – ₹1,500',kn:'₹1,000 – ₹1,500',ml:'₹1,000 – ₹1,500'},
+pr_15k:{ta:'₹1,500 – ₹2,000',en:'₹1,500 – ₹2,000',hi:'₹1,500 – ₹2,000',te:'₹1,500 – ₹2,000',kn:'₹1,500 – ₹2,000',ml:'₹1,500 – ₹2,000'},
+whl:{ta:'மொத்த விற்பனை',en:'Wholesale',hi:'थोक',te:'హోల్‌సేల్',kn:'ಸಗಟು',ml:'മൊത്തവ്യാപാരം'},
+sg:{ta:'அளவு வழிகாட்டி',en:'Size guide',hi:'साइज़ गाइड',te:'సైజ్ గైడ్',kn:'ಸೈಜ್ ಗೈಡ್',ml:'സൈസ് ഗൈഡ്'},
+notify:{ta:'🔔 Stock வந்ததும் சொல்லுங்கள்',en:'🔔 Notify me when back in stock',hi:'🔔 स्टॉक आने पर बताएं',te:'🔔 స్టాక్ వచ్చినప్పుడు చెప్పండి',kn:'🔔 ಸ್ಟಾಕ್ ಬಂದಾಗ ತಿಳಿಸಿ',ml:'🔔 സ്റ്റോക്ക് വന്നാൽ അറിയിക്കുക'},
+muh_kick:{ta:'திருமண நாள் திட்டமிடுங்கள்',en:'Plan your wedding',hi:'शादी की योजना',te:'పెళ్లి ప్లాన్',kn:'ಮದುವೆ ಯೋಜನೆ',ml:'വിവാഹം പ്ലാൻ ചെയ്യൂ'},
+muh_h:{ta:'முகூர்த்த நாட்கள் 2027',en:'Muhurtham Dates 2027',hi:'मुहूर्त तिथियाँ 2027',te:'ముహూర్తం తేదీలు 2027',kn:'ಮುಹೂರ್ತ ದಿನಾಂಕಗಳು 2027',ml:'മുഹൂർത്ത തീയതികൾ 2027'},
+muh_all:{ta:'எல்லா நாட்களும் பார்க்க →',en:'See all 2027 dates →',hi:'सभी तिथियाँ देखें →',te:'అన్ని తేదీలు చూడండి →',kn:'ಎಲ್ಲಾ ದಿನಾಂಕಗಳು →',ml:'എല്ലാ തീയതികളും →'},
 rec_h:{ta:'நீங்கள் பார்த்தவை',en:'Recently viewed',hi:'हाल ही में देखे गए',te:'ఇటీవల చూసినవి',kn:'ಇತ್ತೀಚೆಗೆ ನೋಡಿದವು',ml:'അടുത്തിടെ കണ്ടവ'},
 hap_kick:{ta:'எங்கள் வாடிக்கையாளர்கள்',en:'Our customers',hi:'हमारे ग्राहक',te:'మా కస్టమర్లు',kn:'ನಮ್ಮ ಗ್ರಾಹಕರು',ml:'ഞങ്ങളുടെ ഉപഭോക്താക്കൾ'},
 hap_h:{ta:'மகிழ்ச்சியான வாடிக்கையாளர்கள்',en:'Happy Customers',hi:'खुश ग्राहक',te:'సంతోషంగా ఉన్న కస్టమర్లు',kn:'ಸಂತೋಷದ ಗ್ರಾಹಕರು',ml:'സന്തുഷ്ട ഉപഭോക്താക്കൾ'},
@@ -679,6 +702,11 @@ let tileData;const mkTiles=()=>tileData=[...CATS.filter(c=>P.some(p=>p.cat===c.i
   {id:'vest',en:'Vesti Shirts',ta:'வேட்டி சட்டைகள்',img:P.find(p=>p.kind==='vesti')?.img,n:P.filter(p=>p.kind==='vesti').length,from:Math.min(...P.filter(p=>p.kind==='vesti').map(p=>p.price))}];mkTiles();
 function renderTiles(){$('#tiles').innerHTML=tileData.map(t=>`<button class="tile" data-c="${t.id}"><img src="${t.img}" alt="${esc(t.en)}" loading="lazy" referrerpolicy="no-referrer"><div class="tin">${LANG==='ta'?`<div class="tta">${esc(t.ta)}</div>`:''}<h3>${esc(t.id==='vest'?T('nav_vest'):t.en)}</h3><div class="tmeta"><span>${t.n} ${T('designs')}</span><span>${LANG==='en'?'From ':''}<b>${rs(t.from)}</b>${LANG==='en'?'':' '+T('from')}</span></div></div></button>`).join('')}
 renderTiles();
+/* Tamil marriage muhurtham dates 2027 (month: days). Source: hindu-blog.com list; ask customers to confirm with their priest. */
+const MUH={1:[20,28,29],2:[1,5,8,11,12,18,25,26],3:[4,10,11,12,15,18,24,25],4:[4,8,11,12,18,23,26],5:[9,12,16,17,19,26,27],6:[6,7,10,13,14,17,24,25],7:[5,8,9,14,25,30],8:[1,4,6,8,11,13,15,16,20,23,27,29],9:[3,5,12,13,17,19,22],10:[1,4,10,11,14,20,22,27],11:[1,8,10,12,18,25],12:[2,9,10,16]};
+const muhList=()=>Object.entries(MUH).flatMap(([m,ds])=>ds.map(d=>new Date(2027,m-1,d)));
+const fmtD=(d,o)=>d.toLocaleDateString(LANG==='en'?'en-IN':LANG+'-IN',o);
+function renderMuh(){const t=new Date();t.setHours(0,0,0,0);const L=muhList().filter(d=>d>=t).slice(0,6);$('#muh').hidden=!L.length;$('#muhrow').innerHTML=L.map(d=>`<div class="md"><b>${d.getDate()}</b><span>${fmtD(d,{month:'short',year:'numeric'})}<br>${fmtD(d,{weekday:'long'})}</span></div>`).join('')}
 const pinDays=v=>{const a=+v.slice(0,2),b=+v.slice(0,3);if(a>=60&&a<=66)return '3–4';if((a>=50&&a<=59)||(a>=67&&a<=69))return '4–6';if((a>=78&&a<=79)||(a>=17&&a<=19)||b===744)return '7–10';return '5–8'};
 let recent=[];try{recent=JSON.parse(localStorage.getItem('at_recent')||'[]')}catch(e){recent=[]}
 function addRecent(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,12);try{localStorage.setItem('at_recent',JSON.stringify(recent))}catch(e){}renderRecent()}
@@ -717,7 +745,9 @@ function setCat(c){cat=c;shown=24;for(const b of $('#cats').children)b.setAttrib
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value='';$('#hq').value='';setCat(b.dataset.c);$('#shop').scrollIntoView()}});
 $('#fcats').addEventListener('click',e=>{const a=e.target.closest('a');if(a)setCat(a.dataset.c)});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('#q').value='';setCat(g.dataset.go)}});
-$('#q').addEventListener('input',()=>{shown=24;renderGrid()});$('#sort').addEventListener('change',renderGrid);$('#pf').addEventListener('change',()=>{shown=24;renderGrid()});
+$('#q').addEventListener('input',()=>{shown=24;renderGrid()});$('#sort').addEventListener('change',renderGrid);$('#pf').addEventListener('change',()=>{shown=24;syncChips();renderGrid()});
+const syncChips=()=>{for(const b of $('#pchips').querySelectorAll('[data-pr]'))b.setAttribute('aria-pressed',b.dataset.pr===$('#pf').value)};syncChips();
+$('#pchips').onclick=e=>{const b=e.target.closest('[data-pr]');if(!b)return;$('#pf').value=$('#pf').value===b.dataset.pr?'':b.dataset.pr;shown=24;syncChips();renderGrid()};
 $('#more').onclick=()=>{shown+=24;renderGrid()};
 
 const inCart=id=>cart.filter(i=>i.id===id).reduce((s,i)=>s+i.q,0);
@@ -741,6 +771,8 @@ const isWish=id=>wish.includes(id);
 function toggleWish(id){wish=isWish(id)?wish.filter(x=>x!==id):[...wish,id];toast(isWish(id)?T('wish_added'):T('wish_removed'));try{localStorage.setItem('at_wish',JSON.stringify(wish))}catch(e){}$('#wc').textContent=wish.length;
   document.querySelectorAll(`[data-w="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',isWish(id));b.textContent=isWish(id)?'♥':'♡'});
   const vb=$('#vwish');if(vb&&vb.dataset.id===id){vb.textContent=isWish(id)?T('wish_saved'):T('wish_save');vb.setAttribute('aria-pressed',isWish(id))}}
+const waNotify=p=>`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, please tell me when this is back in stock:\n${p.name} (Code: ${p.code})\n${location.origin}${location.pathname}#p=${p.code}`)}`;
+const sizeTable=()=>`<table class="sgt"><tr><th>Size</th><th>Your chest (inches)</th><th></th></tr>${[[36,'34 – 36','S'],[38,'36 – 38','M'],[40,'38 – 40','L'],[42,'40 – 42','XL'],[44,'42 – 44','XXL']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table><p class="small">Measure around the fullest part of your chest, under the arms, with a tape. Between two sizes? Take the bigger one. Not sure? Send us your chest size on WhatsApp.</p>`;
 const waAsk=p=>`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, I am asking about ${p.name} (Code: ${p.code}, ${rs(p.price)}).\n${location.origin}${location.pathname}#p=${p.code}`)}`;
 function openView(id){
   const p=byId(id);vq=1;vs='';
@@ -755,9 +787,9 @@ function openView(id){
     <div class="vrow"><button class="lbtn" id="vwish" data-id="${p.id}" aria-pressed="${isWish(p.id)}">${isWish(p.id)?T('wish_saved'):T('wish_save')}</button><button class="lbtn" id="vshare">↗ ${T('share')}</button></div>
     ${priceHTML(p)}${stockLine}
     <div class="pinb"><b>🚚 ${T('pin_h')}</b><div class="pinr"><input id="pin" inputmode="numeric" maxlength="6" placeholder="${T('pin_ph')}" value="${esc(cust.pin||'')}"><button id="pinbtn">${T('pin_btn')}</button></div><div id="pinout"></div></div>
-    ${needsSize(p)?`<div>${p.cat==='combo'?'Shirt size:':'Size:'}</div><div class="sz" id="vsz">${SIZES.map(z=>`<button data-z="${z}" aria-pressed="false">${z}</button>`).join('')}</div><div class="err" id="vse"></div>`:''}
+    ${needsSize(p)?`<div>${p.cat==='combo'?'Shirt size:':'Size:'}</div><div class="sz" id="vsz">${SIZES.map(z=>`<button data-z="${z}" aria-pressed="false">${z}</button>`).join('')}</div><button class="sgl" id="sgbtn" type="button">📏 ${T('sg')}</button><div id="sgbox" hidden>${sizeTable()}</div><div class="err" id="vse"></div>`:''}
     <div class="qty">${T('qty')} <button id="vm" aria-label="Decrease">−</button><b id="vqn">1</b><button id="vp" aria-label="Increase">+</button></div>
-    <button class="big" id="vadd"${p.stock===0?' disabled':''}>${T('add')}</button>${p.stock===0?`<a class="big alt" href="${waAsk(p)}" target="_blank" rel="noopener">${T('ask_wa')}</a>`:`<button class="big alt" id="vbuy">${T('buy')}</button>`}
+    <button class="big" id="vadd"${p.stock===0?' disabled':''}>${T('add')}</button>${p.stock===0?`<a class="notify" href="${waNotify(p)}" target="_blank" rel="noopener">${T('notify')}</a>`:`<button class="big alt" id="vbuy">${T('buy')}</button>`}
     <a class="lbtn" style="text-align:center;text-decoration:none" href="${waAsk(p)}" target="_blank" rel="noopener">✆ ${T('ask_wa')}</a>
     <div class="vtrust"><div>✓<br>${T('quality')}</div><div>₹<br>${T('secure')}</div><div>✆<br>${T('wa_help')}</div></div>
     <p class="small">${p.kind==='vesti'?T('note_v'):T('note_s')}</p></div></div>
@@ -780,6 +812,7 @@ function openView(id){
   $('#vclose').onclick=closeView;
   {const chk=()=>{const v=$('#pin').value.trim();$('#pinout').textContent=/^[1-9]\d{5}$/.test(v)?T('pin_ok').replace('{pin}',v).replace('{d}',pinDays(v)):T('pin_err');if(/^[1-9]\d{5}$/.test(v)){cust.pin=v;try{localStorage.setItem('at_pin',v)}catch(e){}}};$('#pinbtn').onclick=chk;$('#pin').onkeydown=e=>{if(e.key==='Enter')chk()};if($('#pin').value)chk()}
   addRecent(p.id);
+  if($('#sgbtn'))$('#sgbtn').onclick=()=>{$('#sgbox').hidden=!$('#sgbox').hidden};
   $('#vm').onclick=()=>{vq=Math.max(1,vq-1);$('#vqn').textContent=vq};
   $('#vp').onclick=()=>{if(vq<left(id))vq++;$('#vqn').textContent=vq};
   const needSize=()=>{if(needsSize(p)&&!vs){$('#vse').textContent=T('size_err');$('#vsz').scrollIntoView({block:'center'});return true}return false};
@@ -876,7 +909,7 @@ function applyLang(){
   $('#contactInfo').innerHTML=ci2.length?ci2.join('<br>'):T('contact_soon');
   try{$('#annt').textContent=annTxt(ANNS[annI])}catch(e){}
   try{$('#fgrp').innerHTML=grpBtn()}catch(e){}
-  renderCats();renderTiles();renderGrid();
+  renderCats();renderTiles();renderGrid();try{renderMuh();syncChips()}catch(e){}
   if(document.body.classList.contains('open'))renderDrawer();
 }
 $('#lang').innerHTML=LANGS.map(([k,n])=>`<option value="${k}"${k===LANG?' selected':''}>${n}</option>`).join('');
@@ -927,6 +960,14 @@ const socHTML=()=>[CFG.instagram&&`<a href="${CFG.instagram}" target="_blank" re
 const grpBtn=()=>CFG.waGroup?`<a class="grp" href="${CFG.waGroup}" target="_blank" rel="noopener">${ICON.wa}<span>${T('join_grp')}</span></a>`:'';
 const waL=n=>`<a href="https://wa.me/${n}" target="_blank" rel="noopener">+${n.slice(0,2)} ${n.slice(2)}</a>`;
 const PAGES={
+wholesale:{en:()=>`<h2>Wholesale enquiry</h2><p>Shop owners and resellers: we sell at wholesale price, direct from the maker. Fill this in and send — it opens WhatsApp with your details.</p>
+<form class="trk" id="whf"><label>Your name<input id="wh_n" required></label><label>Shop name<input id="wh_s"></label><label>City / Town<input id="wh_c" required></label><label>Which collection?<select id="wh_k" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:6px 0 12px"><option>All / Mixed</option>${CATS.filter(c=>P.some(p=>p.cat===c.id)).map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></label><label>Quantity (pieces)<input id="wh_q" required inputmode="numeric" placeholder="e.g. 20"></label><label>Mobile number<input id="wh_p" required inputmode="tel"></label><button type="submit">✆ Send on WhatsApp</button></form>`,
+ta:()=>`<h2>மொத்த விற்பனை விசாரணை</h2><p>கடை உரிமையாளர்கள், மறுவிற்பனையாளர்கள்: தயாரிப்பாளரிடமிருந்து நேரடியாக மொத்த விலையில் தருகிறோம். கீழே நிரப்பி அனுப்புங்கள் — WhatsApp-ல் திறக்கும்.</p>
+<form class="trk" id="whf"><label>உங்கள் பெயர்<input id="wh_n" required></label><label>கடை பெயர்<input id="wh_s"></label><label>ஊர்<input id="wh_c" required></label><label>எந்த collection?<select id="wh_k" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:6px 0 12px"><option>All / Mixed</option>${CATS.filter(c=>P.some(p=>p.cat===c.id)).map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></label><label>எண்ணிக்கை (pieces)<input id="wh_q" required inputmode="numeric" placeholder="உதா. 20"></label><label>Mobile எண்<input id="wh_p" required inputmode="tel"></label><button type="submit">✆ WhatsApp-ல் அனுப்பு</button></form>`},
+sizeguide:{en:()=>`<h2>Size guide</h2><p>For vesti shirts and the shirt in Combo Sets.</p>${sizeTable()}`,
+ta:()=>`<h2>அளவு வழிகாட்டி</h2><p>வேட்டி சட்டை மற்றும் Combo Set சட்டைக்கு.</p>${sizeTable()}<p class="small">மார்பின் அகலமான பகுதியை, கைக்குக் கீழே tape வைத்து அளவிடுங்கள். இரண்டு அளவுக்கு நடுவில் இருந்தால் பெரிய அளவை எடுங்கள். சந்தேகம் இருந்தால் WhatsApp-ல் கேளுங்கள்.</p>`},
+muhurtham:{en:()=>`<h2>Muhurtham Dates 2027</h2><p>Tamil marriage muhurtham dates for 2027. Please confirm the date and time with your family priest or panchangam.</p><div class="mcal">${Object.entries(MUH).map(([m,ds])=>`<div><h4>${fmtD(new Date(2027,m-1,1),{month:'long'})}</h4>${ds.join(', ')}</div>`).join('')}</div><p style="margin-top:16px">Wedding coming up? <a href="#shop" onclick="closeView()">See our wedding silk sarees →</a></p>`,
+ta:()=>`<h2>முகூர்த்த நாட்கள் 2027</h2><p>2027 தமிழ் திருமண முகூர்த்த நாட்கள். நாள் மற்றும் நேரத்தை உங்கள் குடும்ப ஐயர் அல்லது பஞ்சாங்கத்தில் உறுதி செய்யுங்கள்.</p><div class="mcal">${Object.entries(MUH).map(([m,ds])=>`<div><h4>${fmtD(new Date(2027,m-1,1),{month:'long'})}</h4>${ds.join(', ')}</div>`).join('')}</div><p style="margin-top:16px">திருமணம் வருகிறதா? <a href="#shop" onclick="closeView()">எங்கள் முகூர்த்தப் பட்டுச் சேலைகள் →</a></p>`},
 track:{en:()=>`<h2>${T('trk')}</h2><p>Enter your Order ID (it starts with <b>AT</b>, you got it when you placed the order) and your mobile number. We will reply on WhatsApp with your parcel status and tracking number.</p>
 <form class="trk" id="trkf"><label>Order ID<input id="trkid" required placeholder="AT1234567" autocomplete="off"></label><label>Mobile number<input id="trkph" required inputmode="tel" placeholder="10-digit mobile"></label><button type="submit">✆ Ask on WhatsApp</button></form>`,
 ta:()=>`<h2>Order நிலை</h2><p>உங்கள் Order ID (<b>AT</b> என்று தொடங்கும், order செய்தபோது கிடைத்தது) மற்றும் mobile எண் கொடுங்கள். உங்கள் parcel நிலை மற்றும் tracking எண்ணை WhatsApp-ல் அனுப்புவோம்.</p>
@@ -972,6 +1013,7 @@ function openPage(k){const pg=PAGES[k];if(!pg)return;
   $('#view').innerHTML=`<button class="x vx" id="vclose" aria-label="Close">×</button><div class="page">${(pg[LANG]||pg.en)()}</div>`;
   $('#vclose').onclick=closeView;document.body.classList.add('pv');$('#view').scrollTop=0;
   try{history.replaceState(null,'','#page='+k)}catch(e){}}
+document.addEventListener('submit',e=>{if(e.target.id!=='whf')return;e.preventDefault();const g=id=>$('#'+id).value.trim();window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, wholesale enquiry:\nName: ${g('wh_n')}\nShop: ${g('wh_s')||'-'}\nCity: ${g('wh_c')}\nCollection: ${g('wh_k')}\nQuantity: ${g('wh_q')} pcs\nMobile: ${g('wh_p')}`)}`,'_blank','noopener')});
 document.addEventListener('submit',e=>{if(e.target.id!=='trkf')return;e.preventDefault();const id=$('#trkid').value.trim().toUpperCase(),ph=$('#trkph').value.trim();window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, please share the status of my order.\nOrder ID: ${id}\nMobile: ${ph}`)}`,'_blank','noopener')});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pg]');if(a){e.preventDefault();openPage(a.dataset.pg)}});
 $('#soc').innerHTML=socHTML();$('#fgrp').innerHTML=grpBtn();$('#faddr').textContent=CFG.address;
@@ -980,7 +1022,7 @@ openFromHash();window.addEventListener('hashchange',openFromHash);
 {const q0=new URLSearchParams(location.search).get('q');if(q0){$('#hq').value=q0;showAll(q0)}}
 
 try{const sp=localStorage.getItem('at_pin');if(sp&&!cust.pin)cust.pin=sp}catch(e){}
-renderRecent();renderHappy();
+renderRecent();renderHappy();renderMuh();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
 $('#instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').hidden=true};
