@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://annamalaiyartex.pages.dev/sitemap.xml
