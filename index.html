@@ -196,6 +196,9 @@ body.pv .totop,body.open .totop{display:none}
 .soc a{width:40px;height:40px;border-radius:50%;display:grid!important;place-items:center;border:1px solid #e9cf8c66;color:var(--gold2)!important;padding:0!important}
 .soc a:hover{background:#ffffff14}
 .soc svg{width:20px;height:20px;fill:currentColor}
+.occgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:600px){.occgrid{grid-template-columns:1fr 1fr}.occgrid a:first-child{grid-column:1/-1}}.occgrid a{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/5;text-decoration:none}.occgrid a:first-child{aspect-ratio:auto;min-height:200px}.occgrid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.occgrid div{position:absolute;left:0;right:0;bottom:0;padding:14px;background:linear-gradient(transparent,rgba(30,4,8,.85));color:#fff}.occgrid b{display:block;font-family:'Cormorant Garamond',serif;font-size:24px}.occgrid span{font-size:13px;opacity:.9}
+.vcall{display:block;text-align:center;text-decoration:none;padding:11px;border-radius:12px;background:#fff7e6;border:1px dashed #c9a24a;color:var(--mar);font-weight:600;margin-top:8px}
+.popsr{border-top:1px solid rgba(255,255,255,.15);margin-top:18px;padding-top:14px;font-size:13px;line-height:2}.popsr b{margin-right:6px}.popsr a{color:inherit;opacity:.8;margin-right:4px}.popsr a:after{content:' |';opacity:.5}.popsr a:last-child:after{content:''}
 .pchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px}.pchips b{font-size:14px;color:var(--mut);margin-right:4px}.pchips button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.pchips button[aria-pressed=true]{background:var(--mar);color:#fff;border-color:var(--mar)}
 .muhrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.md{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.md b{display:block;font-size:28px;color:var(--mar);font-family:'Cormorant Garamond',serif}.md span{font-size:13px;color:var(--mut)}
 .mcal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.mcal div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--ivory)}.mcal h4{margin:0 0 4px;color:var(--mar)}
@@ -354,6 +357,11 @@ label{display:block;font-weight:600;margin:12px 0 4px}
   <div class="nagrid" id="nagrid"></div>
 </div></section>
 
+<section class="band" id="occ"><div class="wrap">
+  <div class="shead"><div class="caps" data-i18n="occ_kick"></div><h2 data-i18n="occ_h"></h2><div class="orn">✦</div></div>
+  <div class="occgrid" id="occgrid"></div>
+</div></section>
+
 <section class="band muh" id="muh"><div class="wrap">
   <div class="shead"><div class="caps" data-i18n="muh_kick"></div><h2 data-i18n="muh_h"></h2><div class="orn">✦</div></div>
   <div class="muhrow" id="muhrow"></div>
@@ -410,6 +418,7 @@ label{display:block;font-weight:600;margin:12px 0 4px}
     <div><h3 data-i18n="help"></h3><a href="#page=about" data-pg="about" data-i18n="about"></a><a href="#page=shipping" data-pg="shipping" data-i18n="ship"></a><a href="#page=returns" data-pg="returns" data-i18n="ret"></a><a href="#page=privacy" data-pg="privacy" data-i18n="priv"></a><a href="#page=terms" data-pg="terms" data-i18n="terms"></a><a href="#page=wholesale" data-pg="wholesale" data-i18n="whl"></a><a href="#page=muhurtham" data-pg="muhurtham" data-i18n="muh_h"></a><a href="#page=sizeguide" data-pg="sizeguide" data-i18n="sg"></a><a href="#page=track" data-pg="track" data-i18n="trk"></a><a href="#page=contact" data-pg="contact" data-i18n="nav_contact"></a></div>
     <div><h3 data-i18n="nav_contact"></h3><div id="contactInfo"></div></div>
   </div>
+  <div class="popsr" id="popsr"></div>
   <div class="copy"><span>© 2026 ANNAMALAIYAAR TEX</span><span class="ta" data-i18n="quote"></span></div>
 </div></footer>
 
@@ -488,6 +497,25 @@ fam_view:{ta:'பாருங்கள் →',en:'Shop now →',hi:'देख�
 fam_soon:{ta:'விரைவில்',en:'Coming soon',hi:'जल्द आ रहा है',te:'త్వరలో',kn:'ಶೀಘ್ರದಲ್ಲೇ',ml:'ഉടൻ വരുന്നു'},
 ann_pongal:{ta:'🌾 பொங்கல் சிறப்பு — சேலை + வேட்டி + சட்டை இணை உடைத் தொகுப்புகள் வந்துவிட்டன! 🌾',en:'🌾 Pongal Special — new Combo Sets (Saree + Vesti + Shirt) are here! 🌾',hi:'🌾 पोंगल स्पेशल — नए कॉम्बो सेट (साड़ी + वेष्टी + शर्ट) 🌾',te:'🌾 పొంగల్ స్పెషల్ — కొత్త కాంబో సెట్లు (చీర + పంచె + షర్ట్) 🌾',kn:'🌾 ಪೊಂಗಲ್ ವಿಶೇಷ — ಹೊಸ ಕಾಂಬೋ ಸೆಟ್‌ಗಳು (ಸೀರೆ + ಪಂಚೆ + ಶರ್ಟ್) 🌾',ml:'🌾 പൊങ്കൽ സ്പെഷ്യൽ — പുതിയ കോംബോ സെറ്റുകൾ (സാരി + മുണ്ട് + ഷർട്ട്) 🌾'},
 new_kick:{ta:'புதிய வரவு',en:'Just arrived',hi:'नया आगमन',te:'కొత్తగా వచ్చినవి',kn:'ಹೊಸ ಆಗಮನ',ml:'പുതിയ വരവ്'},
+occ_kick:{ta:'நிகழ்வுக்கு ஏற்ற சேலை',en:'Shop by occasion',hi:'अवसर के अनुसार',te:'సందర్భం ప్రకారం',kn:'ಸಂದರ್ಭದ ಪ್ರಕಾರ',ml:'അവസരം അനുസരിച്ച്'},
+occ_h:{ta:'எந்த நிகழ்வுக்கு?',en:'What is the occasion?',hi:'कौन सा अवसर?',te:'ఏ సందర్భం?',kn:'ಯಾವ ಸಂದರ್ಭ?',ml:'ഏത് അവസരം?'},
+occ_wed:{ta:'திருமணம்',en:'Wedding',hi:'शादी',te:'పెళ్లి',kn:'ಮದುವೆ',ml:'വിവാഹം'},
+occ_fest:{ta:'பண்டிகை',en:'Festival',hi:'त्योहार',te:'పండుగ',kn:'ಹಬ್ಬ',ml:'ഉത്സവം'},
+occ_daily:{ta:'தினசரி / அலுவலகம்',en:'Daily & Office',hi:'रोज़ाना और ऑफिस',te:'రోజువారీ & ఆఫీస్',kn:'ದಿನನಿತ್ಯ & ಆಫೀಸ್',ml:'ദിവസേന & ഓഫീസ്'},
+occ_wed_d:{ta:'முகூர்த்தம், நிச்சயதார்த்தம், வரவேற்புக்கு ஏற்ற பட்டுச் சேலைகள்.',en:'Silk sarees for muhurtham, engagement and reception.',hi:'मुहूर्त, सगाई और रिसेप्शन के लिए सिल्क साड़ियाँ।',te:'ముహూర్తం, నిశ్చితార్థం, రిసెప్షన్ కోసం పట్టు చీరలు.',kn:'ಮುಹೂರ್ತ, ನಿಶ್ಚಿತಾರ್ಥ, ಆರತಕ್ಷತೆಗೆ ರೇಷ್ಮೆ ಸೀರೆಗಳು.',ml:'മുഹൂർത്തം, വിവാഹനിശ്ചയം, റിസപ്ഷൻ എന്നിവയ്ക്ക് പട്ടുസാരികൾ.'},
+occ_fest_d:{ta:'பொங்கல், தீபாவளி, கோயில் விழாக்களுக்கு.',en:'For Pongal, Deepavali and temple festivals.',hi:'पोंगल, दीवाली और मंदिर उत्सवों के लिए।',te:'పొంగల్, దీపావళి, ఆలయ ఉత్సవాలకు.',kn:'ಪೊಂಗಲ್, ದೀಪಾವಳಿ, ದೇವಾಲಯ ಉತ್ಸವಗಳಿಗೆ.',ml:'പൊങ്കൽ, ദീപാവലി, ക്ഷേത്രോത്സവങ്ങൾക്ക്.'},
+occ_daily_d:{ta:'தினமும், அலுவலகத்துக்கு அணிய எளிய சேலைகள்.',en:'Easy sarees for everyday and office wear.',hi:'रोज़ और ऑफिस के लिए आसान साड़ियाँ।',te:'రోజూ, ఆఫీస్‌కు సులభమైన చీరలు.',kn:'ದಿನನಿತ್ಯ ಮತ್ತು ಆಫೀಸ್‌ಗೆ ಸುಲಭ ಸೀರೆಗಳು.',ml:'ദിവസേനയും ഓഫീസിലും ധരിക്കാൻ ലളിതമായ സാരികൾ.'},
+vcall:{ta:'WhatsApp வீடியோ காலில் நேரில் பாருங்கள்',en:'See it live on a WhatsApp video call',hi:'WhatsApp वीडियो कॉल पर लाइव देखें',te:'WhatsApp వీడియో కాల్‌లో లైవ్‌గా చూడండి',kn:'WhatsApp ವೀಡಿಯೊ ಕಾಲ್‌ನಲ್ಲಿ ಲೈವ್ ನೋಡಿ',ml:'WhatsApp വീഡിയോ കോളിൽ ലൈവായി കാണൂ'},
+ask_det:{ta:'WhatsApp-ல் கேளுங்கள்',en:'Ask us on WhatsApp',hi:'WhatsApp पर पूछें',te:'WhatsApp లో అడగండి',kn:'WhatsApp ನಲ್ಲಿ ಕೇಳಿ',ml:'WhatsApp-ൽ ചോദിക്കൂ'},
+sp_fabric:{ta:'துணி',en:'Fabric',hi:'कपड़ा',te:'బట్ట',kn:'ಬಟ್ಟೆ',ml:'തുണി'},
+sp_zari:{ta:'ஜரி',en:'Zari',hi:'ज़री',te:'జరీ',kn:'ಜರಿ',ml:'സരി'},
+sp_border:{ta:'பார்டர்',en:'Border',hi:'बॉर्डर',te:'అంచు',kn:'ಅಂಚು',ml:'ബോർഡർ'},
+sp_blouse:{ta:'ரவிக்கை',en:'Blouse',hi:'ब्लाउज़',te:'బ్లౌజ్',kn:'ಬ್ಲೌಸ್',ml:'ബ്ലൗസ്'},
+sp_origin:{ta:'தயாரிப்பு நாடு',en:'Country of origin',hi:'मूल देश',te:'మూల దేశం',kn:'ಮೂಲ ದೇಶ',ml:'ഉത്ഭവ രാജ്യം'},
+sp_mkt:{ta:'தயாரித்து விற்பவர்',en:'Made & sold by',hi:'निर्माता व विक्रेता',te:'తయారీ & విక్రయం',kn:'ತಯಾರಿಕೆ & ಮಾರಾಟ',ml:'നിർമ്മാണവും വിൽപ്പനയും'},
+sp_mrp:{ta:'MRP',en:'MRP',hi:'MRP',te:'MRP',kn:'MRP',ml:'MRP'},
+incl_tax:{ta:'அனைத்து வரிகளும் உட்பட',en:'incl. of all taxes',hi:'सभी करों सहित',te:'అన్ని పన్నులతో',kn:'ಎಲ್ಲಾ ತೆರಿಗೆ ಸೇರಿ',ml:'എല്ലാ നികുതികളും ഉൾപ്പെടെ'},
+pop_h:{ta:'பிரபல தேடல்கள்:',en:'Popular searches:',hi:'लोकप्रिय खोजें:',te:'ప్రముఖ శోధనలు:',kn:'ಜನಪ್ರಿಯ ಹುಡುಕಾಟಗಳು:',ml:'ജനപ്രിയ തിരയലുകൾ:'},
 budget:{ta:'உங்கள் பட்ஜெட்:',en:'Your budget:',hi:'आपका बजट:',te:'మీ బడ్జెట్:',kn:'ನಿಮ್ಮ ಬಜೆಟ್:',ml:'നിങ്ങളുടെ ബജറ്റ്:'},
 pr_u1k:{ta:'₹1,000-க்குள்',en:'Under ₹1,000',hi:'₹1,000 से कम',te:'₹1,000 లోపు',kn:'₹1,000 ಒಳಗೆ',ml:'₹1,000-ൽ താഴെ'},
 pr_1k:{ta:'₹1,000 – ₹1,500',en:'₹1,000 – ₹1,500',hi:'₹1,000 – ₹1,500',te:'₹1,000 – ₹1,500',kn:'₹1,000 – ₹1,500',ml:'₹1,000 – ₹1,500'},
@@ -694,7 +722,9 @@ const save=()=>{try{localStorage.setItem('at_saree_cart',JSON.stringify(cart))}c
 const total=()=>cart.reduce((s,i)=>s+byId(i.id).price*i.q,0);
 const count=()=>cart.reduce((s,i)=>s+i.q,0);
 
-const FILTERS=[{id:'all',name:'All Sarees',key:'all_sarees'},...CATS.map(c=>({id:c.id,name:c.name.replace(' Saree','')})),{id:'u900',name:'Under ₹900',key:'u900'},...VGRP];
+/* Occasion → collections (change here if needed) */
+const OCC={'occ-wed':['tissuewed','vairaoosi','vairaoosisoft','softsilk','kubera','banarasi','combo'],'occ-fest':['combo','softsilk','vairaoosisoft','kubera','banarasi','tissuewed','ruthratcham','kollam'],'occ-daily':['digital','poontamil','narayana','kollam','ruthratcham']};
+const FILTERS=[{id:'all',name:'All Sarees',key:'all_sarees'},{id:'occ-wed',name:'Wedding',key:'occ_wed'},{id:'occ-fest',name:'Festival',key:'occ_fest'},{id:'occ-daily',name:'Daily wear',key:'occ_daily'},...CATS.map(c=>({id:c.id,name:c.name.replace(' Saree','')})),{id:'u900',name:'Under ₹900',key:'u900'},...VGRP];
 function renderCats(){$('#cats').innerHTML=FILTERS.map(f=>`<button data-c="${f.id}" aria-pressed="${f.id===(()=>{try{return cat}catch(e){return 'all'}})()}">${esc(f.key?T(f.key):f.name)}</button>`).join('')}
 renderCats();
 const firstOf=id=>P.find(p=>p.cat===id||p.grp===id);
@@ -714,6 +744,8 @@ function renderRecent(){const L=recent.map(id=>P.find(p=>p.id===id)).filter(Bool
 /* Happy customers: put photos in img/ as cust-01.jpg, cust-02.jpg ... and list them here */
 const CUST=[];
 function renderHappy(){$('#happy').hidden=!CUST.length;$('#hapgrid').innerHTML=CUST.map(u=>`<img src="${u}" alt="Happy customer" loading="lazy">`).join('')}
+function renderPop(){const L=[['Wedding silk sarees','occ-wed'],['Festival sarees','occ-fest'],['Daily wear sarees','occ-daily'],...CATS.filter(c=>P.some(p=>p.cat===c.id)).map(c=>[c.name+(c.name.endsWith('Saree')?'s':''),c.id]),['Sarees under ₹900','u900'],['Vesti shirts','vest'],['Elampillai silk sarees','all']];$('#popsr').innerHTML=`<b>${T('pop_h')}</b>`+L.map(([n,k])=>`<a href="#shop" data-go="${k}">${esc(n)}</a>`).join(' ')}
+function renderOcc(){$('#occgrid').innerHTML=Object.keys(OCC).map(k=>{const L=P.filter(p=>OCC[k].includes(p.cat)&&p.stock!==0);const im=(L.find(p=>p.cat===OCC[k][0])||L[0]||{}).img||'';return L.length?`<a href="#shop" data-go="${k}"><img src="${im}" alt="" loading="lazy" referrerpolicy="no-referrer"><div><b>${T(k.replace('-','_'))}</b><span>${L.length} ${T('n_items')} →</span></div></a>`:''}).join('')}
 function renderNew(){const c=CATS.find(c=>P.some(p=>p.cat===c.id));if(!c)return;const L=P.filter(p=>p.cat===c.id&&p.stock!==0).sort((a,b)=>b.id.localeCompare(a.id,undefined,{numeric:true})).slice(0,8);$('#nagrid').innerHTML=L.map(p=>`<a class="na" href="#p=${p.code}"><span class="nb">NEW</span><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"><div>${esc(p.code)}<b>${rs(p.price)}</b></div></a>`).join('')}
 renderNew();
 $('#tiles').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){$('#q').value='';setCat(b.dataset.c);$('#shop').scrollIntoView()}});
@@ -721,7 +753,7 @@ $('#fcats').innerHTML=CATS.map(c=>`<a href="#shop" data-c="${c.id}">${esc(c.name
 
 function list(){
   const q=$('#q').value.trim().toLowerCase(),so=$('#sort').value;
-  const inCat=p=>cat==='all'?p.kind==='saree':cat==='u900'?(p.kind==='saree'&&p.price<900):cat==='vest'?p.kind==='vesti':(p.cat===cat||p.grp===cat);
+  const inCat=p=>cat==='all'?p.kind==='saree':cat==='u900'?(p.kind==='saree'&&p.price<900):cat==='vest'?p.kind==='vesti':OCC[cat]?OCC[cat].includes(p.cat):(p.cat===cat||p.grp===cat);
   let L=P.filter(p=>q?(p.name+' '+p.ta+' '+p.code).toLowerCase().includes(q):inCat(p));
   const pf=$('#pf').value;if(pf){const[lo,hi]=pf.split('-').map(Number);L=L.filter(p=>p.price>=lo&&p.price<hi)}
   if(so==='lh')L=[...L].sort((a,b)=>a.price-b.price);else if(so==='hl')L=[...L].sort((a,b)=>b.price-a.price);else if(so==='az')L=[...L].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));else if(so==='za')L=[...L].sort((a,b)=>b.name.localeCompare(a.name,undefined,{numeric:true}));
@@ -731,7 +763,7 @@ function list(){
 function renderGrid(){
   const L=list(),f=FILTERS.find(x=>x.id===cat),c=CATS.find(x=>x.id===cat),v=VGRP.find(x=>x.id===cat);
   $('#colTitle').textContent=$('#crumbName').textContent=f.key?T(f.key):f.name;
-  $('#colDesc').textContent=c?`${LANG==='ta'?c.ta:c.name} — ${(()=>{const ps=P.filter(x=>x.cat===c.id).map(x=>x.price);const lo=Math.min(...ps),hi=Math.max(...ps);return lo===hi?T('each')+' '+rs(lo):T('price')+' '+rs(lo)+' – '+rs(hi)})()}. ${T('pick')}`:v?T(v.desc):T('all_desc');
+  $('#colDesc').textContent=OCC[cat]?T(cat.replace('-','_')+'_d'):c?`${LANG==='ta'?c.ta:c.name} — ${(()=>{const ps=P.filter(x=>x.cat===c.id).map(x=>x.price);const lo=Math.min(...ps),hi=Math.max(...ps);return lo===hi?T('each')+' '+rs(lo):T('price')+' '+rs(lo)+' – '+rs(hi)})()}. ${T('pick')}`:v?T(v.desc):T('all_desc');
   $('#count').textContent=L.length+' '+(v?T('n_vest'):c||cat!=='all'&&cat!=='u900'?T('n_items'):T('n_sarees'));
   $('#grid').innerHTML=L.length?L.slice(0,shown).map(p=>`
     <article class="card${p.stock===0?' out':''}" style="position:relative">
@@ -771,6 +803,12 @@ const isWish=id=>wish.includes(id);
 function toggleWish(id){wish=isWish(id)?wish.filter(x=>x!==id):[...wish,id];toast(isWish(id)?T('wish_added'):T('wish_removed'));try{localStorage.setItem('at_wish',JSON.stringify(wish))}catch(e){}$('#wc').textContent=wish.length;
   document.querySelectorAll(`[data-w="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',isWish(id));b.textContent=isWish(id)?'♥':'♡'});
   const vb=$('#vwish');if(vb&&vb.dataset.id===id){vb.textContent=isWish(id)?T('wish_saved'):T('wish_save');vb.setAttribute('aria-pressed',isWish(id))}}
+/* Per-collection details. Fill these when the owner tells us; empty = "ask on WhatsApp". */
+const CSPEC={/* e.g. softsilk:{fabric:'Soft silk',zari:'Half-fine zari',blouse:'With blouse (running)',border:'Contrast border'} */};
+const specRows=p=>{const d=CSPEC[p.cat]||{};const r=(k,v)=>`<tr><td>${k}</td><td>${v}</td></tr>`;const ask=`<a href="${waAsk(p)}" target="_blank" rel="noopener">${T('ask_det')}</a>`;
+ return (p.kind==='saree'?r(T('sp_fabric'),d.fabric?esc(d.fabric):ask)+r(T('sp_zari'),d.zari?esc(d.zari):ask)+r(T('sp_border'),d.border?esc(d.border):ask):'')
+ +r(T('sp_origin'),'India')+r(T('sp_mkt'),'ANNAMALAIYAAR TEX, '+esc(CFG.address))};
+const waVideo=p=>`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, I want to see this saree live on a WhatsApp video call.\n${p.name} (Code: ${p.code})\nMy free time: `)}`;
 const waNotify=p=>`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, please tell me when this is back in stock:\n${p.name} (Code: ${p.code})\n${location.origin}${location.pathname}#p=${p.code}`)}`;
 const sizeTable=()=>`<table class="sgt"><tr><th>Size</th><th>Your chest (inches)</th><th></th></tr>${[[36,'34 – 36','S'],[38,'36 – 38','M'],[40,'38 – 40','L'],[42,'40 – 42','XL'],[44,'42 – 44','XXL']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table><p class="small">Measure around the fullest part of your chest, under the arms, with a tape. Between two sizes? Take the bigger one. Not sure? Send us your chest size on WhatsApp.</p>`;
 const waAsk=p=>`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, I am asking about ${p.name} (Code: ${p.code}, ${rs(p.price)}).\n${location.origin}${location.pathname}#p=${p.code}`)}`;
@@ -791,11 +829,12 @@ function openView(id){
     <div class="qty">${T('qty')} <button id="vm" aria-label="Decrease">−</button><b id="vqn">1</b><button id="vp" aria-label="Increase">+</button></div>
     <button class="big" id="vadd"${p.stock===0?' disabled':''}>${T('add')}</button>${p.stock===0?`<a class="notify" href="${waNotify(p)}" target="_blank" rel="noopener">${T('notify')}</a>`:`<button class="big alt" id="vbuy">${T('buy')}</button>`}
     <a class="lbtn" style="text-align:center;text-decoration:none" href="${waAsk(p)}" target="_blank" rel="noopener">✆ ${T('ask_wa')}</a>
+    <a class="vcall" href="${waVideo(p)}" target="_blank" rel="noopener">📹 ${T('vcall')}</a>
     <div class="vtrust"><div>✓<br>${T('quality')}</div><div>₹<br>${T('secure')}</div><div>✆<br>${T('wa_help')}</div></div>
     <p class="small">${p.kind==='vesti'?T('note_v'):T('note_s')}</p></div></div>
     <div class="vtabs"><div class="vtb" role="tablist"><button role="tab" data-tab="d" aria-selected="true">${T('tab_desc')}</button><button role="tab" data-tab="s" aria-selected="false">${T('tab_specs')}</button><button role="tab" data-tab="r" aria-selected="false">${T('tab_rev')} (0)</button></div>
       <div class="vp" data-p="d"><ul><li>${esc(p.name)}${p.kind==='saree'?' — '+esc(p.ta):''}</li><li>${T('d1')}</li><li>${T('d2')}</li>${p.kind==='saree'?`<li>${T('sp_length')}: ${esc(CFG.sareeLength)}</li>`:''}<li>${T('d3')}</li></ul></div>
-      <div class="vp" data-p="s" hidden><table><tr><td>${T('sp_code')}</td><td><b>${esc(p.code)}</b></td></tr><tr><td>${T('sp_col')}</td><td>${esc(colName)}</td></tr>${p.kind==='saree'?`<tr><td>${T('sp_tamil')}</td><td class="ta">${esc(p.ta)}</td></tr>`:''}<tr><td>${T('price')}</td><td>${rs(p.price)}</td></tr>${p.kind==='saree'?`<tr><td>${T('sp_length')}</td><td><b>${esc(CFG.sareeLength)}</b></td></tr><tr><td>MRP</td><td><s>${rs(mrpOf(p))}</s> (${offOf(p)}% OFF)</td></tr>`:''}<tr><td>Blouse</td><td><a href="${waAsk(p)}" target="_blank" rel="noopener">${T('sp_ask')}</a></td></tr></table></div>
+      <div class="vp" data-p="s" hidden><table><tr><td>${T('sp_code')}</td><td><b>${esc(p.code)}</b></td></tr><tr><td>${T('sp_col')}</td><td>${esc(colName)}</td></tr>${p.kind==='saree'?`<tr><td>${T('sp_tamil')}</td><td class="ta">${esc(p.ta)}</td></tr>`:''}<tr><td>${T('price')}</td><td>${rs(p.price)}</td></tr>${p.kind==='saree'?`<tr><td>${T('sp_length')}</td><td><b>${esc(CFG.sareeLength)}</b></td></tr><tr><td>MRP</td><td><s>${rs(mrpOf(p))}</s> (${offOf(p)}% OFF)</td></tr>`:''}<tr><td>Blouse</td><td><a href="${waAsk(p)}" target="_blank" rel="noopener">${T('sp_ask')}</a></td></tr>${specRows(p)}</table></div>
       <div class="vp" data-p="r" hidden><p>☆☆☆☆☆ — ${T('no_rev')}</p><a class="lbtn" style="display:inline-block;text-decoration:none" href="${waAsk(p)}" target="_blank" rel="noopener">✆ WhatsApp</a></div>
     </div>
     ${rel.length?`<div class="vrel"><h3>${T('also')}</h3><div class="rg">${rel.map(r=>`<button data-rv="${r.id}"><img src="${r.img}" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="rc"><span class="code">${esc(r.code)}</span><b>${rs(r.price)}</b>${esc(r.name)}</div></button>`).join('')}</div></div>`:''}
@@ -909,7 +948,7 @@ function applyLang(){
   $('#contactInfo').innerHTML=ci2.length?ci2.join('<br>'):T('contact_soon');
   try{$('#annt').textContent=annTxt(ANNS[annI])}catch(e){}
   try{$('#fgrp').innerHTML=grpBtn()}catch(e){}
-  renderCats();renderTiles();renderGrid();try{renderMuh();syncChips()}catch(e){}
+  renderCats();renderTiles();renderGrid();try{renderMuh();syncChips();renderOcc()}catch(e){}
   if(document.body.classList.contains('open'))renderDrawer();
 }
 $('#lang').innerHTML=LANGS.map(([k,n])=>`<option value="${k}"${k===LANG?' selected':''}>${n}</option>`).join('');
@@ -1022,7 +1061,7 @@ openFromHash();window.addEventListener('hashchange',openFromHash);
 {const q0=new URLSearchParams(location.search).get('q');if(q0){$('#hq').value=q0;showAll(q0)}}
 
 try{const sp=localStorage.getItem('at_pin');if(sp&&!cust.pin)cust.pin=sp}catch(e){}
-renderRecent();renderHappy();renderMuh();
+renderRecent();renderHappy();renderMuh();renderOcc();renderPop();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
 $('#instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').hidden=true};
@@ -1051,7 +1090,7 @@ if(CFG.stockSheet){
       mkTiles();renderTiles();renderCats();
       $('#fcats').innerHTML=CATS.filter(c=>P.some(p=>p.cat===c.id)).map(c=>`<a href="#shop" data-c="${c.id}">${esc(c.name)}</a>`).join('')+VGRP.map(g=>`<a href="#shop" data-c="${g.id}">${esc(g.name)}</a>`).join('')}
     cart=cart.filter(i=>byId(i.id)&&byId(i.id).stock!==0);cart.forEach(i=>{const p=byId(i.id);if(p.stock!=null){const over=inCart(i.id)-p.stock;if(over>0)i.q=Math.max(0,i.q-over)}});cart=cart.filter(i=>i.q>0);
-    save();$('#cc').textContent=count();renderGrid();renderNew();renderRecent();if(document.body.classList.contains('open')&&step==='cart')renderDrawer();
+    save();$('#cc').textContent=count();renderGrid();renderNew();renderRecent();renderOcc();if(document.body.classList.contains('open')&&step==='cart')renderDrawer();
     {const m=location.hash.match(/^#p=([\w-]+)/);if(m&&document.body.classList.contains('pv')){P.some(x=>x.code.toLowerCase()===m[1].toLowerCase())?openFromHash():closeView()}}
   }).catch(e=>console.warn('Stock sheet load failed',e));
 }
