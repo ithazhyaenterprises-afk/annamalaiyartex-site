@@ -675,7 +675,7 @@ const CATS = [
   {id:'vairaoosisoft',name:'Vairaoosi Soft Silk Saree', ta:'வைர ஊசி மென்பட்டுச் சேலை', price:975, n:43, local:true, prices:{12:885,13:885,14:885,15:885,16:885,17:915,18:915,19:915,20:915,21:915,22:915,23:915,24:915,25:915,26:915,27:915,28:915,29:915,30:915,31:915,32:915,33:915,34:915,35:915,36:915,37:915,38:915}},
   {id:'vairaoosi',name:'Vairaoosi Silk Saree',    ta:'வைர ஊசி பட்டுச் சேலை',    price:765,  n:18, local:true, prices:{13:825,14:825,15:825,16:825,17:825,18:825}, names:{13:'Checked Vairaoosi Saree',14:'Checked Vairaoosi Saree',15:'Checked Vairaoosi Saree',16:'Checked Vairaoosi Saree',17:'Checked Vairaoosi Saree',18:'Checked Vairaoosi Saree'}, tas:{13:'கட்டம் வைர ஊசிச் சேலை',14:'கட்டம் வைர ஊசிச் சேலை',15:'கட்டம் வைர ஊசிச் சேலை',16:'கட்டம் வைர ஊசிச் சேலை',17:'கட்டம் வைர ஊசிச் சேலை',18:'கட்டம் வைர ஊசிச் சேலை'}},
   {id:'ruthratcham',name:'Ruthratcham Saree',     ta:'அக்கமணிச் சேலை',        price:645,  n:6, local:true},
-  {id:'kollam',   name:'Kollam Saree',            ta:'கோலச் சேலை',              price:645,  n:12, local:true},
+  {id:'kollam',   name:'Kollam Saree',            ta:'கோலச் சேலை',              price:645,  n:20, local:true},
   {id:'poontamil',name:'Poontamil Saree',         ta:'பூந்தமிழ்ச் சேலை',          price:465,  n:13, local:true},
   {id:'narayana',name:'Narayana Cotton Saree',   ta:'நாராயணா பருத்திச் சேலை',   price:765,  n:6, local:true},
   {id:'softsilk',name:'Soft Silk Saree',         ta:'மென்பட்டுச் சேலை',    price:825,  n:55, local:true, prices:{35:1455,36:1455,37:1455,38:1455,39:1455,40:1455,41:1455,42:1455,43:1455,44:1455,45:1455,46:1455,47:1455,48:1455,49:1455,50:1455,51:1455,52:1455,53:1455,54:1455,55:1455,7:885,8:885,9:885,10:885,11:885,12:885,13:885,14:885,15:885,16:885,17:885,18:885,19:885,20:885,21:885,22:885,23:885,24:1125,25:1125,26:1125,27:1125,28:1125,29:1125,30:1125,31:1125,32:1125,33:1125,34:1125}},
@@ -712,7 +712,7 @@ const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
 const CODE={spacesilk:'SPS',kalamkari:'KMK',wedding:'WDS',digital:'DPS',tissuewed:'TWS',vairaoosisoft:'VSS',vairaoosi:'VOS',ruthratcham:'RTC',kollam:'KLM',poontamil:'PTM',narayana:'NRC',kubera:'KPS',banarasi:'BNS',combo:'CMB',premium:'PSS',jimiki:'JMK',softsilk:'SFS',newcol:'NEW',rust:'RST',cf1:'CF1',cf2:'CF2',ch1:'CH1',ch2:'CH2',wf:'WFS',wh:'WHS',tf:'TFS'};
 const P=[];CATS.forEach(c=>{for(let i=1;i<=c.n;i++){const k=String(i).padStart(2,'0'),img=(c.local?'':OLDIMG)+'img/'+c.id+'-'+k+'.jpg';P.push({id:c.id+'-'+k,code:'AT-'+(CODE[c.id]||c.id.toUpperCase())+'-'+k,cat:c.id,kind:'saree',tag:c.name.split(' ')[0],name:((c.names&&c.names[i])||c.name)+' – Design '+k,ta:(c.tas&&c.tas[i])||c.ta,price:(c.prices&&c.prices[i])||c.price,img,imgs:[img]})}});
 /* Extra photos per saree (2nd, 3rd photo in the product view) */
-const EXTRA={'kollam-03':['img/kollam-03b.jpg'],'kollam-06':['img/kollam-06b.jpg'],'kollam-07':['img/kollam-07b.jpg'],'kollam-08':['img/kollam-08b.jpg'],'kollam-09':['img/kollam-09b.jpg'],'kollam-10':['img/kollam-10b.jpg'],'kollam-11':['img/kollam-11b.jpg'],'kollam-12':['img/kollam-12b.jpg']};
+const EXTRA={};
 P.forEach(p=>{if(EXTRA[p.id])p.imgs.push(...EXTRA[p.id])});
 const VN={};VDATA.forEach(([cid,col,ids])=>{const c=VCATS.find(x=>x.id===cid);if(!c||!ids.length)return;VN[cid]=(VN[cid]||0)+1;const vcode='AT-'+(CODE[cid]||cid.toUpperCase())+'-'+String(VN[cid]).padStart(2,'0');
   const colour=col.replace(/ Tissue$/,''),slug=(colour||'white').toLowerCase().replace(/[^a-z0-9]+/g,'-');
