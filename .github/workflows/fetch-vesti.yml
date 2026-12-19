@@ -1,0 +1,37 @@
+name: Copy vesti photos from Google Drive to Cloudflare
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/vesti_ids.txt', '.github/workflows/fetch-vesti.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and resize
+        run: |
+          mkdir -p img/v
+          fail=0
+          while read id; do
+            [ -z "$id" ] && continue
+            [ -s "img/v/$id.jpg" ] && continue
+            ok=0
+            for t in 1 2 3; do
+              if curl -sfL --max-time 60 "https://lh3.googleusercontent.com/d/${id}=w1000" -o /tmp/x; then ok=1; break; fi
+              sleep 3
+            done
+            if [ $ok = 1 ]; then
+              convert /tmp/x -resize '800x800>' -quality 82 -strip "img/v/$id.jpg" || { echo "BAD $id"; rm -f "img/v/$id.jpg"; fail=$((fail+1)); }
+            else echo "FAIL $id"; fail=$((fail+1)); fi
+          done < tools/vesti_ids.txt
+          echo "files: $(ls img/v | wc -l) failed: $fail"
+      - name: Commit
+        run: |
+          git config user.name "ANNAMALAIYAAR TEX"
+          git config user.email "annamalaiyaar280@gmail.com"
+          git add img/v
+          git diff --cached --quiet || git commit -m "Vesti photos copied from Drive"
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main
