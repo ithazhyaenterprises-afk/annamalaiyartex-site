@@ -205,6 +205,9 @@ body.pv .totop,body.open .totop{display:none}
 .sgt{width:100%;border-collapse:collapse;margin:8px 0}.sgt td,.sgt th{border:1px solid var(--line);padding:7px 10px;text-align:center}.sgt th{background:var(--ivory)}
 .sgl{background:none;border:0;color:var(--mar);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:4px 0}
 .notify{display:block;width:100%;padding:13px;border:2px solid var(--mar);background:#fff;color:var(--mar);border-radius:12px;font:inherit;font-weight:700;text-align:center;text-decoration:none;margin-top:8px}
+.care{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--ivory,#fbf6ee);font-size:13px;line-height:1.7;color:var(--mut)}.care a{color:var(--mar);font-weight:600}
+.bnav{display:none}
+@media(max-width:900px){.bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:4px 0 calc(4px + env(safe-area-inset-bottom))}.bnav button{flex:1;background:none;border:0;font:inherit;font-size:11px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0;cursor:pointer;position:relative}.bnav i{font-style:normal;font-size:20px;line-height:1.1}.bnav span.c{position:absolute;top:0;left:55%;background:var(--mar);color:#fff;border-radius:999px;font-size:10px;padding:0 5px}body{padding-bottom:62px}}
 .instb{background:var(--gold,#c9a24a);color:#3e0710;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
 .hapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.hapgrid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block}
 .pinb{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}.pinb b{display:block;margin-bottom:6px;color:var(--mar)}.pinr{display:flex;gap:8px}.pinr input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}.pinr button{padding:9px 16px;border:0;border-radius:10px;background:var(--mar);color:#fff;font:inherit;font-weight:600;cursor:pointer}#pinout{margin-top:8px;font-size:14px}
@@ -496,7 +499,7 @@ fam_3:{ta:'குழந்தைகள் — வேட்டி சட்டை
 fam_4:{ta:'பட்டுப் பாவாடை சட்டை',en:'Pattu Pavadai Sattai',hi:'पट्टू पावाडै सट्टै',te:'పట్టు పరికిణీ',kn:'ರೇಷ್ಮೆ ಲಂಗ ದಾವಣಿ',ml:'പട്ടുപാവാട'},
 fam_view:{ta:'பாருங்கள் →',en:'Shop now →',hi:'देखें →',te:'చూడండి →',kn:'ನೋಡಿ →',ml:'കാണുക →'},
 fam_soon:{ta:'விரைவில்',en:'Coming soon',hi:'जल्द आ रहा है',te:'త్వరలో',kn:'ಶೀಘ್ರದಲ್ಲೇ',ml:'ഉടൻ വരുന്നു'},
-ann_pongal:{ta:'🌾 பொங்கல் சிறப்பு — சேலை + வேட்டி + சட்டை இணை உடைத் தொகுப்புகள் வந்துவிட்டன! 🌾',en:'🌾 Pongal Special — new Combo Sets (Saree + Vesti + Shirt) are here! 🌾',hi:'🌾 पोंगल स्पेशल — नए कॉम्बो सेट (साड़ी + वेष्टी + शर्ट) 🌾',te:'🌾 పొంగల్ స్పెషల్ — కొత్త కాంబో సెట్లు (చీర + పంచె + షర్ట్) 🌾',kn:'🌾 ಪೊಂಗಲ್ ವಿಶೇಷ — ಹೊಸ ಕಾಂಬೋ ಸೆಟ್‌ಗಳು (ಸೀರೆ + ಪಂಚೆ + ಶರ್ಟ್) 🌾',ml:'🌾 പൊങ്കൽ സ്പെഷ്യൽ — പുതിയ കോംബോ സെറ്റുകൾ (സാരി + മുണ്ട് + ഷർട്ട്) 🌾'},
+ann_pongal:{ta:'🌾 பொங்கல் சிறப்பு — சேலை + வேட்டி + சட்டை இணை உடைத் தொகுப்புகள் வந்துவிட்டன! 🌾',en:'🌾 Pongal Special — new Couple Combos (Saree + Vesti + Shirt) are here! 🌾',hi:'🌾 पोंगल स्पेशल — नए कॉम्बो सेट (साड़ी + वेष्टी + शर्ट) 🌾',te:'🌾 పొంగల్ స్పెషల్ — కొత్త కాంబో సెట్లు (చీర + పంచె + షర్ట్) 🌾',kn:'🌾 ಪೊಂಗಲ್ ವಿಶೇಷ — ಹೊಸ ಕಾಂಬೋ ಸೆಟ್‌ಗಳು (ಸೀರೆ + ಪಂಚೆ + ಶರ್ಟ್) 🌾',ml:'🌾 പൊങ്കൽ സ്പെഷ്യൽ — പുതിയ കോംബോ സെറ്റുകൾ (സാരി + മുണ്ട് + ഷർട്ട്) 🌾'},
 new_kick:{ta:'புதிய வரவு',en:'Just arrived',hi:'नया आगमन',te:'కొత్తగా వచ్చినవి',kn:'ಹೊಸ ಆಗಮನ',ml:'പുതിയ വരവ്'},
 occ_kick:{ta:'நிகழ்வுக்கு ஏற்ற சேலை',en:'Shop by occasion',hi:'अवसर के अनुसार',te:'సందర్భం ప్రకారం',kn:'ಸಂದರ್ಭದ ಪ್ರಕಾರ',ml:'അവസരം അനുസരിച്ച്'},
 occ_h:{ta:'எந்த நிகழ்வுக்கு?',en:'What is the occasion?',hi:'कौन सा अवसर?',te:'ఏ సందర్భం?',kn:'ಯಾವ ಸಂದರ್ಭ?',ml:'ഏത് അവസരം?'},
@@ -517,6 +520,13 @@ sp_mkt:{ta:'தயாரித்து விற்பவர்',en:'Made & sol
 sp_mrp:{ta:'MRP',en:'MRP',hi:'MRP',te:'MRP',kn:'MRP',ml:'MRP'},
 incl_tax:{ta:'அனைத்து வரிகளும் உட்பட',en:'incl. of all taxes',hi:'सभी करों सहित',te:'అన్ని పన్నులతో',kn:'ಎಲ್ಲಾ ತೆರಿಗೆ ಸೇರಿ',ml:'എല്ലാ നികുതികളും ഉൾപ്പെടെ'},
 pop_h:{ta:'பிரபல தேடல்கள்:',en:'Popular searches:',hi:'लोकप्रिय खोजें:',te:'ప్రముఖ శోధనలు:',kn:'ಜನಪ್ರಿಯ ಹುಡುಕಾಟಗಳು:',ml:'ജനപ്രിയ തിരയലുകൾ:'},
+sell_fast:{ta:'வேகமாக விற்கிறது!',en:'selling fast!',hi:'तेज़ी से बिक रहा है!',te:'వేగంగా అమ్ముడవుతోంది!',kn:'ವೇಗವಾಗಿ ಮಾರಾಟವಾಗುತ್ತಿದೆ!',ml:'വേഗത്തിൽ വിറ്റുപോകുന്നു!'},
+care:{ta:'முதல் துவைப்புக்கு Dry wash செய்யவும்.',en:'Dry wash recommended for the first wash.',hi:'पहली धुलाई ड्राई वॉश करें।',te:'మొదటి ఉతుకు డ్రై వాష్ చేయండి.',kn:'ಮೊದಲ ತೊಳೆಯುವಿಕೆಗೆ ಡ್ರೈ ವಾಷ್ ಮಾಡಿ.',ml:'ആദ്യത്തെ കഴുകലിന് ഡ്രൈ വാഷ് ചെയ്യുക.'},
+colnote:{ta:'Photo வெளிச்சத்தால் நிறம் சிறிது மாறுபடலாம்.',en:'Colour may vary slightly due to photo lighting.',hi:'फ़ोटो की रोशनी से रंग थोड़ा अलग दिख सकता है।',te:'ఫోటో వెలుతురు వల్ల రంగు కొంచెం మారవచ్చు.',kn:'ಫೋಟೋ ಬೆಳಕಿನಿಂದ ಬಣ್ಣ ಸ್ವಲ್ಪ ಬದಲಾಗಬಹುದು.',ml:'ഫോട്ടോയിലെ വെളിച്ചം കാരണം നിറം അൽപം വ്യത്യാസപ്പെടാം.'},
+support:{ta:'சந்தேகமா? WhatsApp:',en:'Questions? WhatsApp us:',hi:'सवाल? WhatsApp करें:',te:'ప్రశ్నలు? WhatsApp:',kn:'ಪ್ರಶ್ನೆಗಳು? WhatsApp:',ml:'സംശയങ്ങൾ? WhatsApp:'},
+bn_home:{ta:'முகப்பு',en:'Home',hi:'होम',te:'హోమ్',kn:'ಮುಖಪುಟ',ml:'ഹോം'},
+bn_search:{ta:'தேடு',en:'Search',hi:'खोजें',te:'వెతకండి',kn:'ಹುಡುಕಿ',ml:'തിരയുക'},
+bn_wish:{ta:'விருப்பம்',en:'Wishlist',hi:'विशलिस्ट',te:'విష్‌లిస్ట్',kn:'ವಿಶ್‌ಲಿಸ್ಟ್',ml:'വിഷ്‌ലിസ്റ്റ്'},
 budget:{ta:'உங்கள் பட்ஜெட்:',en:'Your budget:',hi:'आपका बजट:',te:'మీ బడ్జెట్:',kn:'ನಿಮ್ಮ ಬಜೆಟ್:',ml:'നിങ്ങളുടെ ബജറ്റ്:'},
 pr_u1k:{ta:'₹1,000-க்குள்',en:'Under ₹1,000',hi:'₹1,000 से कम',te:'₹1,000 లోపు',kn:'₹1,000 ಒಳಗೆ',ml:'₹1,000-ൽ താഴെ'},
 pr_1k:{ta:'₹1,000 – ₹1,500',en:'₹1,000 – ₹1,500',hi:'₹1,000 – ₹1,500',te:'₹1,000 – ₹1,500',kn:'₹1,000 – ₹1,500',ml:'₹1,000 – ₹1,500'},
@@ -537,8 +547,8 @@ pin_ph:{ta:'உங்கள் Pincode',en:'Your pincode',hi:'आपका प�
 pin_btn:{ta:'பார்',en:'Check',hi:'जांचें',te:'చూడండి',kn:'ನೋಡಿ',ml:'നോക്കുക'},
 pin_err:{ta:'சரியான 6 இலக்க Pincode கொடுங்கள்.',en:'Please enter a valid 6-digit pincode.',hi:'कृपया सही 6 अंकों का पिनकोड डालें।',te:'సరైన 6 అంకెల పిన్‌కోడ్ ఇవ్వండి.',kn:'ಸರಿಯಾದ 6 ಅಂಕಿಯ ಪಿನ್‌ಕೋಡ್ ನೀಡಿ.',ml:'ശരിയായ 6 അക്ക പിൻകോഡ് നൽകുക.'},
 pin_ok:{ta:'✓ {pin}-க்கு இலவச delivery — payment-க்கு பின் சுமார் {d} நாளில் வந்து சேரும்.',en:'✓ Free delivery to {pin} — reaches you in about {d} days after payment.',hi:'✓ {pin} पर मुफ़्त डिलीवरी — भुगतान के बाद लगभग {d} दिन में पहुँचेगा।',te:'✓ {pin} కి ఉచిత డెలివరీ — చెల్లింపు తర్వాత సుమారు {d} రోజుల్లో చేరుతుంది.',kn:'✓ {pin} ಗೆ ಉಚಿತ ಡೆಲಿವರಿ — ಪಾವತಿಯ ನಂತರ ಸುಮಾರು {d} ದಿನಗಳಲ್ಲಿ ತಲುಪುತ್ತದೆ.',ml:'✓ {pin} ലേക്ക് സൗജന്യ ഡെലിവറി — പണമടച്ച ശേഷം ഏകദേശം {d} ദിവസത്തിനുള്ളിൽ എത്തും.'},
-pongal_cd:{ta:'🌾 பொங்கலுக்கு இன்னும் {n} நாள் — புதிய Combo Sets (சேலை + வேட்டி + சட்டை) வந்துவிட்டன! 🌾',en:'🌾 Pongal in {n} days — new Combo Sets (Saree + Vesti + Shirt) are here! 🌾',hi:'🌾 पोंगल में {n} दिन बाकी — नए कॉम्बो सेट (साड़ी + वेष्टि + शर्ट) आ गए! 🌾',te:'🌾 పొంగల్‌కు {n} రోజులు — కొత్త కాంబో సెట్లు (చీర + పంచె + చొక్కా) వచ్చాయి! 🌾',kn:'🌾 ಪೊಂಗಲ್‌ಗೆ {n} ದಿನ — ಹೊಸ ಕಾಂಬೊ ಸೆಟ್‌ಗಳು (ಸೀರೆ + ಪಂಚೆ + ಶರ್ಟ್) ಬಂದಿವೆ! 🌾',ml:'🌾 പൊങ്കലിന് {n} ദിവസം — പുതിയ കോംബോ സെറ്റുകൾ (സാരി + മുണ്ട് + ഷർട്ട്) എത്തി! 🌾'},
-pongal_day:{ta:'🌾 இனிய பொங்கல் நல்வாழ்த்துகள்! புதிய Combo Sets பாருங்கள் 🌾',en:'🌾 Happy Pongal! See our new Combo Sets 🌾',hi:'🌾 पोंगल की शुभकामनाएँ! नए कॉम्बो सेट देखें 🌾',te:'🌾 పొంగల్ శుభాకాంక్షలు! కొత్త కాంబో సెట్లు చూడండి 🌾',kn:'🌾 ಪೊಂಗಲ್ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು! ಹೊಸ ಕಾಂಬೊ ಸೆಟ್‌ಗಳನ್ನು ನೋಡಿ 🌾',ml:'🌾 പൊങ്കൽ ആശംസകൾ! പുതിയ കോംബോ സെറ്റുകൾ കാണൂ 🌾'},
+pongal_cd:{ta:'🌾 பொங்கலுக்கு இன்னும் {n} நாள் — புதிய Combo Sets (சேலை + வேட்டி + சட்டை) வந்துவிட்டன! 🌾',en:'🌾 Pongal in {n} days — new Couple Combos (Saree + Vesti + Shirt) are here! 🌾',hi:'🌾 पोंगल में {n} दिन बाकी — नए कॉम्बो सेट (साड़ी + वेष्टि + शर्ट) आ गए! 🌾',te:'🌾 పొంగల్‌కు {n} రోజులు — కొత్త కాంబో సెట్లు (చీర + పంచె + చొక్కా) వచ్చాయి! 🌾',kn:'🌾 ಪೊಂಗಲ್‌ಗೆ {n} ದಿನ — ಹೊಸ ಕಾಂಬೊ ಸೆಟ್‌ಗಳು (ಸೀರೆ + ಪಂಚೆ + ಶರ್ಟ್) ಬಂದಿವೆ! 🌾',ml:'🌾 പൊങ്കലിന് {n} ദിവസം — പുതിയ കോംബോ സെറ്റുകൾ (സാരി + മുണ്ട് + ഷർട്ട്) എത്തി! 🌾'},
+pongal_day:{ta:'🌾 இனிய பொங்கல் நல்வாழ்த்துகள்! புதிய Combo Sets பாருங்கள் 🌾',en:'🌾 Happy Pongal! See our new Couple Combos 🌾',hi:'🌾 पोंगल की शुभकामनाएँ! नए कॉम्बो सेट देखें 🌾',te:'🌾 పొంగల్ శుభాకాంక్షలు! కొత్త కాంబో సెట్లు చూడండి 🌾',kn:'🌾 ಪೊಂಗಲ್ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು! ಹೊಸ ಕಾಂಬೊ ಸೆಟ್‌ಗಳನ್ನು ನೋಡಿ 🌾',ml:'🌾 പൊങ്കൽ ആശംസകൾ! പുതിയ കോംബോ സെറ്റുകൾ കാണൂ 🌾'},
 new_h:{ta:'புதிய வடிவமைப்புகள்',en:'New Arrivals',hi:'नए डिज़ाइन',te:'కొత్త డిజైన్లు',kn:'ಹೊಸ ವಿನ್ಯಾಸಗಳು',ml:'പുതിയ ഡിസൈനുകൾ'},
 ann:{ta:'✦ சுபமுகூர்த்தப் பட்டுச் சேலை தயாரிப்பாளர் · நேரடி விற்பனை · UPI payment · WhatsApp order உதவி ✦',en:'✦ Makers of auspicious wedding silk sarees · Direct sale · UPI payment · WhatsApp order help ✦',hi:'✦ शुभ मुहूर्त रेशमी साड़ी निर्माता · सीधी बिक्री · UPI भुगतान · WhatsApp ऑर्डर सहायता ✦',te:'✦ శుభముహూర్తపు పట్టు చీరల తయారీదారులు · నేరుగా అమ్మకం · UPI చెల్లింపు · WhatsApp ఆర్డర్ సహాయం ✦',kn:'✦ ಶುಭಮುಹೂರ್ತದ ರೇಷ್ಮೆ ಸೀರೆ ತಯಾರಕರು · ನೇರ ಮಾರಾಟ · UPI ಪಾವತಿ · WhatsApp ಆರ್ಡರ್ ಸಹಾಯ ✦',ml:'✦ ശുഭമുഹൂർത്ത പട്ടുസാരി നിർമ്മാതാക്കൾ · നേരിട്ടുള്ള വിൽപ്പന · UPI പേയ്‌മെന്റ് · WhatsApp ഓർഡർ സഹായം ✦'},
 nav_col:{ta:'தொகுப்புகள்',en:'Collections',hi:'संग्रह',te:'సేకరణలు',kn:'ಸಂಗ್ರಹಗಳು',ml:'ശേഖരങ്ങൾ'},
@@ -664,7 +674,7 @@ const CFG = {
 const OLDIMG = 'https://6b0ed5b00f399b420879b8cc--annamalaiyartex.netlify.app/';
 /* ======= விலை பட்டியல் (₹) — விலை மாற்ற இங்கே மட்டும் மாற்றவும் ======= */
 const CATS = [
-  {id:'combo',     name:'Combo Set (Saree + Vesti + Shirt)', ta:'இணை உடைத் தொகுப்பு (சேலை + வேட்டி + சட்டை)', price:1625, n:210, local:true, prices:{203:1295,204:1295,205:1295,206:1295,207:1295,208:1295,209:1295,210:1295,199:2435,200:2435,201:2435,202:2435,179:2435,180:2435,181:2435,182:2435,183:2435,184:2435,185:2435,186:2435,187:2435,188:2435,189:2435,190:2435,191:2435,192:2435,193:2435,194:2435,195:2435,196:2435,197:2435,198:2435,12:1295,13:1295,14:1295,15:1295,16:1295,17:1295,18:1295,19:1295,20:1295,21:1295,22:1295,23:1295,24:1295,25:1295,26:1475,27:1475,28:1475,29:1475,30:1415,31:1415,32:1415,33:1535,34:1535,35:1535,36:1535,37:1535,38:1535,39:1535,40:1535,41:1535,42:1535,43:1535,44:1535,45:1535,46:1535,47:1535,48:1535,49:1535,50:1535,51:1535,52:1535,53:1535,54:1535,55:1535,56:1535,57:1535,58:1535,59:1535,60:1535,61:1535,62:1535,63:1535,64:1535,65:1535,66:1535,67:1535,68:1535,69:1535,70:1625,71:1625,72:1625,73:1625,74:1625,75:1625,76:1625,77:1625,78:1625,79:1625,80:1625,81:1625,82:1625,83:1625,84:1625,85:1625,86:1625,87:1625,88:1625,89:1625,90:1625,91:1625,92:1625,93:1625,94:1625,95:1625,96:1625,97:1625,98:1625,99:1625,100:1625,101:1625,102:1625,103:1625,104:1625,105:1625,106:1565,107:1565,108:1565,109:1565,110:1565,111:1565,112:1565,113:1565,114:1415,115:1415,116:1415,117:1415,118:1415,119:1415,120:1415,121:1415,122:1415,123:1415,124:1415,125:1415,126:1535,127:1535,128:1535,129:1535,130:1535,131:1535,132:1475,133:1475,134:1475,135:1475,136:1475,137:1475,138:1475,139:1475,140:1535,141:1535,142:1535,143:1535,144:1535,145:1535,146:1535,147:1535,148:1535,149:1535,150:1535,151:1535,152:1535,153:1535,154:1535,155:1535,156:2015,157:2015,158:2015,159:2015,160:2015,161:2015,162:2015,163:2015,164:2015,165:2015,166:2015,167:2015,168:2015,169:2015,170:1775,171:1775,172:1775,173:1775,174:1775,175:1775,176:1775,177:1775,178:1775}},
+  {id:'combo',     name:'Couple Combo (Saree + Vesti + Shirt)', ta:'இணை உடைத் தொகுப்பு (சேலை + வேட்டி + சட்டை)', price:1625, n:210, local:true, prices:{203:1295,204:1295,205:1295,206:1295,207:1295,208:1295,209:1295,210:1295,199:2435,200:2435,201:2435,202:2435,179:2435,180:2435,181:2435,182:2435,183:2435,184:2435,185:2435,186:2435,187:2435,188:2435,189:2435,190:2435,191:2435,192:2435,193:2435,194:2435,195:2435,196:2435,197:2435,198:2435,12:1295,13:1295,14:1295,15:1295,16:1295,17:1295,18:1295,19:1295,20:1295,21:1295,22:1295,23:1295,24:1295,25:1295,26:1475,27:1475,28:1475,29:1475,30:1415,31:1415,32:1415,33:1535,34:1535,35:1535,36:1535,37:1535,38:1535,39:1535,40:1535,41:1535,42:1535,43:1535,44:1535,45:1535,46:1535,47:1535,48:1535,49:1535,50:1535,51:1535,52:1535,53:1535,54:1535,55:1535,56:1535,57:1535,58:1535,59:1535,60:1535,61:1535,62:1535,63:1535,64:1535,65:1535,66:1535,67:1535,68:1535,69:1535,70:1625,71:1625,72:1625,73:1625,74:1625,75:1625,76:1625,77:1625,78:1625,79:1625,80:1625,81:1625,82:1625,83:1625,84:1625,85:1625,86:1625,87:1625,88:1625,89:1625,90:1625,91:1625,92:1625,93:1625,94:1625,95:1625,96:1625,97:1625,98:1625,99:1625,100:1625,101:1625,102:1625,103:1625,104:1625,105:1625,106:1565,107:1565,108:1565,109:1565,110:1565,111:1565,112:1565,113:1565,114:1415,115:1415,116:1415,117:1415,118:1415,119:1415,120:1415,121:1415,122:1415,123:1415,124:1415,125:1415,126:1535,127:1535,128:1535,129:1535,130:1535,131:1535,132:1475,133:1475,134:1475,135:1475,136:1475,137:1475,138:1475,139:1475,140:1535,141:1535,142:1535,143:1535,144:1535,145:1535,146:1535,147:1535,148:1535,149:1535,150:1535,151:1535,152:1535,153:1535,154:1535,155:1535,156:2015,157:2015,158:2015,159:2015,160:2015,161:2015,162:2015,163:2015,164:2015,165:2015,166:2015,167:2015,168:2015,169:2015,170:1775,171:1775,172:1775,173:1775,174:1775,175:1775,176:1775,177:1775,178:1775}},
   {id:'wedding',   name:'Wedding Saree', ta:'திருமணச் சேலை', price:1785, n:22, local:true},
   {id:'spacesilk', name:'Space Silk Saree', ta:'விண் பட்டுச் சேலை', price:855, n:10, local:true},
   {id:'kalamkari', name:'Kalamkari Saree', ta:'எழுதுகோல் ஓவியச் சேலை', price:785, n:2, local:true},
@@ -791,7 +801,7 @@ $('#more').onclick=()=>{shown+=24;renderGrid()};
 
 const inCart=id=>cart.filter(i=>i.id===id).reduce((s,i)=>s+i.q,0);
 const left=id=>{const p=byId(id);return p.stock==null?Infinity:p.stock-inCart(id)};
-const lowTxt=p=>p.stock>0&&p.stock<=3?`<div class="low">${p.stock} ${T('left')}</div>`:'';
+const lowTxt=p=>p.stock>0&&p.stock<=3?`<div class="low">⚡ ${p.stock} ${T('left')} — ${T('sell_fast')}</div>`:'';
 function addToCart(id,q=1,size=''){q=Math.min(q,left(id));if(q<1)return false;const it=cart.find(i=>i.id===id&&(i.size||'')===size);it?it.q+=q:cart.push(size?{id,q,size}:{id,q});save();$('#cc').textContent=count();return true}
 const withSize=(p,i)=>p.name+(i.size?' – Size '+i.size:'');
 $('#grid').addEventListener('click',e=>{
@@ -837,6 +847,7 @@ function openView(id){
     <button class="big" id="vadd"${p.stock===0?' disabled':''}>${T('add')}</button>${p.stock===0?`<a class="notify" href="${waNotify(p)}" target="_blank" rel="noopener">${T('notify')}</a>`:`<button class="big alt" id="vbuy">${T('buy')}</button>`}
     <a class="lbtn" style="text-align:center;text-decoration:none" href="${waAsk(p)}" target="_blank" rel="noopener">✆ ${T('ask_wa')}</a>
     <a class="vcall" href="${waVideo(p)}" target="_blank" rel="noopener">📹 ${T('vcall')}</a>
+    <div class="care">🧺 ${T('care')}<br>📷 ${T('colnote')}<br>💬 ${T('support')} <a href="https://wa.me/${CFG.whatsapp}" target="_blank" rel="noopener">+${CFG.whatsapp.replace(/^91/,'91 ')}</a></div>
     <div class="vtrust"><div>✓<br>${T('quality')}</div><div>₹<br>${T('secure')}</div><div>✆<br>${T('wa_help')}</div></div>
     <p class="small">${p.kind==='vesti'?T('note_v'):T('note_s')}</p></div></div>
     <div class="vtabs"><div class="vtb" role="tablist"><button role="tab" data-tab="d" aria-selected="true">${T('tab_desc')}</button><button role="tab" data-tab="s" aria-selected="false">${T('tab_specs')}</button><button role="tab" data-tab="r" aria-selected="false">${T('tab_rev')} (0)</button></div>
@@ -1073,7 +1084,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
 $('#instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').hidden=true};
 addEventListener('appinstalled',()=>{$('#instBtn').hidden=true});
-window.__AT={P,CATS,FILTERS,byId,get tiles(){return tileData}};
+window.__AT={P,CATS,FILTERS,byId,T,get tiles(){return tileData}};
 /* Google Sheet-லிருந்து stock / விலை */
 function parseCSV(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
   if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
@@ -1102,6 +1113,15 @@ if(CFG.stockSheet){
   }).catch(e=>console.warn('Stock sheet load failed',e));
 }
 }
+</script>
+<nav class="bnav" id="bnav"><button data-bn="home"><i>🏠</i><b data-i18n="bn_home"></b></button><button data-bn="search"><i>🔍</i><b data-i18n="bn_search"></b></button><button data-bn="wish"><i>♡</i><b data-i18n="bn_wish"></b><span class="c" id="bnw">0</span></button><button data-bn="cart"><i>🛒</i><b data-i18n="cart"></b><span class="c" id="bnc">0</span></button></nav>
+<script>
+document.getElementById('bnav').addEventListener('click',e=>{const b=e.target.closest('[data-bn]');if(!b)return;const k=b.dataset.bn;
+ if(k==='home'){try{closeView()}catch(_){}scrollTo({top:0,behavior:'smooth'})}
+ else if(k==='search'){const q=document.getElementById('q');q.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>q.focus(),350)}
+ else if(k==='wish')document.getElementById('openWish').click();else document.getElementById('openCart').click()});
+try{document.querySelectorAll('#bnav [data-i18n]').forEach(e=>e.textContent=window.__AT.T(e.dataset.i18n))}catch(_){}
+setInterval(()=>{const w=document.getElementById('wc'),c=document.getElementById('cc');document.getElementById('bnw').textContent=w?w.textContent:0;document.getElementById('bnc').textContent=c?c.textContent:0},700);
 </script>
 </body>
 </html>
