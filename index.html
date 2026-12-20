@@ -729,7 +729,7 @@ const HQ=new Set(["banarasi-01.jpg", "banarasi-02.jpg", "combo-01.jpg", "combo-0
 P.forEach(p=>{const b=p.img.split('/').pop();if(p.img.startsWith('img/')&&HQ.has(b))p.imgs[0]='img/hq/'+b});
 const VN={};VDATA.forEach(([cid,col,ids])=>{const c=VCATS.find(x=>x.id===cid);if(!c||!ids.length)return;VN[cid]=(VN[cid]||0)+1;const vcode='AT-'+(CODE[cid]||cid.toUpperCase())+'-'+String(VN[cid]).padStart(2,'0');
   const colour=col.replace(/ Tissue$/,''),slug=(colour||'white').toLowerCase().replace(/[^a-z0-9]+/g,'-');
-  P.push({id:'v-'+cid+'-'+slug,code:vcode,cat:cid,grp:c.grp,kind:'vesti',tag:'Vesti',name:c.name+(colour?' – '+colour:'')+(c.style?' ('+c.style+')':''),ta:'வேட்டி சட்டை',price:c.price,img:GD(ids[0],500),imgs:ids.map(i=>GD(i,1000))})});
+  P.push({id:'v-'+cid+'-'+slug,code:vcode,cat:cid,grp:c.grp,kind:'vesti',tag:'Vesti',name:c.name+(colour?' – '+colour:'')+(c.style?' ('+c.style+')':''),ta:'வேட்டி சட்டை',price:c.price,img:GD(ids[0],500),imgs:ids.map(i=>`img/vhq/${i}.jpg`)})});
 const byId=id=>P.find(p=>p.id===id);
 const isHot=p=>(CFG.hot||[]).some(h=>h===p.cat||h.toLowerCase()===(p.code||'').toLowerCase());
 const mrpOf=p=>p.kind==='saree'&&CFG.mrpMarkup>1?Math.round(p.price*CFG.mrpMarkup):0;
