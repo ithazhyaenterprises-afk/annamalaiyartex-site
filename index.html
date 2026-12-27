@@ -349,6 +349,51 @@ label{display:block;font-weight:600;margin:12px 0 4px}
  .kchips{gap:6px;margin:0 0 12px}.kchips button{padding:7px 12px;font-size:13px}.grid .kh{font-size:17px}
  .pchips{gap:6px;margin:2px 0 14px}.pchips button{padding:6px 11px;font-size:12.5px}
 }
+
+/* ==== LUXURY LAYER ==== */
+body{background:radial-gradient(1200px 600px at 50% -200px,#fff8ea,transparent),var(--bg)}
+.card{background:linear-gradient(180deg,#fffdf8,#fbf3e4);border:1px solid #e3cc9c;border-radius:4px;box-shadow:0 1px 0 #fff inset,0 6px 18px #3e07100d;transition:box-shadow .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 26px 50px -18px #3e071040,0 0 0 1px #c79a3e55}
+.card .pic{border-bottom:1px solid #e3cc9c}
+.card .pic::after{content:"";position:absolute;inset:8px;border:1px solid #f3dfae99;pointer-events:none;transition:inset .5s,border-color .5s}
+.card:hover .pic::after{inset:12px;border-color:#f3dfae}
+.card .pic img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .pic img{transform:scale(1.07)}
+.card .in{align-items:center;text-align:center;padding:16px 16px 18px}
+.card h3{font-weight:500;letter-spacing:.01em;color:var(--mar3)}
+.card .in::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);order:2;margin:2px auto}
+.card .in>.code{order:1}.card .in>h3{order:3}.card .in>.vend{order:4}.card .in>.price{order:5}.card .in>.low{order:6}.card .in>.add{order:7}
+.card .price{font-family:'Cormorant Garamond',serif;color:var(--mar);font-size:22px;font-weight:600}
+.card .price s,.card .mrp{font-family:inherit}
+.code{background:transparent;border:0;border-bottom:1px solid #e3cc9c;border-radius:0;padding:0 2px 1px;color:var(--goldd)}
+.tag{border-radius:2px;font-family:Cinzel,serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:9.5px;padding:4px 10px;background:#2a040ae6}
+.offb{border-radius:2px;letter-spacing:.06em}
+.hotb{border-radius:2px;background:linear-gradient(180deg,#8a1a2c,#5a0c18);border:1px solid #c79a3e88;color:var(--gold2)}
+.wishb{background:#fffaf2e6!important;border:1px solid #e3cc9c!important;color:var(--mar)!important;backdrop-filter:blur(4px)}
+.add{width:100%;border-radius:2px;background:linear-gradient(180deg,#7d1426,var(--mar2));border:1px solid var(--goldd);color:var(--gold2);font-family:Cinzel,serif;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;position:relative;overflow:hidden;transition:color .3s,background .3s}
+.add::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff40,transparent);transform:skewX(-20deg);transition:left .7s}
+.add:hover::after{left:130%}
+.add:hover{color:#fff}
+.add.askb,.big.askbig{background:linear-gradient(180deg,#f4dd9c,var(--gold) 60%,#a8812f);color:var(--mar3);border:1px solid #9b7428;font-weight:700}
+.add.askb:hover,.big.askbig:hover{color:var(--mar3);filter:brightness(1.05)}
+.price.askp{font-family:Cinzel,serif!important;font-size:12px!important;letter-spacing:.2em;text-transform:uppercase;color:var(--goldd)!important}
+.big{border-radius:2px;font-family:Cinzel,serif;letter-spacing:.14em;text-transform:uppercase}
+.kchips button,.pchips button{border-radius:2px;font-family:Cinzel,serif;letter-spacing:.08em;font-weight:600}
+.kchips button[aria-pressed=true]{background:linear-gradient(180deg,#7d1426,var(--mar2));color:var(--gold2);border-color:var(--goldd)}
+.grid .kh{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;text-align:center;border:0;padding:18px 0 8px;letter-spacing:.02em}
+.grid .kh::after{content:"✦";display:block;color:var(--gold);font-size:12px;margin-top:4px}
+.tile{border-radius:4px!important}
+.tile::before{border-radius:2px!important;border-color:#f3dfaecc!important}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in-v{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:900px){
+ .card .in{padding:10px 8px 12px}
+ .card .price{font-size:18px}
+ .add{font-size:11px;letter-spacing:.1em}
+ .grid .kh{font-size:21px}
+ .card .pic::after{inset:5px}
+}
 </style>
 </head>
 <body>
@@ -1168,6 +1213,11 @@ if(CFG.stockSheet){
   }).catch(e=>console.warn('Stock sheet load failed',e));
 }
 }
+
+/* luxury: reveal cards on scroll */
+(function(){if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-v');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'});
+const scan=()=>document.querySelectorAll('.card:not(.reveal),.tile:not(.reveal)').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()})();
 </script>
 <nav class="bnav" id="bnav"><button data-bn="home"><i>🏠</i><b data-i18n="bn_home"></b></button><button data-bn="search"><i>🔍</i><b data-i18n="bn_search"></b></button><button data-bn="wish"><i>♡</i><b data-i18n="bn_wish"></b><span class="c" id="bnw">0</span></button><button data-bn="cart"><i>🛒</i><b data-i18n="cart"></b><span class="c" id="bnc">0</span></button></nav>
 <script>
