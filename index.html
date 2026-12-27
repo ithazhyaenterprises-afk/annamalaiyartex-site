@@ -210,7 +210,7 @@ body.pv .totop,body.open .totop{display:none}
 @media(max-width:900px){.bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:4px 0 calc(4px + env(safe-area-inset-bottom))}.bnav button{flex:1;background:none;border:0;font:inherit;font-size:11px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0;cursor:pointer;position:relative}.bnav i{font-style:normal;font-size:20px;line-height:1.1}.bnav span.c{position:absolute;top:0;left:55%;background:var(--mar);color:#fff;border-radius:999px;font-size:10px;padding:0 5px}body{padding-bottom:62px}}
 .instb{background:var(--gold,#c9a24a);color:#3e0710;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
 .hapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.hapgrid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block}
-.pinb{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}.pinb b{display:block;margin-bottom:6px;color:var(--mar)}.pinr{display:flex;gap:8px}.pinr input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}.pinr button{padding:9px 16px;border:0;border-radius:10px;background:var(--mar);color:#fff;font:inherit;font-weight:600;cursor:pointer}#pinout{margin-top:8px;font-size:14px}
+.pinb{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}.pinb b{display:block;margin-bottom:6px;color:var(--mar)}.pinr{display:flex;gap:8px}.pinr input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}.pinr button{padding:9px 16px;border:0;border-radius:10px;background:var(--mar);color:#fff;font:inherit;font-weight:600;cursor:pointer}#pinout{margin-top:8px;font-size:14px;line-height:1.55}#pinout b{display:inline;margin:0;color:inherit}
 .trk input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:6px 0 12px}.trk button{padding:11px 20px;border:0;border-radius:10px;background:#1f8a4c;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .page{padding:30px clamp(20px,4vw,40px) 34px;max-width:760px}
 .page h2{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--mar);margin-bottom:6px}
@@ -424,6 +424,7 @@ background:#ffffff;animation:inOut .9s ease 4.4s forwards;cursor:pointer}
 #intro .iskip{position:absolute;bottom:18px;right:18px;color:rgba(120,30,30,.55);font:12px/1 system-ui;letter-spacing:.1em}
 @media (prefers-reduced-motion:reduce){#intro{animation:inOut .4s ease 1.2s forwards}#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
 .shot{width:100%;min-height:48px;border-color:#1f8a4c;color:#17663a;line-height:1.35;padding:9px 16px}
+.etab:empty{display:none}.etab{background:#eef7f0;border:1px solid #b9dcc5;border-radius:10px;padding:10px 13px;margin:10px 0;font-size:14.5px;line-height:1.55}.etab .pnf,#pinout .pnf{color:#a3201f;font-weight:600}
 /* unfinished order bar */
 .cont[hidden]{display:none}.cont{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:59;display:flex;align-items:center;gap:12px;width:min(520px,calc(100% - 24px));padding:10px 8px 10px 16px;background:var(--mar3);color:#fff6e2;border:1px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px rgba(40,4,10,.4)}
 .cont>div{flex:1;min-width:0;line-height:1.35;font-size:14.5px}.cont span{display:block;color:var(--gold2);font-weight:700}
@@ -751,6 +752,8 @@ install:{ta:'📲 App-ஆக நிறுவு',en:'📲 Install app',hi:'📲 
 pin_h:{ta:'Delivery சரிபார்க்க',en:'Check delivery',hi:'डिलीवरी जांचें',te:'డెలివరీ చెక్ చేయండి',kn:'ಡೆಲಿವರಿ ಪರಿಶೀಲಿಸಿ',ml:'ഡെലിവറി പരിശോധിക്കുക'},
 pin_ph:{ta:'உங்கள் Pincode',en:'Your pincode',hi:'आपका पिनकोड',te:'మీ పిన్‌కోడ్',kn:'ನಿಮ್ಮ ಪಿನ್‌ಕೋಡ್',ml:'നിങ്ങളുടെ പിൻകോഡ്'},
 pin_btn:{ta:'பார்',en:'Check',hi:'जांचें',te:'చూడండి',kn:'ನೋಡಿ',ml:'നോക്കുക'},
+eta:{ta:'Delivery எதிர்பார்க்கும் தேதி',en:'Expected delivery',hi:'अनुमानित डिलीवरी',te:'డెలివరీ అంచనా తేదీ',kn:'ನಿರೀಕ್ಷಿತ ಡೆಲಿವರಿ',ml:'പ്രതീക്ഷിക്കുന്ന ഡെലിവറി'},
+pin_nf:{ta:'இந்த pincode கிடைக்கவில்லை. எண்ணைச் சரிபார்க்கவும்.',en:'We could not find this pincode. Please check the number.',hi:'यह पिनकोड नहीं मिला। कृपया नंबर जाँचें।',te:'ఈ పిన్‌కోడ్ దొరకలేదు. నంబర్ సరిచూడండి.',kn:'ಈ ಪಿನ್‌ಕೋಡ್ ಸಿಗಲಿಲ್ಲ. ಸಂಖ್ಯೆ ಪರಿಶೀಲಿಸಿ.',ml:'ഈ പിൻകോഡ് കണ്ടെത്താനായില്ല. നമ്പർ പരിശോധിക്കുക.'},
 pin_err:{ta:'சரியான 6 இலக்க Pincode கொடுங்கள்.',en:'Please enter a valid 6-digit pincode.',hi:'कृपया सही 6 अंकों का पिनकोड डालें।',te:'సరైన 6 అంకెల పిన్‌కోడ్ ఇవ్వండి.',kn:'ಸರಿಯಾದ 6 ಅಂಕಿಯ ಪಿನ್‌ಕೋಡ್ ನೀಡಿ.',ml:'ശരിയായ 6 അക്ക പിൻകോഡ് നൽകുക.'},
 pin_ok:{ta:'✓ {pin}-க்கு இலவச delivery — payment-க்கு பின் சுமார் {d} நாளில் வந்து சேரும்.',en:'✓ Free delivery to {pin} — reaches you in about {d} days after payment.',hi:'✓ {pin} पर मुफ़्त डिलीवरी — भुगतान के बाद लगभग {d} दिन में पहुँचेगा।',te:'✓ {pin} కి ఉచిత డెలివరీ — చెల్లింపు తర్వాత సుమారు {d} రోజుల్లో చేరుతుంది.',kn:'✓ {pin} ಗೆ ಉಚಿತ ಡೆಲಿವರಿ — ಪಾವತಿಯ ನಂತರ ಸುಮಾರು {d} ದಿನಗಳಲ್ಲಿ ತಲುಪುತ್ತದೆ.',ml:'✓ {pin} ലേക്ക് സൗജന്യ ഡെലിവറി — പണമടച്ച ശേഷം ഏകദേശം {d} ദിവസത്തിനുള്ളിൽ എത്തും.'},
 pongal_cd:{ta:'🌾 பொங்கலுக்கு இன்னும் {n} நாள் — புதிய Combo Sets (சேலை + வேட்டி + சட்டை) வந்துவிட்டன! 🌾',en:'🌾 Pongal in {n} days — new Couple Combos (Saree + Vesti + Shirt) are here! 🌾',hi:'🌾 पोंगल में {n} दिन बाकी — नए कॉम्बो सेट (साड़ी + वेष्टि + शर्ट) आ गए! 🌾',te:'🌾 పొంగల్‌కు {n} రోజులు — కొత్త కాంబో సెట్లు (చీర + పంచె + చొక్కా) వచ్చాయి! 🌾',kn:'🌾 ಪೊಂಗಲ್‌ಗೆ {n} ದಿನ — ಹೊಸ ಕಾಂಬೊ ಸೆಟ್‌ಗಳು (ಸೀರೆ + ಪಂಚೆ + ಶರ್ಟ್) ಬಂದಿವೆ! 🌾',ml:'🌾 പൊങ്കലിന് {n} ദിവസം — പുതിയ കോംബോ സെറ്റുകൾ (സാരി + മുണ്ട് + ഷർട്ട്) എത്തി! 🌾'},
@@ -991,6 +994,19 @@ const MUH={1:[20,28,29],2:[1,5,8,11,12,18,25,26],3:[4,10,11,12,15,18,24,25],4:[4
 const muhList=()=>Object.entries(MUH).flatMap(([m,ds])=>ds.map(d=>new Date(2027,m-1,d)));
 const fmtD=(d,o)=>d.toLocaleDateString(LANG==='en'?'en-IN':LANG+'-IN',o);
 function renderMuh(){const t=new Date();t.setHours(0,0,0,0);const L=muhList().filter(d=>d>=t).slice(0,6);$('#muh').hidden=!L.length;$('#muhrow').innerHTML=L.map(d=>`<div class="md"><b>${d.getDate()}</b><span>${fmtD(d,{month:'short',year:'numeric'})}<br>${fmtD(d,{weekday:'long'})}</span></div>`).join('')}
+/* Delivery days by distance from Elampillai (data/pin/*.json, made from India Post pincode locations).
+   Working days after payment, dispatch included. Change the numbers here:
+   0 = Tamil Nadu and up to 350 km, 1 = up to 900 km, 2 = up to 1600 km, 3 = farther, 4 = North East, J&K, Ladakh, islands */
+const DAYS=[[3,4],[4,6],[5,7],[6,8],[7,10]];
+const PINC={};
+const pinInfo=async v=>{if(!/^[1-9]\d{5}$/.test(v))return null;if(PINC[v])return PINC[v];
+  try{const r=await fetch(`/data/pin/${v.slice(0,2)}.json`);if(r.status===404||r.ok&&!/json/.test(r.headers.get('content-type')||''))return PINC[v]={nf:true,d:pinDays(v).split('–').map(Number)};if(!r.ok)throw 0;const j=await r.json(),x=j.p[v.slice(2)];return PINC[v]=x?{place:j.d[x[0]],d:DAYS[x[1]]}:{nf:true,d:pinDays(v).split('–').map(Number)}}catch(e){return {d:pinDays(v).split('–').map(Number)}}};
+/* Sundays are not counted */
+const addDays=(t,n)=>{const d=new Date(t);while(n>0){d.setDate(d.getDate()+1);if(d.getDay())n--}return d};
+const etaDates=(d,t)=>{const f=x=>x.toLocaleDateString(LANG+'-IN',{weekday:'short',day:'numeric',month:'short'});return f(addDays(t||Date.now(),d[0]))+' – '+f(addDays(t||Date.now(),d[1]))};
+const etaEn=d=>[d[0],d[1]].map(n=>addDays(Date.now(),n).toLocaleDateString('en-IN',{day:'numeric',month:'short'})).join(' – ');
+const etaHTML=o=>!o?'':(o.nf?`<span class="pnf">${T('pin_nf')}</span>`:`${o.place?`📍 ${esc(o.place)}<br>`:''}🚚 ${T('eta')}: <b>${etaDates(o.d)}</b>`);
+const showEta=async(sel,v)=>{const e=$(sel);if(!e)return;if(!/^[1-9]\d{5}$/.test(v)){e.innerHTML='';return}const o=await pinInfo(v),n=$(sel);if(n)n.innerHTML=etaHTML(o)};
 const pinDays=v=>{const a=+v.slice(0,2),b=+v.slice(0,3);if(a>=60&&a<=66)return '3–4';if((a>=50&&a<=59)||(a>=67&&a<=69))return '4–6';if((a>=78&&a<=79)||(a>=17&&a<=19)||b===744)return '7–10';return '5–8'};
 let recent=[];try{recent=JSON.parse(localStorage.getItem('at_recent')||'[]')}catch(e){recent=[]}
 function addRecent(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,12);try{localStorage.setItem('at_recent',JSON.stringify(recent))}catch(e){}renderRecent()}
@@ -1111,7 +1127,7 @@ function openView(id,pre){
   $('#vshare').onclick=async()=>{const url=location.origin+location.pathname+'#p='+p.code;try{if(navigator.share)await navigator.share({title:p.name,text:`${p.name} – ${p.code} – ${pr(p)}`,url});else{await navigator.clipboard.writeText(url);$('#vshare').textContent=T('link_copied');toast(T('link_copied'))}}catch(e){}};
   document.body.classList.add('pv');
   $('#vclose').onclick=closeView;
-  {const chk=()=>{const v=$('#pin').value.trim();$('#pinout').textContent=/^[1-9]\d{5}$/.test(v)?T('pin_ok').replace('{pin}',v).replace('{d}',pinDays(v)):T('pin_err');if(/^[1-9]\d{5}$/.test(v)){cust.pin=v;try{localStorage.setItem('at_pin',v)}catch(e){}}};$('#pinbtn').onclick=chk;$('#pin').onkeydown=e=>{if(e.key==='Enter')chk()};if($('#pin').value)chk()}
+  {const chk=async()=>{const v=$('#pin').value.trim(),o=$('#pinout');if(!/^[1-9]\d{5}$/.test(v)){o.textContent=T('pin_err');return}cust.pin=v;try{localStorage.setItem('at_pin',v)}catch(e){}const i=await pinInfo(v);if(!$('#pin')||$('#pin').value.trim()!==v)return;$('#pinout').innerHTML=i.nf?etaHTML(i):esc(T('pin_ok').replace('{pin}',(i.place?i.place+' ':'')+v).replace('{d}',i.d.join('–')))+`<br>🚚 ${T('eta')}: <b>${etaDates(i.d)}</b>`};$('#pinbtn').onclick=chk;$('#pin').onkeydown=e=>{if(e.key==='Enter')chk()};if($('#pin').value)chk()}
   addRecent(p.id);
   if($('#sgbtn'))$('#sgbtn').onclick=()=>{$('#sgbox').hidden=!$('#sgbox').hidden};
   $('#vm').onclick=()=>{vq=Math.max(1,vq-1);$('#vqn').textContent=vq};
@@ -1134,7 +1150,7 @@ function closeView(){document.body.classList.remove('pv');document.title=TITLE0;
 function summaryText(){
   const base=(/^https?:/.test(location.protocol)&&location.hostname?location.origin+'/':'https://annamalaiyartex.netlify.app/');
   return `Order ${orderId} — ANNAMALAIYAAR TEX\n`+cart.map((i,k)=>{const p=byId(i.id);return `\n${k+1}. [${p.code}] ${withSize(p,i)} x${i.q} = ${rs(unitPrice(p,i.size)*i.q)}\n📷 Photo: ${/^https?:/.test(p.img)?p.imgs[0]:base+p.img}`}).join('\n')+'\n'+
-  `${offerOn()?`\nMega Offer ${CFG.offer.pct}% OFF applied`:''}\nTotal: ${rs(total())}\nName: ${cust.name}\nPhone: ${cust.phone}\nAddress: ${cust.addr} - ${cust.pin}`;
+  `${offerOn()?`\nMega Offer ${CFG.offer.pct}% OFF applied`:''}\nTotal: ${rs(total())}\nName: ${cust.name}\nPhone: ${cust.phone}\nAddress: ${cust.addr} - ${cust.pin}`+(PINC[cust.pin]&&PINC[cust.pin].place?`\nPlace: ${PINC[cust.pin].place}`:'')+(PINC[cust.pin]?`\nExpected delivery: ${etaEn(PINC[cust.pin].d)}`:'')+`\nMap: https://www.google.com/maps/search/?api=1&query=${cust.pin}+India`;
 }
 function renderDrawer(){
   const db=$('#db'),df=$('#df');
@@ -1150,18 +1166,19 @@ function renderDrawer(){
       <label for="fn">${T('name')}</label><input id="fn" autocomplete="name" value="${esc(cust.name)}">
       <label for="fp">${T('mobile')}</label><input id="fp" inputmode="numeric" maxlength="10" autocomplete="tel" value="${esc(cust.phone)}">
       <label for="fa">${T('addr')}</label><textarea id="fa" rows="3" autocomplete="street-address">${esc(cust.addr)}</textarea>
-      <label for="fz">${T('pin')}</label><input id="fz" inputmode="numeric" maxlength="6" autocomplete="postal-code" value="${esc(cust.pin)}">
+      <label for="fz">${T('pin')}</label><input id="fz" inputmode="numeric" maxlength="6" autocomplete="postal-code" value="${esc(cust.pin)}"><div class="etab" id="etaF" aria-live="polite"></div>
       <div class="err" id="er"></div></form>`;
-    df.innerHTML=`<div class="tot"><span>${T('total')}</span><span>${rs(total())}</span></div><button class="big" id="toPay">${T('to_pay')}</button>`;
+    df.innerHTML=`<div class="tot"><span>${T('total')}</span><span>${rs(total())}</span></div><button class="big" id="toPay">${T('to_pay')}</button>`;showEta('#etaF',cust.pin);
   } else {
     $('#dt').textContent=T('payment');
     const link=`upi://pay?pa=${encodeURIComponent(CFG.upi)}&pn=${encodeURIComponent(CFG.payee)}&am=${total()}&cu=INR&tn=${encodeURIComponent(orderId)}`;
-    db.innerHTML=`<button class="back" id="bk">${T('back_det')}</button><p>Order ID: <b>${esc(orderId)}</b><br>${T('amount')}: <b>${rs(total())}</b></p>`+
+    db.innerHTML=`<button class="back" id="bk">${T('back_det')}</button><p>Order ID: <b>${esc(orderId)}</b><br>${T('amount')}: <b>${rs(total())}</b></p><div class="etab" id="etaP"></div>`+
       (CFG.upi?`<p>${T('upi_hint')}</p>
       <a class="big alt" href="${esc(link)}">${T('pay_upi')}</a><div class="qr" id="qr"></div><p class="vend" style="text-align:center">UPI ID: ${esc(CFG.upi)}</p>
       <label for="utr">${T('utr')}</label><div class="f"><input id="utr" inputmode="numeric" maxlength="22" aria-describedby="utrh"></div><div class="err" id="er"></div><p class="small" id="utrh" style="margin:6px 0 14px">${T('utr_help')}</p><button type="button" class="lbtn shot" id="shot">${T('utr_shot')}</button>`
       :`<p>${T('online_soon')}</p>
       <a class="big alt" href="https://wa.me/${esc(CFG.whatsapp)}?text=${encodeURIComponent(summaryText())}">${T('wa_send')}</a>`);
+    showEta('#etaP',cust.pin);
     df.innerHTML=CFG.upi?`<button class="big" id="done">${T('confirm')}</button>`:'';
     if(CFG.upi){try{new QRCode($('#qr'),{text:link,width:190,height:190})}catch(e){$('#qr').textContent=T('qr_fail')}}
   }
@@ -1171,7 +1188,7 @@ const getOrders=()=>{try{const o=JSON.parse(localStorage.getItem('at_orders')||'
 const saveOrder=o=>{try{localStorage.setItem('at_orders',JSON.stringify([o,...getOrders().filter(x=>x.id!==o.id)].slice(0,50)))}catch(e){}};
 const ordDate=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
 function ordersHTML(){const L=getOrders();
-  return `<h2>${T('my_ord')}</h2><p>${T('ord_here')}</p>`+(L.length?L.map(o=>`<div class="box ord"><div class="oh"><div><b>${esc(o.id)}</b><span>${esc(ordDate(o.ts))}</span></div><b class="ot">${rs(o.total)}</b></div>${o.items.map(i=>`<a class="oi" href="#p=${esc(i.c)}"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span><b>${esc(i.n)}</b>${esc(i.c)} · x${+i.q} · ${rs(i.amt)}</span></a>`).join('')}<p class="ou">UTR: ${esc(o.utr)}</p><a class="big alt" target="_blank" rel="noopener" href="${esc(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, please share the status of my order.\nOrder ID: ${o.id}\nItems: ${o.items.map(i=>`${i.n} [${i.c}] x${i.q}`).join(', ')}\nTotal: ${rs(o.total)}\nUTR: ${o.utr}`)}`)}">${T('ord_ask')}</a></div>`).join(''):`<p class="empty">${T('ord_none')}</p><a class="big" href="#collections" id="ordShop">${T('ord_shop')}</a>`)+`<p style="margin-top:18px"><a href="#page=track" data-pg="track">${T('ord_other')} →</a></p>`}
+  return `<h2>${T('my_ord')}</h2><p>${T('ord_here')}</p>`+(L.length?L.map(o=>`<div class="box ord"><div class="oh"><div><b>${esc(o.id)}</b><span>${esc(ordDate(o.ts))}</span></div><b class="ot">${rs(o.total)}</b></div>${o.items.map(i=>`<a class="oi" href="#p=${esc(i.c)}"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span><b>${esc(i.n)}</b>${esc(i.c)} · x${+i.q} · ${rs(i.amt)}</span></a>`).join('')}${o.eta?`<p class="ou">🚚 ${T('eta')}: <b>${etaDates(o.eta,o.ts)}</b></p>`:''}<p class="ou">UTR: ${esc(o.utr)}</p><a class="big alt" target="_blank" rel="noopener" href="${esc(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, please share the status of my order.\nOrder ID: ${o.id}\nItems: ${o.items.map(i=>`${i.n} [${i.c}] x${i.q}`).join(', ')}\nTotal: ${rs(o.total)}\nUTR: ${o.utr}`)}`)}">${T('ord_ask')}</a></div>`).join(''):`<p class="empty">${T('ord_none')}</p><a class="big" href="#collections" id="ordShop">${T('ord_shop')}</a>`)+`<p style="margin-top:18px"><a href="#page=track" data-pg="track">${T('ord_other')} →</a></p>`}
 document.addEventListener('click',e=>{if(e.target.closest('#ordShop')){e.preventDefault();closeView();$('#collections').scrollIntoView()}});
 /* customer comes back from the UPI app: take them straight to the UTR box */
 let upiGo=false;document.addEventListener('click',e=>{if(e.target.closest('a[href^="upi:"]')){upiGo=true;hold()}});
@@ -1188,15 +1205,16 @@ const goOn=()=>{const o=payHeld();if(!o)return;orderId=o.orderId||'';cust=o.cust
 const contBar=()=>{const b=$('#cont'),o=payHeld(),on=!!o&&!document.body.classList.contains('open')&&!document.body.classList.contains('pv');b.hidden=!on;if(on){$('#contT').textContent=T('ord_wait');$('#contA').textContent=rs(total());$('#contB').textContent=T('ord_cont')}};
 const resumePay=()=>{if(payAuto()&&!document.body.classList.contains('open'))goOn();contBar()};
 $('#contB').onclick=goOn;$('#contX').onclick=()=>{dropHold();step='cart';orderId='';contBar()};
-$('#drawer').addEventListener('input',e=>{if(e.target.id==='utr')return hold();if(!e.target.closest('#fm'))return;cust={name:$('#fn').value,phone:$('#fp').value,addr:$('#fa').value,pin:$('#fz').value};hold()});
+$('#drawer').addEventListener('input',e=>{if(e.target.id==='utr')return hold();if(!e.target.closest('#fm'))return;cust={name:$('#fn').value,phone:$('#fp').value,addr:$('#fa').value,pin:$('#fz').value};hold();if(e.target.id==='fz')showEta('#etaF',cust.pin.trim())});
 /* phone Back button: go one step back inside the site instead of leaving it */
 {const busy=()=>document.body.classList.contains('open')||document.body.classList.contains('pv'),arm=()=>{if(busy()&&!(history.state&&history.state.at))try{history.pushState({at:1},'',location.href)}catch(e){}};
  let hc=0;document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))hc=Date.now()},true);
  new MutationObserver(()=>{arm();contBar()}).observe(document.body,{attributes:true,attributeFilter:['class']});
  addEventListener('popstate',()=>{if(Date.now()-hc<500)return;
-  if(document.body.classList.contains('open')){if($('#bk')){$('#bk').click();arm()}else closeAll()}
+  const strip=()=>{if(/^#(p|page)=/.test(location.hash))try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}};
+  if(document.body.classList.contains('open')){strip();if($('#bk')){$('#bk').click();arm()}else closeAll()}
   else if(document.body.classList.contains('pv'))closeView();
-  else if(/^#(p|page)=/.test(location.hash))try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}})}
+  else strip()})}
 /* ask our server whether another customer already used this UTR; if the server cannot answer in 5 seconds the order still goes on */
 async function utrTaken(utr){const end=Date.now()+5000;for(let n=0;n<3&&Date.now()<end;n++){const c=new AbortController(),t=setTimeout(()=>c.abort(),Math.max(300,end-Date.now()));try{const r=await fetch('/api/utr',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({utr,id:orderId}),signal:c.signal});if(r.ok){const j=await r.json();if(j.checked)return j.used===true}else if(r.status<500)return false}catch(e){}finally{clearTimeout(t)}await new Promise(r=>setTimeout(r,250))}return false}
 let utrBusy=false;
@@ -1207,10 +1225,10 @@ async function confirmOrder(shot){
     const btn=$('#done');utrBusy=true;btn.disabled=true;btn.textContent=T('utr_chk');$('#er').textContent='';const taken=await utrTaken(utr);utrBusy=false;if(!btn.isConnected)return;btn.disabled=false;btn.textContent=T('confirm');if(taken){$('#er').textContent=T('utr_taken');$('#shot').scrollIntoView({block:'center'});return}}
   const txt=summaryText()+(shot?`\nPayment: UTR not entered. I will send the payment screenshot in this chat.`:`\nUTR: ${utr}`);
   const wl=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt)}`,amt=total();
-  saveOrder({id:orderId,ts:Date.now(),utr,total:amt,items:cart.map(i=>{const p=byId(i.id);return {c:p.code,n:withSize(p,i),img:p.img,q:i.q,amt:unitPrice(p,i.size)*i.q}})});
+  saveOrder({id:orderId,ts:Date.now(),utr,total:amt,eta:(PINC[cust.pin]||{}).d||null,items:cart.map(i=>{const p=byId(i.id);return {c:p.code,n:withSize(p,i),img:p.img,q:i.q,amt:unitPrice(p,i.size)*i.q}})});
   dropHold();
   $('#dt').textContent=T('thanks');
-  $('#db').innerHTML=`<div class="okp" role="status"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 21-23"/></svg><h3>${T(shot?'shot_ok':'pay_ok')}</h3><p class="oa">${rs(amt)}</p><p>Order ID: <b>${esc(orderId)}</b>${shot?'':`<br>UTR: <b>${esc(utr)}</b>`}</p><p>${T('pay_ok2')}</p></div>
+  $('#db').innerHTML=`<div class="okp" role="status"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 21-23"/></svg><h3>${T(shot?'shot_ok':'pay_ok')}</h3><p class="oa">${rs(amt)}</p><p>Order ID: <b>${esc(orderId)}</b>${shot?'':`<br>UTR: <b>${esc(utr)}</b>`}</p>${PINC[cust.pin]?`<div class="etab">🚚 ${T('eta')}: <b>${etaDates(PINC[cust.pin].d)}</b></div>`:''}<p>${T('pay_ok2')}</p></div>
     <p class="okn">${T(shot?'shot_do':'send_must')}</p>
     <a class="big alt" style="margin-bottom:10px" target="_blank" rel="noopener" href="${esc(wl)}">${T('wa_send')}</a>
     <button class="big" type="button" data-pg="orders" style="margin-bottom:10px">${T('my_ord')}</button>
@@ -1327,9 +1345,9 @@ ta:()=>`<h2>எங்களைப் பற்றி</h2>
 <ul><li>தனித்துவமான இளம்பிள்ளை பட்டுச் சேலைகள்</li><li>மொத்த விலை, உயர்ந்த தரம்</li><li>ஒவ்வொரு சேலைக்கும் தனி Code — Code சொன்னாலே போதும்</li><li>இந்தியா முழுவதும் இலவச Shipping, WhatsApp-ல் order உதவி</li></ul>
 <p>தினமும் புதிய வரவுகளுக்கு Instagram-ல் எங்கள் 4,700+ குடும்பத்தில் இணையுங்கள்.</p><div class="soc">${socHTML()}</div>${grpBtn()}`},
 shipping:{en:()=>`<h2>Shipping policy</h2>
-<ul><li><b>Free shipping</b> to all over India.</li><li>Orders are dispatched within <b>1–2 days</b> after your payment is confirmed.</li><li>Delivery usually takes <b>3–5 days</b> after dispatch. Remote areas may take a little longer.</li><li>We share your parcel details on WhatsApp after dispatch.</li></ul>`,
+<ul><li><b>Free shipping</b> to all over India.</li><li>Orders are dispatched within <b>1–2 days</b> after your payment is confirmed.</li><li>Delivery days depend on the distance from Elampillai, Salem to your pincode. Usual time after payment, not counting Sundays:<br>Tamil Nadu and nearby places: <b>${DAYS[0].join('–')} days</b><br>Up to 900 km: <b>${DAYS[1].join('–')} days</b><br>Up to 1,600 km: <b>${DAYS[2].join('–')} days</b><br>Farther places: <b>${DAYS[3].join('–')} days</b><br>North East, Jammu &amp; Kashmir, Ladakh and islands: <b>${DAYS[4].join('–')} days</b></li><li>Enter your pincode on any product or at checkout to see the expected date. Courier or weather delays can change it.</li><li>We share your parcel details on WhatsApp after dispatch.</li></ul><p class="small">Pincode data: Department of Posts, Government of India (data.gov.in, GODL-India).</p>`,
 ta:()=>`<h2>அனுப்புதல் விதிமுறை</h2>
-<ul><li>இந்தியா முழுவதும் <b>இலவச Shipping</b>.</li><li>Payment உறுதியான பின் <b>1–2 நாளில்</b> dispatch செய்யப்படும்.</li><li>Dispatch ஆன பின் பொதுவாக <b>3–5 நாளில்</b> delivery. தொலைதூரப் பகுதிகளுக்கு சற்று அதிக நாள் ஆகலாம்.</li><li>Dispatch ஆனதும் parcel விவரங்களை WhatsApp-ல் அனுப்புவோம்.</li></ul>`},
+<ul><li>இந்தியா முழுவதும் <b>இலவச Shipping</b>.</li><li>Payment உறுதியான பின் <b>1–2 நாளில்</b> dispatch செய்யப்படும்.</li><li>இளம்பிள்ளை, சேலத்திலிருந்து உங்கள் pincode-க்கு உள்ள தூரத்தைப் பொறுத்து delivery நாட்கள் மாறும். Payment-க்குப் பின், ஞாயிறு தவிர்த்து:<br>தமிழ்நாடு, அருகிலுள்ள இடங்கள்: <b>${DAYS[0].join('–')} நாட்கள்</b><br>900 km வரை: <b>${DAYS[1].join('–')} நாட்கள்</b><br>1,600 km வரை: <b>${DAYS[2].join('–')} நாட்கள்</b><br>அதற்கு மேல்: <b>${DAYS[3].join('–')} நாட்கள்</b><br>வடகிழக்கு மாநிலங்கள், ஜம்மு காஷ்மீர், லடாக், தீவுகள்: <b>${DAYS[4].join('–')} நாட்கள்</b></li><li>எந்தப் பொருளின் பக்கத்திலும் அல்லது checkout-லும் pincode கொடுத்தால் எதிர்பார்க்கும் தேதி தெரியும். Courier, வானிலை காரணமாக தேதி மாறலாம்.</li><li>Dispatch ஆனதும் parcel விவரங்களை WhatsApp-ல் அனுப்புவோம்.</li></ul><p class="small">Pincode data: Department of Posts, Government of India (data.gov.in, GODL-India).</p>`},
 returns:{en:()=>`<h2>Return &amp; exchange policy</h2>
 <ul><li><b>No returns.</b></li><li><b>Exchange only if the product reaches you damaged.</b></li><li>Tell us on WhatsApp <b>within 2 days of delivery</b>.</li><li>A full <b>unboxing video</b> (from opening the parcel) is needed for any exchange.</li><li>After we check the video, we will arrange the exchange.</li></ul>
 <div class="box">WhatsApp: ${waL(CFG.whatsapp)}</div>`,
