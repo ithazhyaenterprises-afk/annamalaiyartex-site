@@ -477,6 +477,7 @@ html:not([lang=en]) .ofc h2,html:not([lang=en]) .ofb .a{letter-spacing:0}
   <span class="iskip">Tap to skip</span>
 </div>
 <script>(function(){var d=document.getElementById('intro');if(!d)return;var seen=false;try{seen=sessionStorage.getItem('at_intro')==='1';sessionStorage.setItem('at_intro','1')}catch(e){}
+try{var h=JSON.parse(localStorage.getItem('at_pay')||'null');if(h&&Date.now()-h.ts<36e5)seen=true}catch(e){}
 if(seen){d.remove();return}
 document.documentElement.style.overflow='hidden';
 for(var i=0;i<26;i++){var p=document.createElement('span');p.className='ipt';p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(3+Math.random()*3)+'s';p.style.animationDelay=(Math.random()*2.5)+'s';var z=2+Math.random()*5;p.style.width=p.style.height=z+'px';d.appendChild(p)}
@@ -1170,19 +1171,21 @@ function ordersHTML(){const L=getOrders();
   return `<h2>${T('my_ord')}</h2><p>${T('ord_here')}</p>`+(L.length?L.map(o=>`<div class="box ord"><div class="oh"><div><b>${esc(o.id)}</b><span>${esc(ordDate(o.ts))}</span></div><b class="ot">${rs(o.total)}</b></div>${o.items.map(i=>`<a class="oi" href="#p=${esc(i.c)}"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span><b>${esc(i.n)}</b>${esc(i.c)} · x${+i.q} · ${rs(i.amt)}</span></a>`).join('')}<p class="ou">UTR: ${esc(o.utr)}</p><a class="big alt" target="_blank" rel="noopener" href="${esc(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, please share the status of my order.\nOrder ID: ${o.id}\nItems: ${o.items.map(i=>`${i.n} [${i.c}] x${i.q}`).join(', ')}\nTotal: ${rs(o.total)}\nUTR: ${o.utr}`)}`)}">${T('ord_ask')}</a></div>`).join(''):`<p class="empty">${T('ord_none')}</p><a class="big" href="#collections" id="ordShop">${T('ord_shop')}</a>`)+`<p style="margin-top:18px"><a href="#page=track" data-pg="track">${T('ord_other')} →</a></p>`}
 document.addEventListener('click',e=>{if(e.target.closest('#ordShop')){e.preventDefault();closeView();$('#collections').scrollIntoView()}});
 /* customer comes back from the UPI app: take them straight to the UTR box */
-let upiGo=false;document.addEventListener('click',e=>{if(e.target.closest('a[href^="upi:"]'))upiGo=true});
+let upiGo=false;document.addEventListener('click',e=>{if(e.target.closest('a[href^="upi:"]')){upiGo=true;hold()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!upiGo)return;const u=$('#utr');if(!u)return;upiGo=false;let h=$('#pbk');if(!h){h=document.createElement('p');h.id='pbk';h.className='okn';h.textContent=T('pay_back');u.closest('.f').previousElementSibling.before(h)}h.scrollIntoView({block:'center'});u.focus({preventScroll:true})});
 /* Unfinished order: the step, address and Order ID stay on the customer's own device for 24 hours, until the order is confirmed */
-const hold=()=>{try{localStorage.setItem('at_pay',JSON.stringify({step,orderId,cust,ts:Date.now()}))}catch(e){}};
-const dropHold=()=>{try{localStorage.removeItem('at_pay')}catch(e){}};
+const hold=()=>{try{localStorage.setItem('at_pay',JSON.stringify({step,orderId,cust,utr:$('#utr')?$('#utr').value.trim():'',ts:Date.now()}));sessionStorage.setItem('at_chk','1')}catch(e){}};
+const dropHold=()=>{try{localStorage.removeItem('at_pay');sessionStorage.removeItem('at_chk')}catch(e){}};
 const payHeld=()=>{try{const o=JSON.parse(localStorage.getItem('at_pay')||'null');return o&&o.cust&&cart.length&&(o.step==='form'||o.step==='pay'&&o.orderId)&&Date.now()-o.ts<864e5?o:null}catch(e){return null}};
 /* back within 1 hour: open the same step at once. Later: poster and shop as usual, with a "Continue order" bar */
-const payAuto=()=>{const o=payHeld();return !!o&&Date.now()-o.ts<36e5&&location.hash.length<2};
-const goOn=()=>{const o=payHeld();if(!o)return;orderId=o.orderId||'';cust=o.cust;step=o.step;closeView();openCart();if(step==='pay'){upiGo=true;document.dispatchEvent(new Event('visibilitychange'))}};
+const sameTab=()=>{try{return sessionStorage.getItem('at_chk')==='1'}catch(e){return false}};
+/* only a freshly opened product or page link wins over an unfinished address form; an unfinished payment always comes first */
+const payAuto=()=>{const o=payHeld();return !!o&&Date.now()-o.ts<36e5&&(o.step==='pay'||sameTab()||!/^#(p|page)=/.test(location.hash))};
+const goOn=()=>{const o=payHeld();if(!o)return;orderId=o.orderId||'';cust=o.cust;step=o.step;closeView();openCart();if(step==='pay'){if(o.utr)$('#utr').value=o.utr;upiGo=true;document.dispatchEvent(new Event('visibilitychange'))}};
 const contBar=()=>{const b=$('#cont'),o=payHeld(),on=!!o&&!document.body.classList.contains('open')&&!document.body.classList.contains('pv');b.hidden=!on;if(on){$('#contT').textContent=T('ord_wait');$('#contA').textContent=rs(total());$('#contB').textContent=T('ord_cont')}};
 const resumePay=()=>{if(payAuto()&&!document.body.classList.contains('open'))goOn();contBar()};
 $('#contB').onclick=goOn;$('#contX').onclick=()=>{dropHold();step='cart';orderId='';contBar()};
-$('#drawer').addEventListener('input',e=>{if(!e.target.closest('#fm'))return;cust={name:$('#fn').value,phone:$('#fp').value,addr:$('#fa').value,pin:$('#fz').value};hold()});
+$('#drawer').addEventListener('input',e=>{if(e.target.id==='utr')return hold();if(!e.target.closest('#fm'))return;cust={name:$('#fn').value,phone:$('#fp').value,addr:$('#fa').value,pin:$('#fz').value};hold()});
 /* phone Back button: go one step back inside the site instead of leaving it */
 {const busy=()=>document.body.classList.contains('open')||document.body.classList.contains('pv'),arm=()=>{if(busy()&&!(history.state&&history.state.at))try{history.pushState({at:1},'',location.href)}catch(e){}};
  let hc=0;document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))hc=Date.now()},true);
@@ -1387,6 +1390,7 @@ function parseCSV(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++
   if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
   else if(ch==='"')q=true;else if(ch===','){r.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(f);R.push(r);r=[];f=''}else f+=ch}
   if(f||r.length){r.push(f);R.push(r)}return R}
+resumePay();
 if(CFG.stockSheet){
   fetch(`https://docs.google.com/spreadsheets/d/${CFG.stockSheet}/gviz/tq?tqx=out:csv&sheet=Settings&t=${Date.now()}`).then(r=>r.ok?r.text():'').catch(()=>'')
   .then(st=>{parseCSV(st||'').forEach(r=>{const k=(r[0]||'').toLowerCase();if(!/discount/.test(k))return;const v=pct(r[1]);if(v==null)return;if(/vesti|dhoti|shirt/.test(k))DISC.v=v;else if(/saree/.test(k))DISC.s=v})})
@@ -1410,8 +1414,9 @@ if(CFG.stockSheet){
     cart=cart.filter(i=>byId(i.id)&&byId(i.id).stock!==0);cart.forEach(i=>{const p=byId(i.id);if(p.stock!=null){const over=inCart(i.id)-p.stock;if(over>0)i.q=Math.max(0,i.q-over)}});cart=cart.filter(i=>i.q>0);
     save();$('#cc').textContent=count();renderGrid();renderNew();renderRecent();renderOcc();if(document.body.classList.contains('open')&&step==='cart')renderDrawer();
     {const m=location.hash.match(/^#p=([\w-]+)/);if(m&&document.body.classList.contains('pv')){P.some(x=>x.code.toLowerCase()===m[1].toLowerCase())?openFromHash():closeView()}}
-      resumePay();
-  }).catch(e=>{console.warn('Stock sheet load failed',e);resumePay()});
+      if(document.body.classList.contains('open')&&step==='pay'&&$('#utr')&&cart.length){const a=$('#db p b:last-of-type');if(a&&a.textContent!==rs(total())){const u=$('#utr').value,f=document.activeElement===$('#utr');renderDrawer();$('#utr').value=u;if(f)$('#utr').focus()}}
+    contBar();
+  }).catch(e=>{console.warn('Stock sheet load failed',e);contBar()});
 }
 }
 
