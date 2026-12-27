@@ -423,6 +423,7 @@ background:#ffffff;animation:inOut .9s ease 4.4s forwards;cursor:pointer}
 @keyframes rise{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-105vh)}}
 #intro .iskip{position:absolute;bottom:18px;right:18px;color:rgba(120,30,30,.55);font:12px/1 system-ui;letter-spacing:.1em}
 @media (prefers-reduced-motion:reduce){#intro{animation:inOut .4s ease 1.2s forwards}#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
+.shot{width:100%;min-height:48px;border-color:#1f8a4c;color:#17663a;line-height:1.35;padding:9px 16px}
 /* unfinished order bar */
 .cont[hidden]{display:none}.cont{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:59;display:flex;align-items:center;gap:12px;width:min(520px,calc(100% - 24px));padding:10px 8px 10px 16px;background:var(--mar3);color:#fff6e2;border:1px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px rgba(40,4,10,.4)}
 .cont>div{flex:1;min-width:0;line-height:1.35;font-size:14.5px}.cont span{display:block;color:var(--gold2);font-weight:700}
@@ -676,6 +677,10 @@ fam_2:{ta:'தம்பதியர் — வேட்டி சட்டை & 
 fam_3:{ta:'குழந்தைகள் — வேட்டி சட்டை & பட்டுப் பாவாடை',en:'Kids — Vesti Shirt & Pattu Pavadai',hi:'बच्चे — धोती शर्ट और पट्टू पावाडै',te:'పిల్లలు — పంచె చొక్కా & పట్టు పరికిణీ',kn:'ಮಕ್ಕಳು — ಪಂಚೆ ಶರ್ಟ್ & ರೇಷ್ಮೆ ಲಂಗ',ml:'കുട്ടികൾ — മുണ്ട് ഷർട്ട് & പട്ടുപാവാട'},
 fam_4:{ta:'பட்டுப் பாவாடை சட்டை',en:'Pattu Pavadai Sattai',hi:'पट्टू पावाडै सट्टै',te:'పట్టు పరికిణీ',kn:'ರೇಷ್ಮೆ ಲಂಗ ದಾವಣಿ',ml:'പട്ടുപാവാട'},
 fam_view:{ta:'பாருங்கள் →',en:'Shop now →',hi:'देखें →',te:'చూడండి →',kn:'ನೋಡಿ →',ml:'കാണുക →'},
+utr_help:{ta:'GPay / PhonePe / Paytm-ல் நீங்கள் செலுத்திய payment-ஐ திறந்தால், 12 இலக்க UTR / UPI transaction எண் இருக்கும்.',en:'Open your payment in GPay, PhonePe or Paytm. The 12-digit UTR / UPI transaction number is shown there.',hi:'GPay, PhonePe या Paytm में अपना भुगतान खोलें। 12 अंकों का UTR / UPI ट्रांज़ैक्शन नंबर वहीं दिखेगा।',te:'GPay, PhonePe లేదా Paytm లో మీ చెల్లింపును తెరవండి. 12 అంకెల UTR / UPI నంబర్ అక్కడ ఉంటుంది.',kn:'GPay, PhonePe ಅಥವಾ Paytm ನಲ್ಲಿ ನಿಮ್ಮ ಪಾವತಿಯನ್ನು ತೆರೆಯಿರಿ. 12 ಅಂಕಿಯ UTR / UPI ಸಂಖ್ಯೆ ಅಲ್ಲಿರುತ್ತದೆ.',ml:'GPay, PhonePe അല്ലെങ്കിൽ Paytm-ൽ നിങ്ങളുടെ പേയ്‌മെന്റ് തുറക്കുക. 12 അക്ക UTR / UPI നമ്പർ അവിടെ കാണാം.'},
+utr_shot:{ta:'UTR தெரியவில்லையா? Payment screenshot-ஐ WhatsApp-ல் அனுப்புங்கள்',en:"Can't find the UTR? Send payment screenshot on WhatsApp",hi:'UTR नहीं मिल रहा? पेमेंट स्क्रीनशॉट WhatsApp पर भेजें',te:'UTR దొరకలేదా? చెల్లింపు స్క్రీన్‌షాట్‌ను WhatsApp లో పంపండి',kn:'UTR ಸಿಗುತ್ತಿಲ್ಲವೇ? ಪಾವತಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅನ್ನು WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ',ml:'UTR കാണുന്നില്ലേ? പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് WhatsApp-ൽ അയയ്ക്കുക'},
+shot_ok:{ta:'ஆர்டர் விவரம் தயார்!',en:'Order details are ready!',hi:'ऑर्डर का विवरण तैयार है!',te:'ఆర్డర్ వివరాలు సిద్ధం!',kn:'ಆರ್ಡರ್ ವಿವರಗಳು ಸಿದ್ಧ!',ml:'ഓർഡർ വിവരങ്ങൾ തയ്യാർ!'},
+shot_do:{ta:'1. WhatsApp-ல் Send அழுத்துங்கள். 2. அதே chat-ல் payment screenshot-ஐ அனுப்புங்கள். இரண்டும் வந்த பிறகே order உறுதியாகும்.',en:'1. Press Send in WhatsApp. 2. Send your payment screenshot in the same chat. We confirm your order after we get both.',hi:'1. WhatsApp में Send दबाएँ। 2. उसी चैट में पेमेंट स्क्रीनशॉट भेजें। दोनों मिलने के बाद ही ऑर्डर पक्का होगा।',te:'1. WhatsApp లో Send నొక్కండి. 2. అదే చాట్‌లో చెల్లింపు స్క్రీన్‌షాట్ పంపండి. రెండూ అందిన తర్వాతే ఆర్డర్ నిర్ధారిస్తాము.',kn:'1. WhatsApp ನಲ್ಲಿ Send ಒತ್ತಿ. 2. ಅದೇ ಚಾಟ್‌ನಲ್ಲಿ ಪಾವತಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಕಳುಹಿಸಿ. ಎರಡೂ ಬಂದ ನಂತರವೇ ಆರ್ಡರ್ ಖಚಿತವಾಗುತ್ತದೆ.',ml:'1. WhatsApp-ൽ Send അമർത്തുക. 2. അതേ ചാറ്റിൽ പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് അയയ്ക്കുക. രണ്ടും കിട്ടിയ ശേഷമേ ഓർഡർ ഉറപ്പാകൂ.'},
 ord_wait:{ta:'உங்கள் ஆர்டர் இன்னும் முடியவில்லை',en:'Your order is not finished yet',hi:'आपका ऑर्डर अभी पूरा नहीं हुआ',te:'మీ ఆర్డర్ ఇంకా పూర్తి కాలేదు',kn:'ನಿಮ್ಮ ಆರ್ಡರ್ ಇನ್ನೂ ಮುಗಿದಿಲ್ಲ',ml:'നിങ്ങളുടെ ഓർഡർ പൂർത്തിയായിട്ടില്ല'},
 ord_cont:{ta:'தொடருங்கள்',en:'Continue order',hi:'ऑर्डर जारी रखें',te:'కొనసాగించండి',kn:'ಮುಂದುವರಿಸಿ',ml:'തുടരുക'},
 pay_ok:{ta:'பணம் செலுத்திய விவரம் வெற்றிகரமாகப் பதிவானது!',en:'Payment submitted successfully!',hi:'भुगतान विवरण सफलतापूर्वक जमा हुआ!',te:'చెల్లింపు వివరాలు విజయవంతంగా నమోదయ్యాయి!',kn:'ಪಾವತಿ ವಿವರಗಳು ಯಶಸ್ವಿಯಾಗಿ ದಾಖಲಾಗಿವೆ!',ml:'പേയ്‌മെന്റ് വിവരങ്ങൾ വിജയകരമായി രേഖപ്പെടുത്തി!'},
@@ -1150,7 +1155,7 @@ function renderDrawer(){
     db.innerHTML=`<button class="back" id="bk">${T('back_det')}</button><p>Order ID: <b>${esc(orderId)}</b><br>${T('amount')}: <b>${rs(total())}</b></p>`+
       (CFG.upi?`<p>${T('upi_hint')}</p>
       <a class="big alt" href="${esc(link)}">${T('pay_upi')}</a><div class="qr" id="qr"></div><p class="vend" style="text-align:center">UPI ID: ${esc(CFG.upi)}</p>
-      <label for="utr">${T('utr')}</label><div class="f"><input id="utr" inputmode="numeric" maxlength="22"></div><div class="err" id="er"></div>`
+      <label for="utr">${T('utr')}</label><div class="f"><input id="utr" inputmode="numeric" maxlength="22" aria-describedby="utrh"></div><div class="err" id="er"></div><p class="small" id="utrh" style="margin:6px 0 14px">${T('utr_help')}</p><button type="button" class="lbtn shot" id="shot">${T('utr_shot')}</button>`
       :`<p>${T('online_soon')}</p>
       <a class="big alt" href="https://wa.me/${esc(CFG.whatsapp)}?text=${encodeURIComponent(summaryText())}">${T('wa_send')}</a>`);
     df.innerHTML=CFG.upi?`<button class="big" id="done">${T('confirm')}</button>`:'';
@@ -1186,16 +1191,16 @@ $('#drawer').addEventListener('input',e=>{if(!e.target.closest('#fm'))return;cus
   if(document.body.classList.contains('open')){if($('#bk')){$('#bk').click();arm()}else closeAll()}
   else if(document.body.classList.contains('pv'))closeView();
   else if(/^#(p|page)=/.test(location.hash))try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}})}
-function confirmOrder(){
-  const utr=$('#utr').value.trim();
-  if(!/^\w{6,22}$/.test(utr)){$('#er').textContent=T('utr_err');return}
-  const txt=summaryText()+`\nUTR: ${utr}`;
+function confirmOrder(shot){
+  const utr=shot?'Screenshot on WhatsApp':$('#utr').value.trim();
+  if(!shot&&!/^\w{6,22}$/.test(utr)){$('#er').textContent=T('utr_err');return}
+  const txt=summaryText()+(shot?`\nPayment: UTR not entered. I will send the payment screenshot in this chat.`:`\nUTR: ${utr}`);
   const wl=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt)}`,amt=total();
   saveOrder({id:orderId,ts:Date.now(),utr,total:amt,items:cart.map(i=>{const p=byId(i.id);return {c:p.code,n:withSize(p,i),img:p.img,q:i.q,amt:unitPrice(p,i.size)*i.q}})});
   dropHold();
   $('#dt').textContent=T('thanks');
-  $('#db').innerHTML=`<div class="okp" role="status"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 21-23"/></svg><h3>${T('pay_ok')}</h3><p class="oa">${rs(amt)}</p><p>Order ID: <b>${esc(orderId)}</b><br>UTR: <b>${esc(utr)}</b></p><p>${T('pay_ok2')}</p></div>
-    <p class="okn">${T('send_must')}</p>
+  $('#db').innerHTML=`<div class="okp" role="status"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 21-23"/></svg><h3>${T(shot?'shot_ok':'pay_ok')}</h3><p class="oa">${rs(amt)}</p><p>Order ID: <b>${esc(orderId)}</b>${shot?'':`<br>UTR: <b>${esc(utr)}</b>`}</p><p>${T('pay_ok2')}</p></div>
+    <p class="okn">${T(shot?'shot_do':'send_must')}</p>
     <a class="big alt" style="margin-bottom:10px" target="_blank" rel="noopener" href="${esc(wl)}">${T('wa_send')}</a>
     <button class="big" type="button" data-pg="orders" style="margin-bottom:10px">${T('my_ord')}</button>
     <button class="lbtn" type="button" id="cp" style="width:100%">${T('copy')}</button>`;
@@ -1222,6 +1227,7 @@ $('#drawer').addEventListener('click',e=>{
     if(m){$('#er').textContent=m;return}
     orderId=orderId||'AT'+Date.now().toString().slice(-7);step='pay';hold();renderDrawer()}
   else if(t.id==='done')confirmOrder();
+  else if(t.id==='shot')confirmOrder(true);
 });
 $('#drawer').addEventListener('submit',e=>e.preventDefault());
 
