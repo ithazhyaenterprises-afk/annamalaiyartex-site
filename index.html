@@ -49,7 +49,7 @@ img{max-width:100%}
 header{position:sticky;top:0;z-index:20;background:var(--ivory);box-shadow:0 1px 0 var(--line),0 8px 24px #3e071014}
 .top{display:flex;align-items:center;gap:22px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
 .brand{display:flex;align-items:center;margin-right:auto;text-decoration:none}
-.brand img{height:58px;width:auto;display:block}
+.brand img{height:58px;width:auto;display:block}.brand{gap:8px}.brand img.emb{height:62px}
 .nav a{color:var(--mar);text-decoration:none;font-family:Cinzel,serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:6px 2px;border-bottom:1px solid transparent}
 .nav a:hover{border-color:var(--gold)}
 .nav{display:flex;gap:22px}
@@ -310,8 +310,8 @@ label{display:block;font-weight:600;margin:12px 0 4px}
 .back{border:0;background:transparent;color:var(--goldd);font-weight:700;min-height:44px;padding:0}
 @media(max-width:1180px){.nav{display:none}.menubtn{display:inline-flex}.nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:var(--ivory);box-shadow:0 12px 24px #3e071022;padding:6px 0;z-index:30}.nav.open a{padding:14px 22px;border-bottom:1px solid var(--line)}}
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.hero{text-align:center}.ctas,.orn{justify-content:center}.hero .quote{margin:0 auto}.nav:not(.open){display:none}.vg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.cartbtn b{display:none}.cartbtn::before{content:'🛍 '}.langw select{max-width:76px;padding:0 4px}.brand img{height:28px}.cartbtn{padding:8px 12px;font-size:14px;min-height:40px}.langw select{max-width:92px}.wtop{min-width:40px;min-height:40px}.brand img{height:32px}.top{gap:8px}.langw span{display:none}.langw select{padding:0 6px;min-height:38px}.arches{gap:8px}.cartbtn{padding:10px 14px}}
-@media(max-width:380px){.langw select{width:68px;max-width:68px;font-size:13px}.top{padding-left:12px;padding-right:12px;gap:6px}.brand img{height:26px}}
+@media(max-width:520px){.cartbtn b{display:none}.cartbtn::before{content:'🛍 '}.langw select{max-width:76px;padding:0 4px}.brand img{height:28px}.brand img.emb{height:34px}.brand{gap:5px}.cartbtn{padding:8px 12px;font-size:14px;min-height:40px}.langw select{max-width:92px}.wtop{min-width:40px;min-height:40px}.brand img{height:32px}.top{gap:8px}.langw span{display:none}.langw select{padding:0 6px;min-height:38px}.arches{gap:8px}.cartbtn{padding:10px 14px}}
+@media(max-width:380px){.langw select{width:68px;max-width:68px;font-size:13px}.top{padding-left:12px;padding-right:12px;gap:6px}.brand img{height:26px}.brand img.emb{height:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.card,.card .pic img,.tile img{transition:none}}
 </style>
 </head>
@@ -319,7 +319,7 @@ label{display:block;font-weight:600;margin:12px 0 4px}
 <div class="ann"><button class="annb" id="annp" aria-label="Previous">‹</button><span id="annt"></span><button class="annb" id="annn" aria-label="Next">›</button></div>
 <header>
   <div class="top">
-    <a class="brand" href="#top" aria-label="Annamalaiyaar Tex home"><img src="img/logo-banner.png" alt="ANNAMALAIYAAR TEX – அண்ணாமலையார் டெக்ஸ்"></a>
+    <a class="brand" href="#top" aria-label="Annamalaiyaar Tex home"><img class="emb" src="img/logo-emblem.png" alt="" width="160" height="224"><img src="img/logo-banner.png" alt="ANNAMALAIYAAR TEX – அண்ணாமலையார் டெக்ஸ்"></a>
     <div class="hs"><input id="hq" type="search" autocomplete="off" data-i18n-ph="hsearch" aria-label="Search"><div class="sug" id="sug" hidden></div></div>
     <nav class="nav"><a href="#collections" data-i18n="nav_col"></a><a href="#shop" data-go="all" data-i18n="nav_sar"></a><a href="#shop" data-go="vest" data-i18n="nav_vest"></a><a href="#page=wholesale" data-pg="wholesale" data-i18n="whl"></a><a href="#page=track" data-pg="track" data-i18n="trk"></a><a href="#page=contact" data-pg="contact" data-i18n="nav_contact"></a><button class="instb" id="instBtn" hidden data-i18n="install"></button></nav>
     <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
