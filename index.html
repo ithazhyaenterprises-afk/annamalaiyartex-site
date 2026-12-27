@@ -398,7 +398,7 @@ body{background:radial-gradient(1200px 600px at 50% -200px,#fff8ea,transparent),
 
 /* ==== GRAND INTRO ==== */
 #intro{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;
-background:#ffffff;animation:inOut .9s ease 3.6s forwards;cursor:pointer}
+background:#ffffff;animation:inOut .9s ease 4.4s forwards;cursor:pointer}
 #intro.bye{animation:inOut .7s ease forwards}
 @keyframes inOut{to{opacity:0;visibility:hidden;transform:scale(1.06)}}
 #intro .irays{position:absolute;width:160vmax;height:160vmax;background:repeating-conic-gradient(from 0deg,rgba(212,160,40,.10) 0 5deg,transparent 5deg 15deg);animation:spin 18s linear infinite;opacity:0;animation:spin 18s linear infinite,fadeIn 1.2s ease .3s forwards}
@@ -438,7 +438,7 @@ if(seen){d.remove();return}
 document.documentElement.style.overflow='hidden';
 for(var i=0;i<26;i++){var p=document.createElement('span');p.className='ipt';p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(3+Math.random()*3)+'s';p.style.animationDelay=(Math.random()*2.5)+'s';var z=2+Math.random()*5;p.style.width=p.style.height=z+'px';d.appendChild(p)}
 function done(){if(!d.parentNode)return;d.classList.add('bye');document.documentElement.style.overflow='';setTimeout(function(){d.remove()},750)}
-d.addEventListener('click',done);setTimeout(done,3700)})();</script>
+d.addEventListener('click',done);setTimeout(done,4300)})();</script>
 <div class="ann"><button class="annb" id="annp" aria-label="Previous">‹</button><span id="annt"></span><button class="annb" id="annn" aria-label="Next">›</button></div>
 <header>
   <div class="top">
