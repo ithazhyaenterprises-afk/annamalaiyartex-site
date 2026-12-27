@@ -825,7 +825,7 @@ const byId=id=>P.find(p=>p.id===id);
 const isHot=p=>(CFG.hot||[]).some(h=>h===p.cat||h.toLowerCase()===(p.code||'').toLowerCase());
 const mrpOf=p=>p.price&&p.kind==='saree'&&CFG.mrpMarkup>1?Math.round(p.price*CFG.mrpMarkup):0;
 const offOf=p=>{const m=mrpOf(p);return m>p.price?Math.round((1-p.price/m)*100):0};
-const priceHTML=p=>{if(!p.price)return `<div class="price askp">✆ ${T('ask_price')}</div>`;const m=mrpOf(p),o=offOf(p);return `<div class="price">${rs(p.price)}${m?` <s class="mrp">${rs(m)}</s> <span class="off">${o}% OFF</span>`:''}</div>`};
+const priceHTML=p=>{if(!p.price)return `<div class="price askp">✆ ${T('ask_price')}</div>`;const m=mrpOf(p),o=offOf(p);return `<div class="price">${rs(p.price)}${m?` <s class="mrp">${rs(m)}</s>`:''}</div>`};
 
 let cat='all',shown=24,cart=[],step='cart',cust={name:'',phone:'',addr:'',pin:''},orderId='';
 try{cart=JSON.parse(localStorage.getItem('at_saree_cart')||'[]').filter(i=>byId(i.id))}catch(e){cart=[]}
@@ -883,7 +883,7 @@ function renderGrid(){
   $('#count').textContent=L.length+' '+(v?T('n_vest'):c||cat!=='all'&&cat!=='u900'?T('n_items'):T('n_sarees'));
   $('#grid').innerHTML=L.length?L.slice(0,shown).map((p,ix)=>(sub&&ix===0?`<h3 class="kh">${T('k_sh')} (${nS})</h3>`:'')+(sub&&ix===firstC?`<h3 class="kh">${T('k_combo')} (${nC})</h3>`:'')+`
     <article class="card${p.stock===0?' out':''}" style="position:relative">
-      <button class="wishb" data-w="${p.id}" aria-label="Wishlist" aria-pressed="${isWish(p.id)}">${isWish(p.id)?'♥':'♡'}</button><button class="pic" data-v="${p.id}" aria-label="${esc(p.name)}"><span class="tag">${p.stock===0?T('out'):esc(p.tag)}</span>${offOf(p)&&p.stock!==0?`<span class="offb">−${offOf(p)}%</span>`:''}${isHot(p)&&p.stock!==0?`<span class="hotb">🔥 Hot</span>`:''}<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer"></button>
+      <button class="wishb" data-w="${p.id}" aria-label="Wishlist" aria-pressed="${isWish(p.id)}">${isWish(p.id)?'♥':'♡'}</button><button class="pic" data-v="${p.id}" aria-label="${esc(p.name)}"><span class="tag">${p.stock===0?T('out'):esc(p.tag)}</span>${isHot(p)&&p.stock!==0?`<span class="hotb">🔥 Hot</span>`:''}<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer"></button>
       <div class="in"><span class="code">Code: ${esc(p.code)}</span><h3>${esc(p.name)}</h3><div class="vend">ANNAMALAIYAAR TEX</div>${p.price?priceHTML(p):`<div class="price askp">${T('ask_note')}</div>`}${lowTxt(p)}
       ${p.price?`<button class="add" data-a="${p.id}"${p.stock===0?' disabled':''}>${p.stock===0?T('out'):needsSize(p)?T('choose_size'):T('add')}</button>`:`<a class="add askb" href="${waAsk(p)}" target="_blank" rel="noopener">✆ ${T('ask_btn')}</a>`}</div>
     </article>`).join(''):`<div class="empty">${T('none')}</div>`;
@@ -938,7 +938,7 @@ function openView(id){
   const rel=P.filter(x=>x.id!==p.id&&x.kind===p.kind).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,4);
   const stockLine=p.stock===0?`<div class="low">${T('soon')}</div>`:p.stock>0&&p.stock<=3?lowTxt(p):`<div class="stockl">✓ ${T('in_stock')}</div>`;
   $('#view').innerHTML=`<button class="x vx" id="vclose" aria-label="Close">×</button><div class="vg"><div class="vgal"><div class="zoomer" id="zm"><img id="vimg" src="${p.imgs[0]}" alt="${esc(p.name)}" referrerpolicy="no-referrer"><span class="zhint">${T('zoom')}</span></div>${th}</div>
-    <div class="vi"><div class="vlabel">${esc(colName)} ✦ ANNAMALAIYAAR TEX</div><div class="vrow"><span class="code">Code: ${esc(p.code)}</span>${isHot(p)?'<span class="hotb" style="position:static">🔥 Hot</span>':''}${offOf(p)?`<span class="offb" style="position:static">−${offOf(p)}%</span>`:''}</div><h2>${esc(p.name)}</h2>${LANG==='ta'?`<div class="ta">${esc(p.ta)}</div>`:''}
+    <div class="vi"><div class="vlabel">${esc(colName)} ✦ ANNAMALAIYAAR TEX</div><div class="vrow"><span class="code">Code: ${esc(p.code)}</span>${isHot(p)?'<span class="hotb" style="position:static">🔥 Hot</span>':''}</div><h2>${esc(p.name)}</h2>${LANG==='ta'?`<div class="ta">${esc(p.ta)}</div>`:''}
     <div class="vrow"><button class="lbtn" id="vwish" data-id="${p.id}" aria-pressed="${isWish(p.id)}">${isWish(p.id)?T('wish_saved'):T('wish_save')}</button><button class="lbtn" id="vshare">↗ ${T('share')}</button></div>
     ${priceHTML(p)}${stockLine}
     <div class="pinb"><b>🚚 ${T('pin_h')}</b><div class="pinr"><input id="pin" inputmode="numeric" maxlength="6" placeholder="${T('pin_ph')}" value="${esc(cust.pin||'')}"><button id="pinbtn">${T('pin_btn')}</button></div><div id="pinout"></div></div>
@@ -952,7 +952,7 @@ function openView(id){
     <p class="small">${p.kind==='vesti'?T('note_v'):T('note_s')}</p></div></div>
     <div class="vtabs"><div class="vtb" role="tablist"><button role="tab" data-tab="d" aria-selected="true">${T('tab_desc')}</button><button role="tab" data-tab="s" aria-selected="false">${T('tab_specs')}</button><button role="tab" data-tab="r" aria-selected="false">${T('tab_rev')} (0)</button></div>
       <div class="vp" data-p="d"><ul><li>${esc(p.name)}${p.kind==='saree'?' — '+esc(p.ta):''}</li><li>${T('d1')}</li><li>${T('d2')}</li>${p.kind==='saree'?`<li>${T('sp_length')}: ${esc(CFG.sareeLength)}</li>`:''}<li>${T('d3')}</li></ul></div>
-      <div class="vp" data-p="s" hidden><table><tr><td>${T('sp_code')}</td><td><b>${esc(p.code)}</b></td></tr><tr><td>${T('sp_col')}</td><td>${esc(colName)}</td></tr>${p.kind==='saree'?`<tr><td>${T('sp_tamil')}</td><td class="ta">${esc(p.ta)}</td></tr>`:''}<tr><td>${T('price')}</td><td>${pr(p)}</td></tr>${p.kind==='saree'&&p.price?`<tr><td>${T('sp_length')}</td><td><b>${esc(CFG.sareeLength)}</b></td></tr><tr><td>MRP</td><td><s>${rs(mrpOf(p))}</s> (${offOf(p)}% OFF)</td></tr>`:''}<tr><td>Blouse</td><td><a href="${waAsk(p)}" target="_blank" rel="noopener">${T('sp_ask')}</a></td></tr>${specRows(p)}</table></div>
+      <div class="vp" data-p="s" hidden><table><tr><td>${T('sp_code')}</td><td><b>${esc(p.code)}</b></td></tr><tr><td>${T('sp_col')}</td><td>${esc(colName)}</td></tr>${p.kind==='saree'?`<tr><td>${T('sp_tamil')}</td><td class="ta">${esc(p.ta)}</td></tr>`:''}<tr><td>${T('price')}</td><td>${pr(p)}</td></tr>${p.kind==='saree'&&p.price?`<tr><td>${T('sp_length')}</td><td><b>${esc(CFG.sareeLength)}</b></td></tr><tr><td>MRP</td><td><s>${rs(mrpOf(p))}</s></td></tr>`:''}<tr><td>Blouse</td><td><a href="${waAsk(p)}" target="_blank" rel="noopener">${T('sp_ask')}</a></td></tr>${specRows(p)}</table></div>
       <div class="vp" data-p="r" hidden><p>☆☆☆☆☆ — ${T('no_rev')}</p><a class="lbtn" style="display:inline-block;text-decoration:none" href="${waAsk(p)}" target="_blank" rel="noopener">✆ WhatsApp</a></div>
     </div>
     ${rel.length?`<div class="vrel"><h3>${T('also')}</h3><div class="rg">${rel.map(r=>`<button data-rv="${r.id}"><img src="${r.img}" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="rc"><span class="code">${esc(r.code)}</span><b>${pr(r)}</b>${esc(r.name)}</div></button>`).join('')}</div></div>`:''}
