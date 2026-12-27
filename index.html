@@ -843,7 +843,8 @@ online_soon:{ta:'Online payment விரைவில். இப்போது 
 wa_send:{ta:'WhatsApp-ல் order அனுப்பு',en:'Send order on WhatsApp',hi:'WhatsApp पर ऑर्डर भेजें',te:'WhatsApp లో ఆర్డర్ పంపండి',kn:'WhatsApp ನಲ್ಲಿ ಆರ್ಡರ್ ಕಳುಹಿಸಿ',ml:'WhatsApp-ൽ ഓർഡർ അയയ്ക്കുക'},
 confirm:{ta:'Order உறுதி செய்',en:'Confirm order',hi:'ऑर्डर पक्का करें',te:'ఆర్డర్ నిర్ధారించండి',kn:'ಆರ್ಡರ್ ದೃಢಪಡಿಸಿ',ml:'ഓർഡർ സ്ഥിരീകരിക്കുക'},
 qr_fail:{ta:'QR load ஆகவில்லை — button பயன்படுத்தவும்.',en:'QR did not load — please use the button.',hi:'QR लोड नहीं हुआ — बटन का उपयोग करें।',te:'QR లోడ్ కాలేదు — బటన్ ఉపయోగించండి.',kn:'QR ಲೋಡ್ ಆಗಲಿಲ್ಲ — ಬಟನ್ ಬಳಸಿ.',ml:'QR ലോഡ് ആയില്ല — ബട്ടൺ ഉപയോഗിക്കുക.'},
-utr_err:{ta:'சரியான UTR எண்ணை உள்ளிடவும்.',en:'Please enter a valid UTR number.',hi:'सही UTR नंबर डालें।',te:'సరైన UTR నంబర్ ఇవ్వండి.',kn:'ಸರಿಯಾದ UTR ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.',ml:'ശരിയായ UTR നമ്പർ നൽകുക.'},
+utr_err:{ta:'சரியான 12 இலக்க UTR எண்ணை உள்ளிடவும்.',en:'Please enter the correct 12-digit UTR number.',hi:'सही 12 अंकों का UTR नंबर डालें।',te:'సరైన 12 అంకెల UTR నంబర్ ఇవ్వండి.',kn:'ಸರಿಯಾದ 12 ಅಂಕಿಯ UTR ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.',ml:'ശരിയായ 12 അക്ക UTR നമ്പർ നൽകുക.'},
+utr_used:{ta:'இந்த UTR ஏற்கனவே {id} order-க்கு பயன்படுத்தப்பட்டது. இந்த payment-ன் UTR-ஐ உள்ளிடவும்.',en:'This UTR was already used for order {id}. Enter the UTR of this payment.',hi:'यह UTR पहले ही ऑर्डर {id} में इस्तेमाल हो चुका है। इस भुगतान का UTR डालें।',te:'ఈ UTR ఇప్పటికే {id} ఆర్డర్‌కు వాడారు. ఈ చెల్లింపు UTR ఇవ్వండి.',kn:'ಈ UTR ಅನ್ನು ಈಗಾಗಲೇ {id} ಆರ್ಡರ್‌ಗೆ ಬಳಸಲಾಗಿದೆ. ಈ ಪಾವತಿಯ UTR ನಮೂದಿಸಿ.',ml:'ഈ UTR {id} ഓർഡറിന് ഇതിനകം ഉപയോഗിച്ചു. ഈ പേയ്‌മെന്റിന്റെ UTR നൽകുക.'},
 thanks:{ta:'நன்றி!',en:'Thank you!',hi:'धन्यवाद!',te:'ధన్యవాదాలు!',kn:'ಧನ್ಯವಾದಗಳು!',ml:'നന്ദി!'},
 placed1:{ta:'உங்கள் order',en:'Your order',hi:'आपका ऑर्डर',te:'మీ ఆర్డర్',kn:'ನಿಮ್ಮ ಆರ್ಡರ್',ml:'നിങ്ങളുടെ ഓർഡർ'},
 placed2:{ta:'பதிவு செய்யப்பட்டது. பணம் சரிபார்த்த பின் அனுப்பப்படும்.',en:'has been placed. It will be shipped after payment is verified.',hi:'दर्ज हो गया है। भुगतान जाँच के बाद भेजा जाएगा।',te:'నమోదైంది. చెల్లింపు ధృవీకరించిన తర్వాత పంపబడుతుంది.',kn:'ದಾಖಲಾಗಿದೆ. ಪಾವತಿ ಪರಿಶೀಲನೆಯ ನಂತರ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.',ml:'രേഖപ്പെടുത്തി. പണം പരിശോധിച്ച ശേഷം അയയ്ക്കും.'},
@@ -1195,8 +1196,8 @@ $('#drawer').addEventListener('input',e=>{if(e.target.id==='utr')return hold();i
   else if(document.body.classList.contains('pv'))closeView();
   else if(/^#(p|page)=/.test(location.hash))try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}})}
 function confirmOrder(shot){
-  const utr=shot?'Screenshot on WhatsApp':$('#utr').value.trim();
-  if(!shot&&!/^\w{6,22}$/.test(utr)){$('#er').textContent=T('utr_err');return}
+  const utr=shot?'Screenshot on WhatsApp':$('#utr').value.replace(/\D/g,'');
+  if(!shot){const bad=!/^\d{12}$/.test(utr)||/^(\d)\1+$/.test(utr)||utr==='123456789012',old=getOrders().find(o=>o.utr===utr);if(bad||old){$('#er').textContent=bad?T('utr_err'):T('utr_used').replace('{id}',old.id);$('#utr').focus();return}}
   const txt=summaryText()+(shot?`\nPayment: UTR not entered. I will send the payment screenshot in this chat.`:`\nUTR: ${utr}`);
   const wl=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt)}`,amt=total();
   saveOrder({id:orderId,ts:Date.now(),utr,total:amt,items:cart.map(i=>{const p=byId(i.id);return {c:p.code,n:withSize(p,i),img:p.img,q:i.q,amt:unitPrice(p,i.size)*i.q}})});
