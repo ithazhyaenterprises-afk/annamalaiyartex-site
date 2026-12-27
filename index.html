@@ -423,6 +423,15 @@ background:#ffffff;animation:inOut .9s ease 4.4s forwards;cursor:pointer}
 @keyframes rise{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-105vh)}}
 #intro .iskip{position:absolute;bottom:18px;right:18px;color:rgba(120,30,30,.55);font:12px/1 system-ui;letter-spacing:.1em}
 @media (prefers-reduced-motion:reduce){#intro{animation:inOut .4s ease 1.2s forwards}#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* payment success + My Orders */
+.okp{text-align:center;padding:6px 0 4px}.okp svg{width:92px;height:92px;display:block;margin:0 auto 12px}.okp circle{fill:#1f8a4c;transform-origin:center;animation:okc .4s cubic-bezier(.2,1.3,.4,1) both}.okp path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;animation:okt .35s ease .3s both}
+@keyframes okc{from{transform:scale(0)}}@keyframes okt{from{stroke-dashoffset:50}to{stroke-dashoffset:0}}
+.okp h3{font-size:22px;line-height:1.3;margin:0 0 6px;color:#17663a}.okp p{margin:0 0 10px;line-height:1.6}.okp .oa{font-size:28px;font-weight:800;color:var(--ink);line-height:1.2}
+.okn{background:#fff3d6;border:1px solid var(--gold);border-radius:10px;padding:11px 14px;margin:8px 0 14px;font-weight:600;line-height:1.5}
+.page .ord{padding:16px}.ord .oh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}.ord .oh span{display:block;color:var(--mut);font-size:14px}.ord .ot{font-size:19px;color:var(--mar)}
+.page p a:not([class]){color:var(--mar);font-weight:600}html:not([lang=en]) :is(.ord,.page,#db) .big{letter-spacing:.02em;font-size:16px;text-transform:none}
+.ord .oi{display:flex;gap:12px;align-items:center;padding:10px 0;color:var(--mut);font-size:14px;text-decoration:none;border-bottom:1px solid var(--line)}.ord .oi img{width:62px;height:62px;border-radius:8px;object-fit:cover;flex:none}.ord .oi b{display:block;color:var(--ink);font-size:15px;line-height:1.35}.ord .ou{font-size:14px;margin:10px 0;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.okp circle,.okp path{animation:none}}
 /* Mega Offer */
 .ofb[hidden],.ofw[hidden]{display:none}
 .ofb{background:linear-gradient(100deg,#b9862a,#f3dc9c 28%,#e3bd62 52%,#f6e3ab 76%,#b9862a);color:var(--mar2);border-bottom:2px solid var(--goldd);cursor:pointer}
@@ -472,7 +481,7 @@ d.addEventListener('click',done);setTimeout(done,4300)})();</script>
   <div class="top">
     <a class="brand" href="#top" aria-label="Annamalaiyaar Tex home"><img class="emb" src="img/logo-emblem.png" alt="" width="160" height="224"><img src="img/logo-banner.png" alt="ANNAMALAIYAAR TEX – அண்ணாமலையார் டெக்ஸ்"></a>
     <div class="hs"><input id="hq" type="search" autocomplete="off" data-i18n-ph="hsearch" aria-label="Search"><div class="sug" id="sug" hidden></div></div>
-    <nav class="nav"><a href="#collections" data-i18n="nav_col"></a><a href="#shop" data-go="all" data-i18n="nav_sar"></a><a href="#shop" data-go="vest" data-i18n="nav_vest"></a><a href="#page=wholesale" data-pg="wholesale" data-i18n="whl"></a><a href="#page=track" data-pg="track" data-i18n="trk"></a><a href="#page=contact" data-pg="contact" data-i18n="nav_contact"></a><button class="instb" id="instBtn" hidden data-i18n="install"></button></nav>
+    <nav class="nav"><a href="#collections" data-i18n="nav_col"></a><a href="#shop" data-go="all" data-i18n="nav_sar"></a><a href="#shop" data-go="vest" data-i18n="nav_vest"></a><a href="#page=wholesale" data-pg="wholesale" data-i18n="whl"></a><a href="#page=orders" data-pg="orders" data-i18n="my_ord"></a><a href="#page=track" data-pg="track" data-i18n="trk"></a><a href="#page=contact" data-pg="contact" data-i18n="nav_contact"></a><button class="instb" id="instBtn" hidden data-i18n="install"></button></nav>
     <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
     <label class="langw"><span aria-hidden="true">🌐</span><select id="lang" aria-label="Language"></select></label>
     <button class="wtop" id="openWish" aria-label="Wishlist">♡<span id="wc">0</span></button>
@@ -573,7 +582,7 @@ d.addEventListener('click',done);setTimeout(done,4300)})();</script>
   <div class="cols">
     <div class="fbrand"><img src="img/logo.png" alt="ANNAMALAIYAAR TEX"><p class="ta" data-i18n="h1"></p><p id="faddr"></p><div class="soc" id="soc"></div><div id="fgrp"></div></div>
     <div><h3 data-i18n="shop"></h3><div id="fcats"></div></div>
-    <div><h3 data-i18n="help"></h3><a href="#page=about" data-pg="about" data-i18n="about"></a><a href="#page=shipping" data-pg="shipping" data-i18n="ship"></a><a href="#page=returns" data-pg="returns" data-i18n="ret"></a><a href="#page=privacy" data-pg="privacy" data-i18n="priv"></a><a href="#page=terms" data-pg="terms" data-i18n="terms"></a><a href="#page=wholesale" data-pg="wholesale" data-i18n="whl"></a><a href="#page=muhurtham" data-pg="muhurtham" data-i18n="muh_h"></a><a href="#page=sizeguide" data-pg="sizeguide" data-i18n="sg"></a><a href="#page=track" data-pg="track" data-i18n="trk"></a><a href="#page=contact" data-pg="contact" data-i18n="nav_contact"></a></div>
+    <div><h3 data-i18n="help"></h3><a href="#page=about" data-pg="about" data-i18n="about"></a><a href="#page=shipping" data-pg="shipping" data-i18n="ship"></a><a href="#page=returns" data-pg="returns" data-i18n="ret"></a><a href="#page=privacy" data-pg="privacy" data-i18n="priv"></a><a href="#page=terms" data-pg="terms" data-i18n="terms"></a><a href="#page=wholesale" data-pg="wholesale" data-i18n="whl"></a><a href="#page=muhurtham" data-pg="muhurtham" data-i18n="muh_h"></a><a href="#page=sizeguide" data-pg="sizeguide" data-i18n="sg"></a><a href="#page=orders" data-pg="orders" data-i18n="my_ord"></a><a href="#page=track" data-pg="track" data-i18n="trk"></a><a href="#page=contact" data-pg="contact" data-i18n="nav_contact"></a></div>
     <div><h3 data-i18n="nav_contact"></h3><div id="contactInfo"></div></div>
   </div>
   <div class="popsr" id="popsr"></div>
@@ -661,6 +670,16 @@ fam_2:{ta:'தம்பதியர் — வேட்டி சட்டை & 
 fam_3:{ta:'குழந்தைகள் — வேட்டி சட்டை & பட்டுப் பாவாடை',en:'Kids — Vesti Shirt & Pattu Pavadai',hi:'बच्चे — धोती शर्ट और पट्टू पावाडै',te:'పిల్లలు — పంచె చొక్కా & పట్టు పరికిణీ',kn:'ಮಕ್ಕಳು — ಪಂಚೆ ಶರ್ಟ್ & ರೇಷ್ಮೆ ಲಂಗ',ml:'കുട്ടികൾ — മുണ്ട് ഷർട്ട് & പട്ടുപാവാട'},
 fam_4:{ta:'பட்டுப் பாவாடை சட்டை',en:'Pattu Pavadai Sattai',hi:'पट्टू पावाडै सट्टै',te:'పట్టు పరికిణీ',kn:'ರೇಷ್ಮೆ ಲಂಗ ದಾವಣಿ',ml:'പട്ടുപാവാട'},
 fam_view:{ta:'பாருங்கள் →',en:'Shop now →',hi:'देखें →',te:'చూడండి →',kn:'ನೋಡಿ →',ml:'കാണുക →'},
+pay_ok:{ta:'பணம் செலுத்திய விவரம் வெற்றிகரமாகப் பதிவானது!',en:'Payment submitted successfully!',hi:'भुगतान विवरण सफलतापूर्वक जमा हुआ!',te:'చెల్లింపు వివరాలు విజయవంతంగా నమోదయ్యాయి!',kn:'ಪಾವತಿ ವಿವರಗಳು ಯಶಸ್ವಿಯಾಗಿ ದಾಖಲಾಗಿವೆ!',ml:'പേയ്‌മെന്റ് വിവരങ്ങൾ വിജയകരമായി രേഖപ്പെടുത്തി!'},
+pay_ok2:{ta:'நன்றி! பணம் வந்ததைச் சரிபார்த்து, உங்கள் order-ஐ WhatsApp-ல் உறுதி செய்வோம்.',en:'Thank you! We will check the payment and confirm your order on WhatsApp.',hi:'धन्यवाद! हम भुगतान जाँचकर WhatsApp पर आपका ऑर्डर पक्का करेंगे।',te:'ధన్యవాదాలు! చెల్లింపును సరిచూసి, మీ ఆర్డర్‌ను WhatsApp లో నిర్ధారిస్తాము.',kn:'ಧನ್ಯವಾದಗಳು! ಪಾವತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ, ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು WhatsApp ನಲ್ಲಿ ಖಚಿತಪಡಿಸುತ್ತೇವೆ.',ml:'നന്ദി! പേയ്‌മെന്റ് പരിശോധിച്ച് നിങ്ങളുടെ ഓർഡർ WhatsApp-ൽ ഉറപ്പാക്കും.'},
+pay_back:{ta:'பணம் செலுத்திவிட்டீர்களா? UTR எண்ணை இங்கே உள்ளிட்டு, "Order உறுதி செய்" அழுத்துங்கள்.',en:'Paid already? Enter the UTR number here and press Confirm order.',hi:'भुगतान कर दिया? यहाँ UTR नंबर डालें और "ऑर्डर पक्का करें" दबाएँ।',te:'చెల్లించారా? ఇక్కడ UTR నంబర్ ఇచ్చి "ఆర్డర్ నిర్ధారించండి" నొక్కండి.',kn:'ಪಾವತಿಸಿದ್ದೀರಾ? ಇಲ್ಲಿ UTR ಸಂಖ್ಯೆ ನಮೂದಿಸಿ ಆರ್ಡರ್ ಖಚಿತಪಡಿಸಿ.',ml:'പണമടച്ചോ? ഇവിടെ UTR നമ്പർ നൽകി ഓർഡർ ഉറപ്പാക്കുക.'},
+my_ord:{ta:'என் ஆர்டர்கள்',en:'My Orders',hi:'मेरे ऑर्डर',te:'నా ఆర్డర్లు',kn:'ನನ್ನ ಆರ್ಡರ್‌ಗಳು',ml:'എന്റെ ഓർഡറുകൾ'},
+bn_ord:{ta:'ஆர்டர்',en:'Orders',hi:'ऑर्डर',te:'ఆర్డర్లు',kn:'ಆರ್ಡರ್',ml:'ഓർഡർ'},
+ord_none:{ta:'இன்னும் ஆர்டர் எதுவும் இல்லை.',en:'You have no orders yet.',hi:'अभी कोई ऑर्डर नहीं है।',te:'ఇంకా ఆర్డర్లు లేవు.',kn:'ಇನ್ನೂ ಯಾವುದೇ ಆರ್ಡರ್ ಇಲ್ಲ.',ml:'ഇതുവരെ ഓർഡറുകളില്ല.'},
+ord_here:{ta:'இந்த phone-ல் செய்த ஆர்டர்கள் இங்கே இருக்கும்.',en:'Orders placed on this device are shown here.',hi:'इस फ़ोन से किए गए ऑर्डर यहाँ दिखते हैं।',te:'ఈ ఫోన్‌లో చేసిన ఆర్డర్లు ఇక్కడ కనిపిస్తాయి.',kn:'ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾಡಿದ ಆರ್ಡರ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ.',ml:'ഈ ഫോണിൽ ചെയ്ത ഓർഡറുകൾ ഇവിടെ കാണാം.'},
+ord_ask:{ta:'WhatsApp-ல் நிலை கேளுங்கள்',en:'Ask status on WhatsApp',hi:'WhatsApp पर स्थिति पूछें',te:'WhatsApp లో స్థితి అడగండి',kn:'WhatsApp ನಲ್ಲಿ ಸ್ಥಿತಿ ಕೇಳಿ',ml:'WhatsApp-ൽ നില ചോദിക്കുക'},
+ord_other:{ta:'வேறு phone-ல் ஆர்டர் செய்தீர்களா? Order ID கொண்டு பாருங்கள்',en:'Ordered on another phone? Use your Order ID',hi:'दूसरे फ़ोन से ऑर्डर किया? Order ID से देखें',te:'వేరే ఫోన్‌లో ఆర్డర్ చేశారా? Order ID వాడండి',kn:'ಬೇರೆ ಫೋನ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿದ್ದೀರಾ? Order ID ಬಳಸಿ',ml:'മറ്റൊരു ഫോണിൽ ഓർഡർ ചെയ്തോ? Order ID ഉപയോഗിക്കുക'},
+ord_shop:{ta:'தொகுப்புகளைப் பாருங்கள்',en:'View collections',hi:'कलेक्शन देखें',te:'కలెక్షన్లు చూడండి',kn:'ಸಂಗ್ರಹಗಳನ್ನು ನೋಡಿ',ml:'ശേഖരങ്ങൾ കാണുക'},
 of_t:{ta:'மெகா ஆஃபர்',en:'Mega Offer',hi:'मेगा ऑफर',te:'మెగా ఆఫర్',kn:'ಮೆಗಾ ಆಫರ್',ml:'മെഗാ ഓഫർ'},
 of_off:{ta:'தள்ளுபடி',en:'OFF',hi:'छूट',te:'తగ్గింపు',kn:'ರಿಯಾಯಿತಿ',ml:'കിഴിവ്'},
 of_ship:{ta:'இந்தியா முழுவதும் இலவச டெலிவரி',en:'Free shipping all over India',hi:'पूरे भारत में मुफ़्त डिलीवरी',te:'భారతదేశమంతటా ఉచిత డెలివరీ',kn:'ಭಾರತದಾದ್ಯಂತ ಉಚಿತ ಡೆಲಿವರಿ',ml:'ഇന്ത്യയിലുടനീളം സൗജന്യ ഡെലിവറി'},
@@ -1130,16 +1149,35 @@ function renderDrawer(){
     if(CFG.upi){try{new QRCode($('#qr'),{text:link,width:190,height:190})}catch(e){$('#qr').textContent=T('qr_fail')}}
   }
 }
+/* My Orders: kept only on the customer's own device, without name, phone or address */
+const getOrders=()=>{try{const o=JSON.parse(localStorage.getItem('at_orders')||'[]');return Array.isArray(o)?o:[]}catch(e){return []}};
+const saveOrder=o=>{try{localStorage.setItem('at_orders',JSON.stringify([o,...getOrders().filter(x=>x.id!==o.id)].slice(0,50)))}catch(e){}};
+const ordDate=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+function ordersHTML(){const L=getOrders();
+  return `<h2>${T('my_ord')}</h2><p>${T('ord_here')}</p>`+(L.length?L.map(o=>`<div class="box ord"><div class="oh"><div><b>${esc(o.id)}</b><span>${esc(ordDate(o.ts))}</span></div><b class="ot">${rs(o.total)}</b></div>${o.items.map(i=>`<a class="oi" href="#p=${esc(i.c)}"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span><b>${esc(i.n)}</b>${esc(i.c)} · x${+i.q} · ${rs(i.amt)}</span></a>`).join('')}<p class="ou">UTR: ${esc(o.utr)}</p><a class="big alt" target="_blank" rel="noopener" href="${esc(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, please share the status of my order.\nOrder ID: ${o.id}\nItems: ${o.items.map(i=>`${i.n} [${i.c}] x${i.q}`).join(', ')}\nTotal: ${rs(o.total)}\nUTR: ${o.utr}`)}`)}">${T('ord_ask')}</a></div>`).join(''):`<p class="empty">${T('ord_none')}</p><a class="big" href="#collections" id="ordShop">${T('ord_shop')}</a>`)+`<p style="margin-top:18px"><a href="#page=track" data-pg="track">${T('ord_other')} →</a></p>`}
+document.addEventListener('click',e=>{if(e.target.closest('#ordShop')){e.preventDefault();closeView();$('#collections').scrollIntoView()}});
+/* customer comes back from the UPI app: take them straight to the UTR box */
+let upiGo=false;document.addEventListener('click',e=>{if(e.target.closest('a[href^="upi:"]'))upiGo=true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!upiGo)return;const u=$('#utr');if(!u)return;upiGo=false;let h=$('#pbk');if(!h){h=document.createElement('p');h.id='pbk';h.className='okn';h.textContent=T('pay_back');u.closest('.f').previousElementSibling.before(h)}h.scrollIntoView({block:'center'});u.focus({preventScroll:true})});
+/* phone closed the page while the UPI app was open: reopen the same payment step */
+const payHeld=()=>{try{const o=JSON.parse(sessionStorage.getItem('at_pay')||'null');return o&&o.orderId&&o.cust&&cart.length&&Date.now()-o.ts<36e5?o:null}catch(e){return null}};
+const resumePay=()=>{const o=payHeld();if(!o||document.body.classList.contains('open'))return;orderId=o.orderId;cust=o.cust;step='pay';openCart();upiGo=true;document.dispatchEvent(new Event('visibilitychange'))};
 function confirmOrder(){
   const utr=$('#utr').value.trim();
   if(!/^\w{6,22}$/.test(utr)){$('#er').textContent=T('utr_err');return}
   const txt=summaryText()+`\nUTR: ${utr}`;
-  if(CFG.whatsapp)window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt)}`,'_blank');
+  const wl=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt)}`,amt=total();
+  saveOrder({id:orderId,ts:Date.now(),utr,total:amt,items:cart.map(i=>{const p=byId(i.id);return {c:p.code,n:withSize(p,i),img:p.img,q:i.q,amt:unitPrice(p,i.size)*i.q}})});
+  try{sessionStorage.removeItem('at_pay')}catch(e){}
   $('#dt').textContent=T('thanks');
-  $('#db').innerHTML=`<p>${T('placed1')} <b>${esc(orderId)}</b> ${T('placed2')}</p><p><b>${T('send_must')}</b></p>
-    <pre style="white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:10px">${esc(txt)}</pre>
-    ${CFG.whatsapp?`<a class="big alt" style="margin-bottom:10px" href="https://wa.me/${esc(CFG.whatsapp)}?text=${encodeURIComponent(txt)}">${T('wa_send')}</a>`:''}
-    <button class="big" id="cp">${T('copy')}</button>`;
+  $('#db').innerHTML=`<div class="okp" role="status"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 21-23"/></svg><h3>${T('pay_ok')}</h3><p class="oa">${rs(amt)}</p><p>Order ID: <b>${esc(orderId)}</b><br>UTR: <b>${esc(utr)}</b></p><p>${T('pay_ok2')}</p></div>
+    <p class="okn">${T('send_must')}</p>
+    <a class="big alt" style="margin-bottom:10px" target="_blank" rel="noopener" href="${esc(wl)}">${T('wa_send')}</a>
+    <button class="big" type="button" data-pg="orders" style="margin-bottom:10px">${T('my_ord')}</button>
+    <button class="lbtn" type="button" id="cp" style="width:100%">${T('copy')}</button>`;
+  $('#db').scrollTop=0;
+  /* success tick first, then WhatsApp opens (under 1 second so phones do not block it) */
+  if(CFG.whatsapp)setTimeout(()=>window.open(wl,'_blank'),900);
   $('#df').innerHTML='';
   $('#cp').onclick=()=>{navigator.clipboard.writeText(txt).then(()=>$('#cp').textContent=T('copied'),()=>$('#cp').textContent=T('copy_fail'))};
   cart=[];save();$('#cc').textContent=0;step='cart';
@@ -1152,13 +1190,13 @@ $('#drawer').addEventListener('click',e=>{
   const t=e.target;
   if(t.dataset.d){const i=cart[+t.dataset.k];if(+t.dataset.d>0&&left(i.id)<1)return;i.q+=+t.dataset.d;if(i.q<1)cart.splice(+t.dataset.k,1);save();$('#cc').textContent=count();renderDrawer()}
   else if(t.id==='toForm'){step='form';renderDrawer()}
-  else if(t.id==='bk'){step=step==='pay'?'form':'cart';renderDrawer()}
+  else if(t.id==='bk'){step=step==='pay'?'form':'cart';try{sessionStorage.removeItem('at_pay')}catch(e){}renderDrawer()}
   else if(t.id==='toPay'){
     cust={name:$('#fn').value.trim(),phone:$('#fp').value.trim(),addr:$('#fa').value.trim(),pin:$('#fz').value.trim()};
     let m='';if(!cust.name)m=T('e_name');else if(!/^[6-9]\d{9}$/.test(cust.phone))m=T('e_phone');
     else if(cust.addr.length<10)m=T('e_addr');else if(!/^\d{6}$/.test(cust.pin))m=T('e_pin');
     if(m){$('#er').textContent=m;return}
-    orderId='AT'+Date.now().toString().slice(-7);step='pay';renderDrawer()}
+    orderId='AT'+Date.now().toString().slice(-7);step='pay';try{sessionStorage.setItem('at_pay',JSON.stringify({orderId,cust,ts:Date.now()}))}catch(e){}renderDrawer()}
   else if(t.id==='done')confirmOrder();
 });
 $('#drawer').addEventListener('submit',e=>e.preventDefault());
@@ -1226,6 +1264,7 @@ const socHTML=()=>[CFG.instagram&&`<a href="${CFG.instagram}" target="_blank" re
 const grpBtn=()=>CFG.waGroup?`<a class="grp" href="${CFG.waGroup}" target="_blank" rel="noopener">${ICON.wa}<span>${T('join_grp')}</span></a>`:'';
 const waL=n=>`<a href="https://wa.me/${n}" target="_blank" rel="noopener">+${n.slice(0,2)} ${n.slice(2)}</a>`;
 const PAGES={
+orders:{en:()=>ordersHTML()},
 wholesale:{en:()=>`<h2>Wholesale enquiry</h2><p>Shop owners and resellers: we sell at wholesale price, direct from the maker. Fill this in and send — it opens WhatsApp with your details.</p>
 <form class="trk" id="whf"><label>Your name<input id="wh_n" required></label><label>Shop name<input id="wh_s"></label><label>City / Town<input id="wh_c" required></label><label>Which collection?<select id="wh_k" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:6px 0 12px"><option>All / Mixed</option>${CATS.filter(c=>P.some(p=>p.cat===c.id)).map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></label><label>Quantity (pieces)<input id="wh_q" required inputmode="numeric" placeholder="e.g. 20"></label><label>Mobile number<input id="wh_p" required inputmode="tel"></label><button type="submit">✆ Send on WhatsApp</button></form>`,
 ta:()=>`<h2>மொத்த விற்பனை விசாரணை</h2><p>கடை உரிமையாளர்கள், மறுவிற்பனையாளர்கள்: தயாரிப்பாளரிடமிருந்து நேரடியாக மொத்த விலையில் தருகிறோம். கீழே நிரப்பி அனுப்புங்கள் — WhatsApp-ல் திறக்கும்.</p>
@@ -1257,9 +1296,9 @@ ta:()=>`<h2>திருப்பி அனுப்புதல் &amp; மா
 <ul><li><b>Return கிடையாது.</b></li><li><b>பொருள் சேதமடைந்து வந்தால் மட்டும் மாற்றித் தரப்படும்.</b></li><li>Delivery ஆன <b>2 நாளுக்குள்</b> WhatsApp-ல் தெரிவிக்கவும்.</li><li>Parcel திறப்பதிலிருந்து முழு <b>unboxing video</b> அவசியம்.</li><li>Video-வை சரிபார்த்த பின் மாற்றம் செய்து தருவோம்.</li></ul>
 <div class="box">WhatsApp: ${waL(CFG.whatsapp)}</div>`},
 privacy:{en:()=>`<h2>Privacy policy</h2>
-<ul><li>We ask for your name, mobile number and address only to deliver your order.</li><li>We do not sell your details. We share your address only with the courier who delivers your parcel.</li><li>Payment is made in your own UPI app. We never see or store your card or bank details.</li><li>Your cart, wishlist and language choice are saved only in your own browser.</li></ul>`,
+<ul><li>We ask for your name, mobile number and address only to deliver your order.</li><li>We do not sell your details. We share your address only with the courier who delivers your parcel.</li><li>Payment is made in your own UPI app. We never see or store your card or bank details.</li><li>Your cart, wishlist, My Orders list and language choice are saved only in your own browser.</li></ul>`,
 ta:()=>`<h2>தனியுரிமை</h2>
-<ul><li>உங்கள் பெயர், mobile எண், முகவரி — order-ஐ அனுப்ப மட்டுமே கேட்கிறோம்.</li><li>உங்கள் விவரங்களை விற்பதில்லை. Parcel-ஐ கொண்டு செல்லும் courier-க்கு மட்டும் முகவரி பகிரப்படும்.</li><li>Payment உங்கள் UPI app-லேயே நடக்கிறது. Card, bank விவரங்களை நாங்கள் பார்ப்பதும் இல்லை, சேமிப்பதும் இல்லை.</li><li>உங்கள் Cart, விருப்பப் பட்டியல், மொழித் தேர்வு உங்கள் browser-ல் மட்டுமே சேமிக்கப்படும்.</li></ul>`},
+<ul><li>உங்கள் பெயர், mobile எண், முகவரி — order-ஐ அனுப்ப மட்டுமே கேட்கிறோம்.</li><li>உங்கள் விவரங்களை விற்பதில்லை. Parcel-ஐ கொண்டு செல்லும் courier-க்கு மட்டும் முகவரி பகிரப்படும்.</li><li>Payment உங்கள் UPI app-லேயே நடக்கிறது. Card, bank விவரங்களை நாங்கள் பார்ப்பதும் இல்லை, சேமிப்பதும் இல்லை.</li><li>உங்கள் Cart, விருப்பப் பட்டியல், ஆர்டர் பட்டியல், மொழித் தேர்வு உங்கள் browser-ல் மட்டுமே சேமிக்கப்படும்.</li></ul>`},
 terms:{en:()=>`<h2>Terms</h2>
 <ul><li>All prices are in Indian Rupees (₹).</li><li>An order is confirmed after we check your payment (UTR / transaction number).</li><li>Saree colours may look slightly different on different phone and computer screens.</li><li>Returns and exchanges follow our Return &amp; exchange policy.</li><li>For any question, contact us on WhatsApp.</li></ul>
 <div class="box">${esc(CFG.payee)} · GSTIN: ${esc(CFG.gstin)}</div>`,
@@ -1275,7 +1314,7 @@ ta:()=>`<h2>தொடர்பு கொள்ள</h2>
 <div class="box">WhatsApp / Phone: ${[CFG.whatsapp,CFG.whatsapp2].filter(Boolean).map(waL).join(' · ')}<br>Email: <a href="mailto:${CFG.email}">${esc(CFG.email)}</a><br>GSTIN: ${esc(CFG.gstin)}</div>
 <div class="soc">${socHTML()}</div>${grpBtn()}`}
 };
-function openPage(k){const pg=PAGES[k];if(!pg)return;
+function openPage(k){const pg=PAGES[k];if(!pg)return;document.body.classList.remove('open');
   $('#view').innerHTML=`<button class="x vx" id="vclose" aria-label="Close">×</button><div class="page">${(pg[LANG]||pg.en)()}</div>`;
   $('#vclose').onclick=closeView;document.body.classList.add('pv');$('#view').scrollTop=0;
   try{history.replaceState(null,'','#page='+k)}catch(e){}}
@@ -1310,7 +1349,7 @@ window.__AT={P,CATS,FILTERS,byId,T,get tiles(){return tileData}};
  const open=()=>{if(document.getElementById('intro'))return setTimeout(open,150);if(!w.hidden)return;txt();w.hidden=false;w.offsetWidth;w.classList.add('on');root.style.overflow='hidden';document.addEventListener('keydown',key);w.querySelector('.ofc').focus({preventScroll:true})};
  document.getElementById('ofx').onclick=close;w.onclick=e=>{if(e.target===w)close()};document.getElementById('ofgo').onclick=()=>{close();if(!document.body.classList.contains('pv')&&!/[?&]q=/.test(location.search))shop()};
  /* poster on every opening; also when a customer comes back after 10 minutes, but never over the cart or payment */
- open();
+ if(!payHeld())open();
  let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>6e5&&offerOn()&&!document.body.classList.contains('open'))open()});
 })();
 /* Google Sheet-லிருந்து stock / விலை */
@@ -1341,7 +1380,8 @@ if(CFG.stockSheet){
     cart=cart.filter(i=>byId(i.id)&&byId(i.id).stock!==0);cart.forEach(i=>{const p=byId(i.id);if(p.stock!=null){const over=inCart(i.id)-p.stock;if(over>0)i.q=Math.max(0,i.q-over)}});cart=cart.filter(i=>i.q>0);
     save();$('#cc').textContent=count();renderGrid();renderNew();renderRecent();renderOcc();if(document.body.classList.contains('open')&&step==='cart')renderDrawer();
     {const m=location.hash.match(/^#p=([\w-]+)/);if(m&&document.body.classList.contains('pv')){P.some(x=>x.code.toLowerCase()===m[1].toLowerCase())?openFromHash():closeView()}}
-  }).catch(e=>console.warn('Stock sheet load failed',e));
+      resumePay();
+  }).catch(e=>{console.warn('Stock sheet load failed',e);resumePay()});
 }
 }
 
@@ -1350,11 +1390,12 @@ if(CFG.stockSheet){
 const scan=()=>document.querySelectorAll('.card:not(.reveal),.tile:not(.reveal)').forEach(el=>{el.classList.add('reveal');io.observe(el)});
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()})();
 </script>
-<nav class="bnav" id="bnav"><button data-bn="home"><i>🏠</i><b data-i18n="bn_home"></b></button><button data-bn="search"><i>🔍</i><b data-i18n="bn_search"></b></button><button data-bn="wish"><i>♡</i><b data-i18n="bn_wish"></b><span class="c" id="bnw">0</span></button><button data-bn="cart"><i>🛒</i><b data-i18n="cart"></b><span class="c" id="bnc">0</span></button></nav>
+<nav class="bnav" id="bnav"><button data-bn="home"><i>🏠</i><b data-i18n="bn_home"></b></button><button data-bn="search"><i>🔍</i><b data-i18n="bn_search"></b></button><button data-bn="orders" data-pg="orders"><i>📦</i><b data-i18n="bn_ord"></b></button><button data-bn="wish"><i>♡</i><b data-i18n="bn_wish"></b><span class="c" id="bnw">0</span></button><button data-bn="cart"><i>🛒</i><b data-i18n="cart"></b><span class="c" id="bnc">0</span></button></nav>
 <script>
 document.getElementById('bnav').addEventListener('click',e=>{const b=e.target.closest('[data-bn]');if(!b)return;const k=b.dataset.bn;
  if(k==='home'){try{closeView()}catch(_){}scrollTo({top:0,behavior:'smooth'})}
  else if(k==='search'){const q=document.getElementById('q');q.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>q.focus(),350)}
+ else if(k==='orders')return;
  else if(k==='wish')document.getElementById('openWish').click();else document.getElementById('openCart').click()});
 try{document.querySelectorAll('#bnav [data-i18n]').forEach(e=>e.textContent=window.__AT.T(e.dataset.i18n))}catch(_){}
 setInterval(()=>{const w=document.getElementById('wc'),c=document.getElementById('cc');document.getElementById('bnw').textContent=w?w.textContent:0;document.getElementById('bnc').textContent=c?c.textContent:0},700);
