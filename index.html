@@ -317,6 +317,8 @@ label{display:block;font-weight:600;margin:12px 0 4px}
 .price.askp{font-size:14px;color:#9a7b2f;font-weight:700;letter-spacing:.02em}
 .vi .price.askp{font-size:17px;color:#1f7a3d}
 .add.askb,.big.askbig{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#1f9d55;color:#fff;border-color:#1f9d55}
+.kchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.kchips[hidden]{display:none}.kchips button{border:1.5px solid var(--mar);background:#fff;color:var(--mar);border-radius:999px;padding:9px 16px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.kchips button[aria-pressed=true]{background:var(--mar);color:#fff}
+.grid .kh{grid-column:1/-1;margin:8px 0 0;padding:10px 0 6px;border-bottom:2px solid var(--gold,#c9a24a);font-size:20px;color:var(--mar)}
 /* ---- mobile polish ---- */
 @media(max-width:900px){
  body.pv .bnav,body.open .bnav{display:none!important}
@@ -344,6 +346,7 @@ label{display:block;font-weight:600;margin:12px 0 4px}
  .bar #q{grid-column:1/-1;width:100%;max-width:none}
  .bar select{width:100%;min-width:0}
  .langw select{max-width:100px!important;width:auto!important}
+ .kchips{gap:6px;margin:0 0 12px}.kchips button{padding:7px 12px;font-size:13px}.grid .kh{font-size:17px}
  .pchips{gap:6px;margin:2px 0 14px}.pchips button{padding:6px 11px;font-size:12.5px}
 }
 </style>
@@ -444,6 +447,7 @@ label{display:block;font-weight:600;margin:12px 0 4px}
     </select>
   </div>
   <div class="pchips" id="pchips"><b data-i18n="budget"></b><button data-pr="0-1000" data-i18n="pr_u1k"></button><button data-pr="1000-1500" data-i18n="pr_1k"></button><button data-pr="1500-2000" data-i18n="pr_15k"></button><button data-pr="2000-99999" data-i18n="pr_up"></button></div>
+  <div class="kchips" id="kchips" hidden></div>
   <div class="grid" id="grid"></div>
   <button class="more" id="more" hidden data-i18n="more"></button>
 </div></section>
@@ -506,6 +510,10 @@ link_copied:{ta:'Link copy ஆனது ✓',en:'Link copied ✓',hi:'लिं�
 ask_price:{ta:'விலைக்கு WhatsApp-ல் கேளுங்கள்',en:'Price on WhatsApp',hi:'कीमत WhatsApp पर पूछें',te:'ధర WhatsApp లో అడగండి',kn:'ಬೆಲೆ WhatsApp ನಲ್ಲಿ ಕೇಳಿ',ml:'വില WhatsApp-ൽ ചോദിക്കുക'},
 ask_btn:{ta:'விலை கேளுங்கள்',en:'Ask Price',hi:'कीमत पूछें',te:'ధర అడగండి',kn:'ಬೆಲೆ ಕೇಳಿ',ml:'വില ചോദിക്കൂ'},
 ask_note:{ta:'சிறப்புத் தொகுப்பு',en:'Premium range',hi:'प्रीमियम रेंज',te:'ప్రీమియం శ్రేణి',kn:'ಪ್ರೀಮಿಯಂ ಶ್ರೇಣಿ',ml:'പ്രീമിയം ശ്രേണി'},
+k_all:{ta:'அனைத்தும்',en:'All',hi:'सभी',te:'అన్నీ',kn:'ಎಲ್ಲಾ',ml:'എല്ലാം'},
+k_sh:{ta:'சேலைகள்',en:'Sarees',hi:'साड़ियाँ',te:'చీరలు',kn:'ಸೀರೆಗಳು',ml:'സാരികൾ'},
+k_saree:{ta:'சேலை மட்டும்',en:'Sarees only',hi:'केवल साड़ी',te:'చీరలు మాత్రమే',kn:'ಸೀರೆ ಮಾತ್ರ',ml:'സാരി മാത്രം'},
+k_combo:{ta:'இணை உடைத் தொகுப்பு',en:'Couple Combo',hi:'कपल कॉम्बो',te:'కపుల్ కాంబో',kn:'ಕಪಲ್ ಕಾಂಬೊ',ml:'കപ്പിൾ കോംബോ'},
 ask_wa:{ta:'WhatsApp-ல் கேளுங்கள்',en:'Ask on WhatsApp',hi:'WhatsApp पर पूछें',te:'WhatsApp లో అడగండి',kn:'WhatsApp ನಲ್ಲಿ ಕೇಳಿ',ml:'WhatsApp-ൽ ചോദിക്കുക'},
 in_stock:{ta:'கையிருப்பில் உள்ளது — உடனே அனுப்பத் தயார்',en:'In stock — ready to dispatch',hi:'स्टॉक में — तुरंत भेजने को तैयार',te:'స్టాక్‌లో ఉంది — వెంటనే పంపడానికి సిద్ధం',kn:'ಸ್ಟಾಕ್‌ನಲ್ಲಿದೆ — ಕಳುಹಿಸಲು ಸಿದ್ಧ',ml:'സ്റ്റോക്കുണ്ട് — ഉടൻ അയയ്ക്കാം'},
 tab_desc:{ta:'விவரம்',en:'Description',hi:'विवरण',te:'వివరణ',kn:'ವಿವರಣೆ',ml:'വിവരണം'},
@@ -818,12 +826,17 @@ function list(){
   L=[...L].sort((a,b)=>(a.stock===0)-(b.stock===0));
   return L;
 }
+var kind='all';var isCombo=p=>p.kind==='saree'&&(p.cat==='combo'||/Couple Combo/i.test(p.name));
 function renderGrid(){
-  const L=list(),f=FILTERS.find(x=>x.id===cat),c=CATS.find(x=>x.id===cat),v=VGRP.find(x=>x.id===cat);
+  const L0=list(),nC=L0.filter(isCombo).length,nS=L0.length-nC,both=nC>0&&nS>0;if(!both)kind='all';
+  $('#kchips').hidden=!both;$('#kchips').innerHTML=both?[['all',T('k_all'),L0.length],['saree',T('k_saree'),nS],['combo',T('k_combo'),nC]].map(([k,l,n])=>`<button data-k="${k}" aria-pressed="${kind===k}">${l} (${n})</button>`).join(''):'';
+  const L=!both?L0:kind==='saree'?L0.filter(p=>!isCombo(p)):kind==='combo'?L0.filter(isCombo):[...L0.filter(p=>!isCombo(p)),...L0.filter(isCombo)];
+  const sub=both&&kind==='all',firstC=sub?L.findIndex(isCombo):-1;
+  const f=FILTERS.find(x=>x.id===cat),c=CATS.find(x=>x.id===cat),v=VGRP.find(x=>x.id===cat);
   $('#colTitle').textContent=$('#crumbName').textContent=f.key?T(f.key):f.name;
   $('#colDesc').textContent=OCC[cat]?T(cat.replace('-','_')+'_d'):c?`${LANG==='ta'?c.ta:c.name} — ${(()=>{const ps=P.filter(x=>x.cat===c.id).map(x=>x.price).filter(x=>x>0);if(!ps.length)return T('ask_price');const lo=Math.min(...ps),hi=Math.max(...ps);return lo===hi?T('each')+' '+rs(lo):T('price')+' '+rs(lo)+' – '+rs(hi)})()}. ${T('pick')}`:v?T(v.desc):T('all_desc');
   $('#count').textContent=L.length+' '+(v?T('n_vest'):c||cat!=='all'&&cat!=='u900'?T('n_items'):T('n_sarees'));
-  $('#grid').innerHTML=L.length?L.slice(0,shown).map(p=>`
+  $('#grid').innerHTML=L.length?L.slice(0,shown).map((p,ix)=>(sub&&ix===0?`<h3 class="kh">${T('k_sh')} (${nS})</h3>`:'')+(sub&&ix===firstC?`<h3 class="kh">${T('k_combo')} (${nC})</h3>`:'')+`
     <article class="card${p.stock===0?' out':''}" style="position:relative">
       <button class="wishb" data-w="${p.id}" aria-label="Wishlist" aria-pressed="${isWish(p.id)}">${isWish(p.id)?'♥':'♡'}</button><button class="pic" data-v="${p.id}" aria-label="${esc(p.name)}"><span class="tag">${p.stock===0?T('out'):esc(p.tag)}</span>${offOf(p)&&p.stock!==0?`<span class="offb">−${offOf(p)}%</span>`:''}${isHot(p)&&p.stock!==0?`<span class="hotb">🔥 Hot</span>`:''}<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer"></button>
       <div class="in"><span class="code">Code: ${esc(p.code)}</span><h3>${esc(p.name)}</h3><div class="vend">ANNAMALAIYAAR TEX</div>${p.price?priceHTML(p):`<div class="price askp">${T('ask_note')}</div>`}${lowTxt(p)}
@@ -831,7 +844,7 @@ function renderGrid(){
     </article>`).join(''):`<div class="empty">${T('none')}</div>`;
   $('#more').hidden=L.length<=shown;
 }
-function setCat(c){cat=c;shown=24;for(const b of $('#cats').children)b.setAttribute('aria-pressed',b.dataset.c===c);renderGrid()}
+function setCat(c){cat=c;shown=24;kind='all';for(const b of $('#cats').children)b.setAttribute('aria-pressed',b.dataset.c===c);renderGrid()}
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value='';$('#hq').value='';setCat(b.dataset.c);$('#shop').scrollIntoView()}});
 $('#fcats').addEventListener('click',e=>{const a=e.target.closest('a');if(a)setCat(a.dataset.c)});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('#q').value='';setCat(g.dataset.go)}});
@@ -839,6 +852,7 @@ $('#q').addEventListener('input',()=>{shown=24;renderGrid()});$('#sort').addEven
 const syncChips=()=>{for(const b of $('#pchips').querySelectorAll('[data-pr]'))b.setAttribute('aria-pressed',b.dataset.pr===$('#pf').value)};syncChips();
 $('#pchips').onclick=e=>{const b=e.target.closest('[data-pr]');if(!b)return;$('#pf').value=$('#pf').value===b.dataset.pr?'':b.dataset.pr;shown=24;syncChips();renderGrid()};
 $('#more').onclick=()=>{shown+=24;renderGrid()};
+$('#kchips').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;kind=b.dataset.k;shown=24;renderGrid();$('#kchips').scrollIntoView({block:'nearest'})};
 
 const inCart=id=>cart.filter(i=>i.id===id).reduce((s,i)=>s+i.q,0);
 const left=id=>{const p=byId(id);return p.stock==null?Infinity:p.stock-inCart(id)};
