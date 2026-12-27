@@ -927,7 +927,7 @@ const byId=id=>P.find(p=>p.id===id);
 const isHot=p=>(CFG.hot||[]).some(h=>h===p.cat||h.toLowerCase()===(p.code||'').toLowerCase());
 const mrpOf=p=>p.price&&p.kind==='saree'&&CFG.mrpMarkup>1?Math.round((p.base||p.price)*CFG.mrpMarkup):0;
 /* Discount from Google Sheet: per-row 'Discount %' column, else Settings tab (Saree / Vesti Shirt) */
-const offerOn=()=>{const o=CFG.offer,n=Date.now();if(!o)return false;const a=Date.parse(o.start),z=Date.parse(o.end);return n>=a&&n<z||(n<a&&/[?&]preview=offer\b/.test(location.search))};
+const offerOn=()=>{const o=CFG.offer,n=Date.now();if(!o)return false;const a=Date.parse(o.start),z=Date.parse(o.end);return n>=a&&n<z||(n<a&&/[?&]preview=offer\b/i.test(location.search))};
 const DISC={s:0,v:0};const pct=v=>{v=String(v||'').trim();if(!v)return null;let n=parseFloat(v.replace(/[^\d.]/g,''));if(isNaN(n))return null;if(!/%/.test(v)&&n>0&&n<1)n*=100;return n};
 function applyDisc(){P.forEach(p=>{if(p.base==null)p.base=p.price;const d=p.dRow!=null?p.dRow:(p.kind==='vesti'?DISC.v:p.kids?0:DISC.s);const od=Math.max(d||0,offerOn()?CFG.offer.pct:0);p.disc=p.base>0&&od>0&&od<90?od:0;p.price=p.disc?Math.round(p.base*(1-p.disc/100)):p.base;if(p.kids&&p.ageN){const b=bandOf(p,p.ageN);if(b)p.price=p.disc?Math.round(b[2]*(1-p.disc/100)):b[2]}})}
 const offOf=p=>{const m=mrpOf(p);return m>p.price?Math.round((1-p.price/m)*100):0};
