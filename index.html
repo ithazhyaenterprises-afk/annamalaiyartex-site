@@ -1305,13 +1305,13 @@ window.__AT={P,CATS,FILTERS,byId,T,get tiles(){return tileData}};
  bar.hidden=false;txt();document.getElementById('lang').addEventListener('change',()=>setTimeout(txt,0));
  const shop=()=>document.getElementById('collections').scrollIntoView();
  bar.onclick=shop;
- let seen=false;try{seen=sessionStorage.getItem('at_offer')==='1'}catch(e){}
- if(seen||location.hash.length>1||/[?&]q=/.test(location.search))return;
  const root=document.documentElement,close=()=>{w.classList.remove('on');root.style.overflow='';document.removeEventListener('keydown',key);setTimeout(()=>{w.hidden=true},360)};
  const key=e=>{if(e.key==='Escape')close();else if(e.key==='Tab'){e.preventDefault();const a=document.getElementById('ofx'),b=document.getElementById('ofgo');(document.activeElement===b?a:b).focus()}};
- const open=()=>{if(document.getElementById('intro'))return setTimeout(open,150);try{sessionStorage.setItem('at_offer','1')}catch(e){}txt();w.hidden=false;w.offsetWidth;w.classList.add('on');root.style.overflow='hidden';document.addEventListener('keydown',key);w.querySelector('.ofc').focus({preventScroll:true})};
- document.getElementById('ofx').onclick=close;w.onclick=e=>{if(e.target===w)close()};document.getElementById('ofgo').onclick=()=>{close();shop()};
+ const open=()=>{if(document.getElementById('intro'))return setTimeout(open,150);if(!w.hidden)return;txt();w.hidden=false;w.offsetWidth;w.classList.add('on');root.style.overflow='hidden';document.addEventListener('keydown',key);w.querySelector('.ofc').focus({preventScroll:true})};
+ document.getElementById('ofx').onclick=close;w.onclick=e=>{if(e.target===w)close()};document.getElementById('ofgo').onclick=()=>{close();if(!document.body.classList.contains('pv')&&!/[?&]q=/.test(location.search))shop()};
+ /* poster on every opening; also when a customer comes back after 10 minutes, but never over the cart or payment */
  open();
+ let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>6e5&&offerOn()&&!document.body.classList.contains('open'))open()});
 })();
 /* Google Sheet-லிருந்து stock / விலை */
 function parseCSV(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
