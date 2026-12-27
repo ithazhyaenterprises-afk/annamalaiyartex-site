@@ -310,9 +310,39 @@ label{display:block;font-weight:600;margin:12px 0 4px}
 .back{border:0;background:transparent;color:var(--goldd);font-weight:700;min-height:44px;padding:0}
 @media(max-width:1180px){.nav{display:none}.menubtn{display:inline-flex}.nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:var(--ivory);box-shadow:0 12px 24px #3e071022;padding:6px 0;z-index:30}.nav.open a{padding:14px 22px;border-bottom:1px solid var(--line)}}
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.hero{text-align:center}.ctas,.orn{justify-content:center}.hero .quote{margin:0 auto}.nav:not(.open){display:none}.vg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.cartbtn b{display:none}.cartbtn::before{content:'🛍 '}.langw select{max-width:76px;padding:0 4px}.brand img{height:28px}.brand img.emb{height:34px}.brand{gap:5px}.cartbtn{padding:8px 12px;font-size:14px;min-height:40px}.langw select{max-width:92px}.wtop{min-width:40px;min-height:40px}.brand img{height:32px}.top{gap:8px}.langw span{display:none}.langw select{padding:0 6px;min-height:38px}.arches{gap:8px}.cartbtn{padding:10px 14px}}
-@media(max-width:380px){.langw select{width:68px;max-width:68px;font-size:13px}.top{padding-left:12px;padding-right:12px;gap:6px}.brand img{height:26px}.brand img.emb{height:30px}}
+@media(max-width:520px){.cartbtn b{display:none}.cartbtn::before{content:'🛍 '}.langw select{max-width:76px;padding:0 4px}.brand img{height:34px}.brand img.emb{height:42px}.brand{gap:5px}.cartbtn{padding:8px 12px;font-size:14px;min-height:40px}.langw select{max-width:92px}.wtop{min-width:40px;min-height:40px}.brand img{height:32px}.top{gap:8px}.langw span{display:none}.langw select{padding:0 6px;min-height:38px}.arches{gap:8px}.cartbtn{padding:10px 14px}}
+@media(max-width:380px){.langw select{width:68px;max-width:68px;font-size:13px}.top{padding-left:12px;padding-right:12px;gap:6px}.brand img{height:30px}.brand img.emb{height:38px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.card,.card .pic img,.tile img{transition:none}}
+
+/* ---- mobile polish ---- */
+@media(max-width:900px){
+ body.pv .bnav,body.open .bnav{display:none!important}
+ #openWish,#openCart{display:none!important}
+ .ann{font-size:11.5px;letter-spacing:.02em;padding:6px 6px;gap:4px;line-height:1.35}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .tile .tin{padding:10px 12px 12px}
+ .tile::before{inset:5px;border-radius:10px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{border-radius:12px}
+ .card .in{padding:9px 10px 10px;gap:4px}
+ .card h3{font-size:15.5px;line-height:1.2}
+ .vend{display:none}
+ .code{font-size:10.5px;padding:0 6px}
+ .price{font-size:16.5px}
+ .card .price s,.card .mrp{font-size:11px}
+ .add{min-height:38px;font-size:13.5px;border-radius:8px}
+ .tag{top:7px;left:7px;font-size:10px;padding:2px 8px}
+ .totop{bottom:76px}
+ .tile h3{font-size:18px;line-height:1.15;margin:0 0 4px}
+ .tile .tmeta{font-size:11.5px;flex-wrap:wrap;gap:2px 6px}
+ .tile .tta{font-size:11px}
+ .bar{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+ .bar #count{grid-column:1/-1}
+ .bar #q{grid-column:1/-1;width:100%;max-width:none}
+ .bar select{width:100%;min-width:0}
+ .langw select{max-width:100px!important;width:auto!important}
+ .pchips{gap:6px;margin:2px 0 14px}.pchips button{padding:6px 11px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
