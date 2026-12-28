@@ -13,3 +13,9 @@ After changing a price, product or offer in `index.html`, run `python3 tools/mak
 
 ## Automatic stock
 Sheet1 > Stock is the base number. After an online order is paid, `functions/api/pay.js` calls the Apps Script web app (`tools/stock_script.gs`, bound to the Sheet, owner ithazhyaenterprises), which lowers the number and writes a line in the "Stock log" tab. An empty Stock cell means no limit. The script only accepts an order number and asks the site whether it is paid.
+
+## Orders page (owner only)
+`/orders/` lists paid orders, read live from Razorpay by `functions/api/orders.js`, plus WhatsApp orders added by hand. Status, courier and tracking number are kept in KV (`ord:<order>`); the password is kept only as a salted hash (`adm:pw`).
+Customers see the status in My Orders and Track order (`/api/pay`, action `track`), which never returns a name or address.
+Password forgotten: make a new one-time code, put its SHA-256 in `SETUP` in `functions/api/orders.js`, then open `/orders/#setup=<code>`.
+Run `python3 tools/make_price.py` after any product or price change; it also writes `data/items.json`, used by the Orders page.

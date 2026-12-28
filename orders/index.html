@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3e0710">
+<title>Orders | Annamalaiyaar Tex</title>
+<link rel="icon" href="/img/favicon.png">
+<style>
+:root{--mar:#6b0f1f;--mar2:#3e0710;--gold:#c9a04e;--ink:#241a1a;--mut:#6d6060;--line:#e4dcd3;--bg:#f6f3ef;--red:#b3261e;--redb:#fdecea;--yel:#7a5600;--yelb:#fff4d1;--grn:#1b6e3c;--grnb:#e6f4ea}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Mukta Malar",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--mar2);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header img{height:40px;width:auto}header h1{font-size:19px;margin:0;font-weight:700;flex:1}
+header button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;min-height:40px;padding:0 12px}
+main{max-width:1080px;margin:0 auto;padding:14px 14px 120px}
+.gate{max-width:420px;margin:8vh auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.gate h2{margin:0 0 6px;font-size:22px}.gate p{margin:0 0 14px;color:var(--mut)}
+label{display:block;font-weight:600;margin:12px 0 4px}
+.in{width:100%;min-height:46px;border:1px solid #b9aca0;border-radius:9px;padding:8px 12px;background:#fff}
+textarea.in{min-height:80px}
+.b{border:1px solid var(--mar);background:#fff;color:var(--mar);border-radius:9px;min-height:44px;padding:0 14px;font-weight:700}
+.b.p{background:var(--mar);color:#fff}.b.g{border-color:var(--grn);color:var(--grn)}.b.q{border-color:#b9aca0;color:var(--ink);font-weight:600}.b:disabled{opacity:.5;cursor:default}
+.gate .b{width:100%;margin-top:16px}
+.err{color:var(--red);font-weight:600;margin-top:10px;min-height:1.4em}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:10px;min-height:46px;padding:0 15px;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--mar);border-color:var(--mar);color:#fff}.tabs b{font-variant-numeric:tabular-nums;margin-left:4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.bar .in{flex:1 1 200px;width:auto}.bar select.in{flex:0 0 auto}
+.sum{font-size:15px;color:var(--mut);margin:0 0 10px}
+.o{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.o .top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.o .top input{width:22px;height:22px;accent-color:var(--mar)}
+.o .no{font-weight:700;font-size:17px}.o .when{color:var(--mut);font-size:14.5px}.o .amt{margin-left:auto;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.tag{border-radius:7px;padding:3px 9px;font-size:14px;font-weight:700}.tag.r{background:var(--redb);color:var(--red)}.tag.y{background:var(--yelb);color:var(--yel)}.tag.n{background:var(--grnb);color:var(--grn)}.tag.z{background:#eee8e1;color:#4c4141}
+.o .mid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 14px}
+.it{display:flex;gap:10px;align-items:center;margin-bottom:8px}.it img{width:76px;height:76px;object-fit:cover;border-radius:8px;background:#eee;flex:none}.it b{display:block;font-size:17px}.it span{font-size:14.5px;color:var(--mut);display:block;line-height:1.35}
+.it .qty{color:var(--red);font-weight:700}
+.ad b{font-size:17px}.ad{line-height:1.5}.ad a{color:var(--mar);font-weight:700}
+.act{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:#fcfaf7}
+.none{background:#fff;border:1px solid var(--line);border-radius:12px;padding:34px 18px;text-align:center;color:var(--mut)}
+.foot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--gold);padding:10px 14px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:6}
+dialog{border:0;border-radius:14px;padding:20px;width:min(460px,calc(100% - 24px));box-shadow:0 20px 60px #0006}dialog::backdrop{background:#20050acc}dialog h2{margin:0 0 4px;font-size:20px}dialog p{margin:0 0 8px;color:var(--mut)}
+dialog .r{display:flex;gap:8px;margin-top:18px}dialog .r .b{flex:1}
+#msg{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--mar2);color:#fff;border-radius:10px;padding:11px 18px;z-index:9;font-weight:600;max-width:calc(100% - 28px)}
+#labels{display:none}
+@media(max-width:640px){.o .mid{grid-template-columns:minmax(0,1fr)}.act .b{flex:1 1 44%}header h1{font-size:17px}}
+@media print{body{background:#fff}header,main,.foot,#msg,dialog{display:none!important}#labels{display:block}
+.lab{color:#000;font:15px/1.4 Arial,"Mukta Malar",sans-serif;padding:5mm;border:1px solid #000;page-break-inside:avoid;break-inside:avoid;display:flex;flex-direction:column;overflow:hidden}
+.lab .pre{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:2mm;font-weight:700;font-size:16px}.lab .pre span{border:2px solid #000;padding:1mm 3mm;font-size:17px}
+.lab .to{flex:1;padding:3mm 0}.lab .to small,.lab .fr small{display:block;font-size:12px;font-weight:700}.lab .to .nm{font-size:25px;font-weight:700;line-height:1.25}.lab .to .ad{font-size:20px;line-height:1.35;overflow-wrap:anywhere}.lab .to .pn{font-size:30px;font-weight:700;margin-top:2mm;letter-spacing:.04em}.lab .to .ph{font-size:21px;font-weight:700}
+.lab .its{border-top:1px dashed #000;border-bottom:1px dashed #000;padding:2mm 0;font-size:13.5px;font-weight:700}.lab .fr{padding-top:2mm;font-size:12.5px;line-height:1.35}}
+</style>
+</head>
+<body>
+<header><img src="/img/logo-emblem.png" alt=""><h1>Orders</h1><button id="reload" hidden>Refresh</button><button id="out" hidden>Log out</button></header>
+<main id="app"></main>
+<div class="foot" id="foot" hidden></div>
+<div id="msg" role="status" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="labels"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SHOP={name:'ANNAMALAIYAAR TEX',addr:'#15/165-A, Salem Main Road, Elampillai, Salem - 637502, Tamil Nadu',phone:'9080690940'};
+const TABS=[['new','New'],['packed','Packed'],['shipped','Shipped'],['delivered','Delivered'],['cancelled','Cancelled']];
+let O=[],tab='new',sel=new Set(),q='',days=30,ITEMS={},PIN={},known=null,held=new Map(),busy=false,more=false,test=false,loadedAt=0;
+const ls={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const rs=n=>'₹'+Number(n).toLocaleString('en-IN'),say=(t,ms=3200)=>{const m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>m.hidden=true,ms)};
+const api=async(b,u='/api/orders')=>{const r=await fetch(u,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{cache:'no-store'});const j=await r.json().catch(()=>({error:'server'}));j.http=r.status;return j};
+const when=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+/* working days since payment (Sundays not counted) */
+const age=t=>{let n=0;const d=new Date(t),e=new Date();d.setHours(0,0,0,0);e.setHours(0,0,0,0);while(d<e){d.setDate(d.getDate()+1);if(d.getDay())n++}return n};
+const late=o=>o.s==='new'||o.s==='packed'?(age(o.ts)>=3?'r':age(o.ts)>=1?'y':''):'';
+function tagOf(o){if(o.s==='delivered')return '<span class="tag n">Delivered</span>';if(o.s==='shipped')return '<span class="tag n">Shipped '+esc(o.h.shipped?when(o.h.shipped).split(',')[0]:'')+'</span>';if(o.s==='cancelled')return '<span class="tag z">Cancelled</span>';const l=late(o);return l==='r'?'<span class="tag r">Late: ship now</span>':l==='y'?'<span class="tag y">Ship today</span>':'<span class="tag z">New today</span>'}
+
+/* ---- password ---- */
+function gate(kind){
+  $('#reload').hidden=$('#out').hidden=true;$('#foot').hidden=true;
+  const code=(location.hash.match(/setup=([0-9a-f]+)/)||[])[1];
+  if(kind==='setup'&&!code){app.innerHTML='<div class="gate"><h2>Password not set yet</h2><p>Open the setup link you were given to choose your password.</p></div>';return}
+  const set=kind==='setup'||(kind==='login'&&code);
+  app.innerHTML=set?`<form class="gate" id="gf"><h2>Choose your password</h2><p>Only you and your staff should know it. At least 8 letters or numbers. Write it down safely.</p><input type="text" name="username" value="orders" autocomplete="username" hidden><label for="p1">New password</label><input class="in" id="p1" type="password" autocomplete="new-password" minlength="8" required><label for="p2">Type it again</label><input class="in" id="p2" type="password" autocomplete="new-password" required><button class="b p">Save password</button><div class="err" id="ge" role="alert"></div></form>`
+  :`<form class="gate" id="gf"><h2>Log in</h2><p>Orders page of ANNAMALAIYAAR TEX.</p><input type="text" name="username" value="orders" autocomplete="username" hidden><label for="p1">Password</label><input class="in" id="p1" type="password" autocomplete="current-password" required><button class="b p">Log in</button><div class="err" id="ge" role="alert"></div></form>`;
+  $('#gf').onsubmit=async e=>{e.preventDefault();const p=$('#p1').value,er=$('#ge');er.textContent='';
+    if(set){if(p.length<8)return er.textContent='Use at least 8 letters or numbers.';if(p!==$('#p2').value)return er.textContent='The two passwords are not the same.'}
+    const bt=$('#gf .b');bt.disabled=true;let j;try{j=await api(set?{action:'setup',code,password:p}:{action:'login',password:p})}catch(x){j={error:'net'}}bt.disabled=false;
+    if(j.ok){history.replaceState(null,'','/orders/');app.innerHTML='<p class="sum">Loading orders…</p>';return load(true)}
+    if(j.error==='used'){history.replaceState(null,'','/orders/');gate('login');$('#ge').textContent='A password is already set. Log in with it.';return}
+    er.textContent={password:'Wrong password. Try again.',wait:'Too many wrong tries. Wait 15 minutes.',code:'This setup link is not right.',short:'Use at least 8 letters or numbers.',net:'No internet. Try again.'}[j.error]||'Something went wrong. Try again.'};
+  $('#p1').focus()}
+
+/* ---- orders ---- */
+async function load(first){
+  if(busy)return;busy=true;$('#reload').disabled=true;
+  let j;try{j=await api(null,'/api/orders?days='+days)}catch(e){j={error:'net'}}
+  busy=false;$('#reload').disabled=false;
+  if(j.error==='setup'||j.error==='login')return gate(j.error);
+  if(j.error){if(first)app.innerHTML=`<div class="none">Orders could not be loaded (${esc(j.why||j.error)}). <br><br><button class="b" id="again">Try again</button></div>`;else say('Could not refresh. Will try again.');const a=$('#again');if(a)a.onclick=()=>load(true);return}
+  $('#reload').hidden=$('#out').hidden=false;loadedAt=Date.now();more=j.more;test=j.test;
+  /* our own latest change wins for 90 seconds, the storage needs a moment */
+  for(const[k,v]of held)if(Date.now()-v.at>90000)held.delete(k);
+  O=j.orders.map(o=>held.has(o.id)?{...o,...held.get(o.id).v}:o);
+  const ids=new Set(O.map(o=>o.id));if(known){const n=[...ids].filter(x=>!known.has(x)).length;if(n){say(n+(n===1?' new order':' new orders'),8000);beep()}}known=ids;
+  if(!$('#list'))shell();render();places()}
+function beep(){try{const a=new AudioContext();[0,.22].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.12;o.start(a.currentTime+t);o.stop(a.currentTime+t+.15)})}catch(e){}}
+function shell(){app.innerHTML=`<div class="tabs" role="tablist" id="tabs"></div><div class="bar"><input class="in" id="q" type="search" placeholder="Search order ID, name, phone or code" aria-label="Search orders"><select class="in" id="days" aria-label="Days to show"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="180">Last 180 days</option></select><button class="b q" id="add">+ Add WhatsApp order</button></div><p class="sum" id="sum"></p><div id="list"></div>`;
+  $('#q').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};$('#days').onchange=e=>{days=+e.target.value;known=null;load()};$('#add').onclick=addForm}
+const match=o=>!q||[o.no,o.name,o.phone,o.pin,...o.items.map(i=>i.c)].join(' ').toLowerCase().includes(q);
+function render(){
+  const by=s=>O.filter(o=>o.s===s);
+  $('#tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${k===tab&&!q}" data-tab="${k}">${n}<b>${by(k).length}</b></button>`).join('');
+  const L=(q?O:by(tab)).filter(match),lt=O.filter(o=>late(o)==='r').length,wait=O.filter(o=>o.s==='new'||o.s==='packed');
+  document.title=(by('new').length?`(${by('new').length}) `:'')+'Orders | Annamalaiyaar Tex';
+  $('#sum').innerHTML=(test?'<b style="color:var(--red)">TEST MODE, not real orders.</b> ':'')+(q?`${L.length} found`:`${wait.length} to ship, ${rs(wait.reduce((a,o)=>a+o.amt,0))}${lt?` · <b style="color:var(--red)">${lt} late</b>`:''}`)+(more?' · Only the latest 1,000 are shown':'');
+  sel.forEach(x=>{if(!L.some(o=>o.id===x))sel.delete(x)});
+  $('#list').innerHTML=L.length?L.map(card).join(''):`<div class="none">${q?'No order matches this search.':{new:'No new orders. A paid order from the website comes here by itself.',packed:'Nothing packed and waiting.',shipped:'Nothing on the way.',delivered:'No delivered orders in these days.',cancelled:'No cancelled orders.'}[tab]}</div>`;foot()}
+const place=o=>PIN[o.pin]?', '+PIN[o.pin]:'';
+function card(o){const it=o.items.map(i=>{const d=ITEMS[i.c]||[];return `<div class="it">${d[1]?`<img src="/${esc(d[1])}" alt="" loading="lazy">`:''}<div><b>${esc(i.c)}</b>${i.z?`<b>${esc(i.z)}</b>`:''}<span>${esc(d[0]||'')}</span><span${i.q>1?' class="qty"':''}>Quantity ${i.q}</span></div></div>`}).join('')||'<span>See Razorpay for the items</span>';
+  const next={new:`<button class="b p" data-do="packed">Mark packed</button>`,packed:`<button class="b p" data-do="ship">Mark shipped</button>`,shipped:`<button class="b p" data-do="delivered">Mark delivered</button>`,delivered:'',cancelled:`<button class="b q" data-do="new">Move back to New</button>`}[o.s];
+  const back={packed:'new',shipped:'packed',delivered:'shipped'}[o.s];
+  return `<article class="o" data-id="${esc(o.id)}"><div class="top"><input type="checkbox" aria-label="Select ${esc(o.no)}" ${sel.has(o.id)?'checked':''}><span class="no">${esc(o.no)}</span>${tagOf(o)}${o.hand?'<span class="tag z">WhatsApp</span>':''}<span class="when">${esc(when(o.ts))}</span><span class="amt">${rs(o.amt)}</span></div>
+  <div class="mid"><div>${it}</div><div class="ad"><b>${esc(o.name)}</b><br>${esc(o.addr)}<br>${esc(o.pin)}${esc(place(o))}<br><a href="tel:+91${esc(o.phone)}">${esc(o.phone)}</a>${o.courier||o.track?`<br>Courier: <b style="font-size:16px">${esc(o.courier)} ${esc(o.track)}</b>`:''}</div></div>
+  <div class="act">${next}<button class="b q" data-do="label">Print label</button><button class="b g" data-do="wa">WhatsApp customer</button>${o.s==='shipped'?'<button class="b q" data-do="ship">Edit courier</button>':''}${back?`<button class="b q" data-do="${back}">Back to ${back==='new'?'New':back==='packed'?'Packed':'Shipped'}</button>`:''}${o.s==='new'||o.s==='packed'?'<button class="b q" data-do="cancel">Cancel order</button>':''}</div></article>`}
+function foot(){const f=$('#foot'),n=sel.size;f.hidden=!n;if(n)f.innerHTML=`<b>${n} selected</b><button class="b p" data-m="label">Print ${n} label${n>1?'s':''}</button>${tab==='new'&&!q?'<button class="b" data-m="packed">Mark packed</button>':''}${tab==='shipped'&&!q?'<button class="b" data-m="delivered">Mark delivered</button>':''}<button class="b q" data-m="all">Select all</button><button class="b q" data-m="none">Clear</button>`}
+async function places(){const need=[...new Set(O.map(o=>o.pin).filter(p=>/^[1-9]\d{5}$/.test(p)&&!(p in PIN)))],files=[...new Set(need.map(p=>p.slice(0,2)))];if(!files.length)return;await Promise.all(files.map(f=>fetch(`/data/pin/${f}.json`).then(r=>r.json()).then(j=>need.filter(p=>p.startsWith(f)).forEach(p=>{const x=j.p[p.slice(2)];PIN[p]=x?j.d[x[0]]:''})).catch(()=>{})));render()}
+async function setState(ids,s,extra={}){const old=new Map();ids.forEach(id=>{const o=O.find(x=>x.id===id);if(!o)return;old.set(id,{s:o.s,h:{...o.h},courier:o.courier,track:o.track});Object.assign(o,{s,h:{...o.h,[s]:Date.now()}},extra);held.set(id,{at:Date.now(),v:{s:o.s,h:o.h,courier:o.courier,track:o.track}})});sel.clear();render();
+  try{for(let i=0;i<ids.length;i+=20){const j=await api({action:'set',ids:ids.slice(i,i+20),s,...extra});if(j.error==='login')return gate('login');if(!j.ok)throw 0}say(ids.length>1?`${ids.length} orders: ${s}`:`Marked ${s}`)}
+  catch(e){old.forEach((v,id)=>{Object.assign(O.find(x=>x.id===id),v);held.delete(id)});render();say('Not saved. Check the internet and try again.',5000)}}
+function ask(title,text,yes,fn){const d=$('#dlg');d.innerHTML=`<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="r"><button class="b q" data-x>No, go back</button><button class="b p" data-y>${esc(yes)}</button></div>`;d.querySelector('[data-x]').onclick=()=>d.close();d.querySelector('[data-y]').onclick=()=>{d.close();fn()};d.showModal()}
+function shipForm(o){const d=$('#dlg');d.innerHTML=`<form><h2>Ship ${esc(o.no)}</h2><p>The customer sees this in My Orders.</p><label for="sc">Courier name</label><input class="in" id="sc" list="cl" value="${esc(o.courier||ls.get('at_courier',''))}" required maxlength="40"><datalist id="cl"><option>ST Courier</option><option>DTDC</option><option>Professional Courier</option><option>India Post</option><option>Delhivery</option></datalist><label for="st">Tracking number</label><input class="in" id="st" value="${esc(o.track)}" maxlength="40" autocomplete="off"><div class="r"><button type="button" class="b q" data-x>Close</button><button class="b p">Save as shipped</button></div></form>`;
+  d.querySelector('[data-x]').onclick=()=>d.close();d.querySelector('form').onsubmit=e=>{e.preventDefault();const c=$('#sc').value.trim(),t=$('#st').value.trim();ls.set('at_courier',c);d.close();setState([o.id],'shipped',{courier:c,track:t})};d.showModal();(o.courier||ls.get('at_courier','')?$('#st'):$('#sc')).focus()}
+function addForm(){const d=$('#dlg');d.innerHTML=`<form><h2>Add WhatsApp order</h2><p>For orders you took on WhatsApp or by phone. Lower the stock in the Google Sheet yourself.</p><label for="an">Customer name</label><input class="in" id="an" required maxlength="80"><label for="ap">Mobile number</label><input class="in" id="ap" inputmode="tel" required maxlength="18"><label for="aa">Full address</label><textarea class="in" id="aa" required maxlength="300"></textarea><label for="az">Pincode</label><input class="in" id="az" inputmode="numeric" required maxlength="6"><label for="ai">Product codes, one on each line</label><textarea class="in" id="ai" required placeholder="AT-RYL-05 x1"></textarea><label for="am">Amount paid (₹)</label><input class="in" id="am" inputmode="numeric" required><div class="err" id="ae" role="alert"></div><div class="r"><button type="button" class="b q" data-x>Close</button><button class="b p">Add order</button></div></form>`;
+  d.querySelector('[data-x]').onclick=()=>d.close();d.querySelector('form').onsubmit=async e=>{e.preventDefault();const er=$('#ae'),ph=$('#ap').value.replace(/\D/g,'').slice(-10);if(!/^[6-9]\d{9}$/.test(ph))return er.textContent='Check the mobile number.';if(!/^[1-9]\d{5}$/.test($('#az').value.trim()))return er.textContent='Check the pincode.';if($('#aa').value.trim().length<8)return er.textContent='Type the full address.';
+    let j;try{j=await api({action:'add',name:$('#an').value,phone:ph,addr:$('#aa').value,pin:$('#az').value.trim(),items:$('#ai').value,amt:$('#am').value.replace(/[^\d.]/g,'')})}catch(x){j={}}
+    if(j.ok){d.close();tab='new';say('Added as '+j.no);load();setTimeout(load,15000)}else er.textContent='Not saved. Check every box and try again.'};d.showModal();$('#an').focus()}
+function wa(o){const l='https://annamalaiyartex.pages.dev/#page=track',m=o.s==='shipped'?`Vanakkam ${o.name}, your ANNAMALAIYAAR TEX order ${o.no} is shipped${o.courier?' by '+o.courier:''}.${o.track?' Tracking number: '+o.track+'.':''}\nSee the status here: ${l}`:o.s==='delivered'?`Vanakkam ${o.name}, your ANNAMALAIYAAR TEX order ${o.no} is delivered. Thank you for shopping with us!`:o.s==='packed'?`Vanakkam ${o.name}, your ANNAMALAIYAAR TEX order ${o.no} is packed. We will ship it soon.\nSee the status here: ${l}`:`Vanakkam ${o.name}, thank you! We received your ANNAMALAIYAAR TEX order ${o.no}. We will pack it soon.\nSee the status here: ${l}`;window.open(`https://wa.me/91${o.phone}?text=${encodeURIComponent(m)}`,'_blank','noopener')}
+
+/* ---- labels ---- */
+function printLabels(list){const d=$('#dlg'),k=ls.get('at_label','a4');d.innerHTML=`<form><h2>Print ${list.length} label${list.length>1?'s':''}</h2><p>Choose your printer paper.</p><label><input type="radio" name="sz" value="a4" ${k==='a4'?'checked':''}> A4 paper, 4 labels on a page</label><label><input type="radio" name="sz" value="46" ${k==='46'?'checked':''}> Label printer, 4 × 6 inch</label><div class="r"><button type="button" class="b q" data-x>Close</button><button class="b p">Print</button></div></form>`;
+  d.querySelector('[data-x]').onclick=()=>d.close();d.querySelector('form').onsubmit=e=>{e.preventDefault();const z=d.querySelector('[name=sz]:checked').value;ls.set('at_label',z);d.close();draw(list,z);setTimeout(()=>window.print(),150)};d.showModal()}
+function draw(list,z){$('#labels').innerHTML=`<style>@media print{@page{size:${z==='46'?'101.6mm 152.4mm':'A4'};margin:${z==='46'?'0':'6mm'}}#labels .pg{${z==='46'?'':'display:grid;grid-template-columns:repeat(2,minmax(0,96mm));gap:4mm;justify-content:center;'}break-after:page}#labels .pg:last-child{break-after:auto}.lab{height:${z==='46'?'151mm':'139mm'};${z==='46'?'width:101mm;border:0':''}}}</style>`+
+  (z==='46'?list.map(o=>[o]):list.reduce((a,o,i)=>{i%4?a[a.length-1].push(o):a.push([o]);return a},[])).map(g=>`<div class="pg">${g.map(o=>`<div class="lab"><div class="pre">${esc(o.no)}<span>PREPAID</span></div><div class="to"><small>TO</small><div class="nm">${esc(o.name)}</div><div class="ad">${esc(o.addr)}${esc(place(o))}</div><div class="pn">PIN ${esc(o.pin)}</div><div class="ph">Phone: ${esc(o.phone)}</div></div><div class="its">${o.items.map(i=>`${esc(i.c)}${i.z?' ('+esc(i.z)+')':''} x${i.q}`).join(', ')}</div><div class="fr"><small>FROM</small><b>${SHOP.name}</b><br>${SHOP.addr}<br>Phone: ${SHOP.phone}</div></div>`).join('')}</div>`).join('')}
+
+document.addEventListener('click',e=>{const T=e.target.closest('[data-tab]');if(T){tab=T.dataset.tab;q='';$('#q').value='';sel.clear();return render()}
+  const m=e.target.closest('[data-m]');if(m){const ids=[...sel],k=m.dataset.m;if(k==='label')return printLabels(O.filter(o=>sel.has(o.id)));if(k==='none'){sel.clear();return render()}if(k==='all'){(q?O:O.filter(o=>o.s===tab)).filter(match).forEach(o=>sel.add(o.id));return render()}return setState(ids,k)}
+  const b=e.target.closest('[data-do]');if(!b)return;const o=O.find(x=>x.id===b.closest('.o').dataset.id),k=b.dataset.do;if(!o)return;
+  if(k==='label')printLabels([o]);else if(k==='wa')wa(o);else if(k==='ship')shipForm(o);else if(k==='cancel')ask('Cancel '+o.no+'?',o.hand?'The order moves to Cancelled.':'The order moves to Cancelled. Money is not sent back by this. Do the refund in Razorpay, and raise the stock in the Google Sheet.','Yes, cancel',()=>setState([o.id],'cancelled'));else setState([o.id],k)});
+document.addEventListener('change',e=>{if(e.target.matches('.o .top input')){const id=e.target.closest('.o').dataset.id;e.target.checked?sel.add(id):sel.delete(id);foot()}});
+$('#reload').onclick=()=>load();$('#out').onclick=async()=>{await api({action:'logout'}).catch(()=>{});O=[];known=null;app.innerHTML='';gate('login')};
+/* look for new orders every 2 minutes while the page is on screen */
+setInterval(()=>{if(!document.hidden&&$('#list')&&!$('#dlg').open&&Date.now()-loadedAt>115000)load()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#list')&&!$('#dlg').open&&Date.now()-loadedAt>60000)load()});
+app.innerHTML='<p class="sum">Loading orders…</p>';
+fetch('/data/items.json').then(r=>r.json()).then(j=>{ITEMS=j;if($('#list'))render()}).catch(()=>{});
+if(/setup=/.test(location.hash))gate('login');else load(true);
+</script>
+</body>
+</html>

@@ -426,6 +426,12 @@ background:#ffffff;animation:inOut .9s ease 4.4s forwards;cursor:pointer}
 .shot{width:100%;min-height:48px;border-color:#1f8a4c;color:#17663a;line-height:1.35;padding:9px 16px}
 .utrn{font-size:14px;margin-top:5px;font-weight:600;color:var(--mut);line-height:1.45}.utrn.bad{color:#a3201f}.utrn.ok{color:#17663a}.utrw{margin:10px 0 14px;font-size:14px;line-height:1.5}.utrw b{display:block;margin-bottom:3px}.utrw span{display:block;color:var(--mut)}.utrw i{font-style:normal;font-weight:700;color:var(--ink)}
 .etab:empty{display:none}.etab{background:#eef7f0;border:1px solid #b9dcc5;border-radius:10px;padding:10px 13px;margin:10px 0;font-size:14.5px;line-height:1.55}.etab .pnf,#pinout .pnf{color:#a3201f;font-weight:600}
+.dlto{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:10px 0;background:#fff;line-height:1.5;font-size:14.5px;overflow-wrap:anywhere}.dlto>div{flex:1;min-width:0}.dlto b{display:block;color:var(--mar)}.dlto .lbtn{flex:none;min-height:44px;padding:0 14px}
+.f .keep{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14.5px;margin:12px 0;cursor:pointer}.f .keep input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--mar)}
+.okg{background:#eef7f0;border-color:#b9dcc5}.wab{display:block;width:100%;text-align:center;margin-bottom:10px;padding:12px;text-decoration:none}
+.steps{list-style:none;display:flex;margin:14px 0 8px;padding:0}.steps li{flex:1;text-align:center;position:relative;padding-top:30px;font-size:13.5px;line-height:1.3;color:var(--mut);min-width:0;overflow-wrap:anywhere}.steps li b{display:block;font-weight:600}.steps li span{font-size:12.5px}
+.steps li:before{content:'';position:absolute;top:0;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;border:2px solid #cbbfb2;z-index:1}.steps li:after{content:'';position:absolute;top:10px;left:-50%;width:100%;height:3px;background:#e0d7cc}.steps li:first-child:after{display:none}
+.steps li.on{color:var(--ink)}.steps li.on:before{content:'✓';background:#1f8a4c;border-color:#1f8a4c;color:#fff;font-weight:700;font-size:13px;line-height:18px}.steps li.on:after{background:#1f8a4c}
 /* unfinished order bar */
 .cont[hidden]{display:none}.cont{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:59;display:flex;align-items:center;gap:12px;width:min(520px,calc(100% - 24px));padding:10px 8px 10px 16px;background:var(--mar3);color:#fff6e2;border:1px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px rgba(40,4,10,.4)}
 .cont>div{flex:1;min-width:0;line-height:1.35;font-size:14.5px}.cont span{display:block;color:var(--gold2);font-weight:700}
@@ -697,6 +703,20 @@ rz_gone:{ta:'Cart-ல் உள்ள ஒரு பொருள் இப்ப�
 rz_err:{ta:'Online payment இப்போது வேலை செய்யவில்லை. கீழே உள்ள UPI மூலம் செலுத்துங்கள்.',en:'Online payment is not working right now. Please pay by UPI below.',hi:'ऑनलाइन भुगतान अभी काम नहीं कर रहा। नीचे UPI से भुगतान करें।',te:'ఆన్‌లైన్ చెల్లింపు ఇప్పుడు పనిచేయడం లేదు. కింద UPI తో చెల్లించండి.',kn:'ಆನ್‌ಲೈನ್ ಪಾವತಿ ಈಗ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ. ಕೆಳಗೆ UPI ಮೂಲಕ ಪಾವತಿಸಿ.',ml:'ഓൺലൈൻ പേയ്‌മെന്റ് ഇപ്പോൾ പ്രവർത്തിക്കുന്നില്ല. താഴെ UPI വഴി അടയ്ക്കുക.'},
 rz_paid:{ta:'பணம் வெற்றிகரமாகச் செலுத்தப்பட்டது!',en:'Payment successful!',hi:'भुगतान सफल!',te:'చెల్లింపు విజయవంతం!',kn:'ಪಾವತಿ ಯಶಸ್ವಿ!',ml:'പേയ്‌മെന്റ് വിജയിച്ചു!'},
 rz_ok2:{ta:'உங்கள் பணம் எங்களுக்கு வந்துவிட்டது. Order விவரத்தை WhatsApp-ல் அனுப்புங்கள்.',en:'We have received your payment. Please send us the order details on WhatsApp.',hi:'हमें आपका भुगतान मिल गया। ऑर्डर का विवरण WhatsApp पर भेजें।',te:'మీ చెల్లింపు మాకు అందింది. ఆర్డర్ వివరాలు WhatsApp లో పంపండి.',kn:'ನಿಮ್ಮ ಪಾವತಿ ನಮಗೆ ಬಂದಿದೆ. ಆರ್ಡರ್ ವಿವರಗಳನ್ನು WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ.',ml:'നിങ്ങളുടെ പേയ്‌മെന്റ് ലഭിച്ചു. ഓർഡർ വിവരങ്ങൾ WhatsApp-ൽ അയയ്ക്കുക.'},
+dl_to:{ta:'Delivery முகவரி',en:'Deliver to',hi:'डिलीवरी पता',te:'డెలివరీ చిరునామా',kn:'ಡೆಲಿವರಿ ವಿಳಾಸ',ml:'ഡെലിവറി വിലാസം'},
+dl_ch:{ta:'மாற்று',en:'Change',hi:'बदलें',te:'మార్చండి',kn:'ಬದಲಿಸಿ',ml:'മാറ്റുക'},
+dl_keep:{ta:'அடுத்த முறைக்கு இந்த phone-ல் முகவரியை நினைவில் வைக்கவும்',en:'Remember this address on this phone for next time',hi:'अगली बार के लिए यह पता इस फ़ोन पर याद रखें',te:'తర్వాతి సారి కోసం ఈ చిరునామాను ఈ ఫోన్‌లో గుర్తుంచుకోండి',kn:'ಮುಂದಿನ ಬಾರಿಗೆ ಈ ವಿಳಾಸವನ್ನು ಈ ಫೋನ್‌ನಲ್ಲಿ ನೆನಪಿಡಿ',ml:'അടുത്ത തവണത്തേക്ക് ഈ വിലാസം ഈ ഫോണിൽ ഓർക്കുക'},
+ord_conf:{ta:'உங்கள் order உறுதியானது. நீங்கள் வேறு எதுவும் அனுப்ப வேண்டாம். "என் ஆர்டர்கள்" பகுதியில் நிலையைப் பார்க்கலாம்.',en:'Your order is confirmed. You do not need to send anything. See its status in My Orders.',hi:'आपका ऑर्डर पक्का हो गया। आपको कुछ भेजने की ज़रूरत नहीं। "मेरे ऑर्डर" में स्थिति देखें।',te:'మీ ఆర్డర్ నిర్ధారణ అయింది. మీరు ఏమీ పంపనవసరం లేదు. "నా ఆర్డర్లు" లో స్థితి చూడండి.',kn:'ನಿಮ್ಮ ಆರ್ಡರ್ ಖಚಿತವಾಗಿದೆ. ನೀವು ಏನನ್ನೂ ಕಳುಹಿಸಬೇಕಿಲ್ಲ. "ನನ್ನ ಆರ್ಡರ್‌ಗಳು" ನಲ್ಲಿ ಸ್ಥಿತಿ ನೋಡಿ.',ml:'നിങ്ങളുടെ ഓർഡർ ഉറപ്പായി. ഒന്നും അയയ്ക്കേണ്ടതില്ല. "എന്റെ ഓർഡറുകൾ" എന്നതിൽ നില കാണാം.'},
+st_new:{ta:'Order பெறப்பட்டது',en:'Ordered',hi:'ऑर्डर मिला',te:'ఆర్డర్ అందింది',kn:'ಆರ್ಡರ್ ಬಂದಿದೆ',ml:'ഓർഡർ ലഭിച്ചു'},
+st_packed:{ta:'Pack ஆனது',en:'Packed',hi:'पैक हुआ',te:'ప్యాక్ అయింది',kn:'ಪ್ಯಾಕ್ ಆಗಿದೆ',ml:'പാക്ക് ചെയ്തു'},
+st_shipped:{ta:'அனுப்பப்பட்டது',en:'Shipped',hi:'भेजा गया',te:'పంపబడింది',kn:'ಕಳುಹಿಸಲಾಗಿದೆ',ml:'അയച്ചു'},
+st_delivered:{ta:'வந்து சேர்ந்தது',en:'Delivered',hi:'पहुँच गया',te:'చేరింది',kn:'ತಲುಪಿದೆ',ml:'എത്തിച്ചു'},
+st_cancelled:{ta:'இந்த order ரத்து செய்யப்பட்டது. விவரத்திற்கு WhatsApp-ல் கேளுங்கள்.',en:'This order is cancelled. Ask us on WhatsApp for details.',hi:'यह ऑर्डर रद्द हो गया है। जानकारी के लिए WhatsApp पर पूछें।',te:'ఈ ఆర్డర్ రద్దయింది. వివరాలకు WhatsApp లో అడగండి.',kn:'ಈ ಆರ್ಡರ್ ರದ್ದಾಗಿದೆ. ವಿವರಗಳಿಗೆ WhatsApp ನಲ್ಲಿ ಕೇಳಿ.',ml:'ഈ ഓർഡർ റദ്ദാക്കി. വിവരങ്ങൾക്ക് WhatsApp-ൽ ചോദിക്കുക.'},
+st_cour:{ta:'Courier',en:'Courier',hi:'कूरियर',te:'కొరియర్',kn:'ಕೊರಿಯರ್',ml:'കൊറിയർ'},
+st_no:{ta:'Tracking எண்',en:'Tracking number',hi:'ट्रैकिंग नंबर',te:'ట్రాకింగ్ నంబర్',kn:'ಟ್ರ್ಯಾಕಿಂಗ್ ಸಂಖ್ಯೆ',ml:'ട്രാക്കിംഗ് നമ്പർ'},
+trk_in:{ta:'உங்கள் Order ID (AT என்று தொடங்கும்) மற்றும் order செய்த mobile எண்ணைக் கொடுங்கள்.',en:'Enter your Order ID (it starts with AT) and the mobile number you ordered with.',hi:'अपना Order ID (AT से शुरू) और ऑर्डर वाला मोबाइल नंबर डालें।',te:'మీ Order ID (AT తో మొదలవుతుంది), ఆర్డర్ చేసిన మొబైల్ నంబర్ ఇవ్వండి.',kn:'ನಿಮ್ಮ Order ID (AT ನಿಂದ ಶುರು) ಮತ್ತು ಆರ್ಡರ್ ಮಾಡಿದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.',ml:'നിങ്ങളുടെ Order ID (AT-ൽ തുടങ്ങും), ഓർഡർ ചെയ്ത മൊബൈൽ നമ്പർ എന്നിവ നൽകുക.'},
+trk_go:{ta:'நிலையைப் பார்',en:'See status',hi:'स्थिति देखें',te:'స్థితి చూడండి',kn:'ಸ್ಥಿತಿ ನೋಡಿ',ml:'നില കാണുക'},
+trk_nf:{ta:'இந்த Order ID, mobile எண்ணுக்கு order கிடைக்கவில்லை. எண்களைச் சரிபார்க்கவும், அல்லது WhatsApp-ல் கேளுங்கள்.',en:'No order found for this Order ID and mobile number. Check both, or ask us on WhatsApp.',hi:'इस Order ID और मोबाइल नंबर का ऑर्डर नहीं मिला। दोनों जाँचें, या WhatsApp पर पूछें।',te:'ఈ Order ID, మొబైల్ నంబర్‌కు ఆర్డర్ దొరకలేదు. రెండూ సరిచూడండి, లేదా WhatsApp లో అడగండి.',kn:'ಈ Order ID ಮತ್ತು ಮೊಬೈಲ್ ಸಂಖ್ಯೆಗೆ ಆರ್ಡರ್ ಸಿಗಲಿಲ್ಲ. ಎರಡನ್ನೂ ಪರಿಶೀಲಿಸಿ, ಅಥವಾ WhatsApp ನಲ್ಲಿ ಕೇಳಿ.',ml:'ഈ Order ID, മൊബൈൽ നമ്പർ എന്നിവയ്ക്ക് ഓർഡർ കണ്ടെത്തിയില്ല. രണ്ടും പരിശോധിക്കുക, അല്ലെങ്കിൽ WhatsApp-ൽ ചോദിക്കുക.'},
 ord_wait:{ta:'உங்கள் ஆர்டர் இன்னும் முடியவில்லை',en:'Your order is not finished yet',hi:'आपका ऑर्डर अभी पूरा नहीं हुआ',te:'మీ ఆర్డర్ ఇంకా పూర్తి కాలేదు',kn:'ನಿಮ್ಮ ಆರ್ಡರ್ ಇನ್ನೂ ಮುಗಿದಿಲ್ಲ',ml:'നിങ്ങളുടെ ഓർഡർ പൂർത്തിയായിട്ടില്ല'},
 ord_cont:{ta:'தொடருங்கள்',en:'Continue order',hi:'ऑर्डर जारी रखें',te:'కొనసాగించండి',kn:'ಮುಂದುವರಿಸಿ',ml:'തുടരുക'},
 pay_ok:{ta:'பணம் செலுத்திய விவரம் வெற்றிகரமாகப் பதிவானது!',en:'Payment submitted successfully!',hi:'भुगतान विवरण सफलतापूर्वक जमा हुआ!',te:'చెల్లింపు వివరాలు విజయవంతంగా నమోదయ్యాయి!',kn:'ಪಾವತಿ ವಿವರಗಳು ಯಶಸ್ವಿಯಾಗಿ ದಾಖಲಾಗಿವೆ!',ml:'പേയ്‌മെന്റ് വിവരങ്ങൾ വിജയകരമായി രേഖപ്പെടുത്തി!'},
@@ -1181,17 +1201,18 @@ function renderDrawer(){
     $('#dt').textContent=T('delivery');
     db.innerHTML=`<button class="back" id="bk">${T('back_cart')}</button><form class="f" id="fm" novalidate>
       <label for="fn">${T('name')}</label><input id="fn" autocomplete="name" value="${esc(cust.name)}">
-      <label for="fp">${T('mobile')}</label><input id="fp" inputmode="numeric" maxlength="10" autocomplete="tel" value="${esc(cust.phone)}">
-      <label for="fa">${T('addr')}</label><textarea id="fa" rows="3" autocomplete="street-address">${esc(cust.addr)}</textarea>
+      <label for="fp">${T('mobile')}</label><input id="fp" inputmode="tel" maxlength="18" autocomplete="tel" value="${esc(cust.phone)}">
+      <label for="fa">${T('addr')}</label><textarea id="fa" rows="3" maxlength="240" autocomplete="street-address">${esc(cust.addr)}</textarea>
       <label for="fz">${T('pin')}</label><input id="fz" inputmode="numeric" maxlength="6" autocomplete="postal-code" value="${esc(cust.pin)}"><div class="etab" id="etaF" aria-live="polite"></div>
+      <label class="keep"><input type="checkbox" id="fkeep" ${keepAddr?'checked':''}> ${T('dl_keep')}</label>
       <div class="err" id="er"></div></form>`;
     df.innerHTML=`<div class="tot"><span>${T('total')}</span><span>${rs(total())}</span></div><button class="big" id="toPay">${T('to_pay')}</button>`;showEta('#etaF',cust.pin);
   } else {
     $('#dt').textContent=T('payment');
     const link=`upi://pay?pa=${encodeURIComponent(CFG.upi)}&pn=${encodeURIComponent(CFG.payee)}&am=${total()}&cu=INR&tn=${encodeURIComponent(orderId)}`;
-    if(rzOn()){db.innerHTML=`<button class="back" id="bk">${T('back_det')}</button><p>Order ID: <b>${esc(orderId)}</b><br>${T('amount')}: <b>${rs(total())}</b></p><div class="etab" id="etaP"></div><p>${T('rz_how')}</p><p class="small">🔒 ${T('rz_safe')}</p>${RZ.test?'<p class="okn">TEST MODE. No real money is taken.</p>':''}<div class="err" id="er" role="alert"></div>`;
+    if(rzOn()){db.innerHTML=`<button class="back" id="bk">${T('back_det')}</button><p>Order ID: <b>${esc(orderId)}</b><br>${T('amount')}: <b>${rs(total())}</b></p><div class="dlto"><div><b>${T('dl_to')}</b>${esc(cust.name)}, ${esc(cust.phone)}<br>${esc(cust.addr)} - ${esc(cust.pin)}</div><button type="button" class="lbtn" id="dlch">${T('dl_ch')}</button></div><div class="etab" id="etaP"></div><p>${T('rz_how')}</p><p class="small">🔒 ${T('rz_safe')}</p>${RZ.test?'<p class="okn">TEST MODE. No real money is taken.</p>':''}<div class="err" id="er" role="alert"></div>`;
       showEta('#etaP',cust.pin);df.innerHTML=`<button class="big" id="rzpay">${T('rz_pay').replace('{a}',rs(total()))}</button>`;rzScript().catch(()=>{});return}
-    db.innerHTML=(RZ&&RZ.fell?`<p class="okn">${T('rz_err')}</p>`:'')+`<button class="back" id="bk">${T('back_det')}</button><p>Order ID: <b>${esc(orderId)}</b><br>${T('amount')}: <b>${rs(total())}</b></p><div class="etab" id="etaP"></div>`+
+    db.innerHTML=(RZ&&RZ.fell?`<p class="okn">${T('rz_err')}</p>`:'')+`<button class="back" id="bk">${T('back_det')}</button><p>Order ID: <b>${esc(orderId)}</b><br>${T('amount')}: <b>${rs(total())}</b></p><div class="dlto"><div><b>${T('dl_to')}</b>${esc(cust.name)}, ${esc(cust.phone)}<br>${esc(cust.addr)} - ${esc(cust.pin)}</div><button type="button" class="lbtn" id="dlch">${T('dl_ch')}</button></div><div class="etab" id="etaP"></div>`+
       (CFG.upi?`<p>${T('upi_hint')}</p>
       <a class="big alt" href="${esc(link)}">${T('pay_upi')}</a><div class="qr" id="qr"></div><p class="vend" style="text-align:center">UPI ID: ${esc(CFG.upi)}</p>
       <label for="utr">${T('utr')}</label><div class="f"><input id="utr" inputmode="numeric" maxlength="22" aria-describedby="utrh"></div><div class="utrn" id="utrn" aria-live="polite"></div><div class="err" id="er"></div><div class="utrw" id="utrh"><b>${T('utr_help')}</b><span>Google Pay → <i>UPI transaction ID</i></span><span>PhonePe → <i>UTR</i></span><span>Paytm → <i>UPI Ref No</i></span></div><button type="button" class="lbtn shot" id="shot">${T('utr_shot')}</button>`
@@ -1206,8 +1227,13 @@ function renderDrawer(){
 const getOrders=()=>{try{const o=JSON.parse(localStorage.getItem('at_orders')||'[]');return Array.isArray(o)?o:[]}catch(e){return []}};
 const saveOrder=o=>{try{localStorage.setItem('at_orders',JSON.stringify([o,...getOrders().filter(x=>x.id!==o.id)].slice(0,50)))}catch(e){}};
 const ordDate=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
-function ordersHTML(){const L=getOrders();
-  return `<h2>${T('my_ord')}</h2><p>${T('ord_here')}</p>`+(L.length?L.map(o=>`<div class="box ord"><div class="oh"><div><b>${esc(o.id)}</b><span>${esc(ordDate(o.ts))}</span></div><b class="ot">${rs(o.total)}</b></div>${o.items.map(i=>`<a class="oi" href="#p=${esc(i.c)}"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span><b>${esc(i.n)}</b>${esc(i.c)} · x${+i.q} · ${rs(i.amt)}</span></a>`).join('')}${o.eta?`<p class="ou">🚚 ${T('eta')}: <b>${etaDates(o.eta,o.ts)}</b></p>`:''}<p class="ou">${o.pid?`<b style="color:#17663a">✓ ${T('rz_paid')}</b><br>Payment ID: ${esc(o.pid)}`:`UTR: ${esc(o.utr)}`}</p><a class="big alt" target="_blank" rel="noopener" href="${esc(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, please share the status of my order.\nOrder ID: ${o.id}\nItems: ${o.items.map(i=>`${i.n} [${i.c}] x${i.q}`).join(', ')}\nTotal: ${rs(o.total)}\n${o.pid?'Payment ID: '+o.pid:'UTR: '+o.utr}`)}`)}">${T('ord_ask')}</a></div>`).join(''):`<p class="empty">${T('ord_none')}</p><a class="big" href="#collections" id="ordShop">${T('ord_shop')}</a>`)+`<p style="margin-top:18px"><a href="#page=track" data-pg="track">${T('ord_other')} →</a></p>`}
+const STEPS=['new','packed','shipped','delivered'];
+const stepHTML=r=>{if(r.s==='cancelled')return `<p class="ou" style="color:#a3201f;font-weight:600">${T('st_cancelled')}</p>`;const k=Math.max(0,STEPS.indexOf(r.s)),d=t=>t?new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
+  return `<ol class="steps">${STEPS.map((x,i)=>`<li class="${i<=k?'on':''}"${i===k?' aria-current="step"':''}><b>${T('st_'+x)}</b><span>${d(i?r.h[x]:r.ts)}</span></li>`).join('')}</ol>${r.courier||r.track?`<p class="ou">${r.courier?`${T('st_cour')}: <b>${esc(r.courier)}</b>`:''}${r.track?`<br>${T('st_no')}: <b>${esc(r.track)}</b>`:''}</p>`:''}`};
+/* ask the shop's server for the latest status of the orders on this phone (newest 12) */
+async function fillSteps(){for(const e of [...document.querySelectorAll('#view .stp[data-rz^="order_"]')].slice(0,12)){try{const r=await rzApi({action:'track',order:e.dataset.rz},9000);if(r.found&&e.isConnected){e.innerHTML=stepHTML(r);if(r.s==='delivered'||r.s==='cancelled'){const x=e.parentNode.querySelector('.etr');if(x)x.remove()}}}catch(x){}}}
+function ordersHTML(){setTimeout(fillSteps,0);const L=getOrders();
+  return `<h2>${T('my_ord')}</h2><p>${T('ord_here')}</p>`+(L.length?L.map(o=>`<div class="box ord"><div class="oh"><div><b>${esc(o.id)}</b><span>${esc(ordDate(o.ts))}</span></div><b class="ot">${rs(o.total)}</b></div>${o.items.map(i=>`<a class="oi" href="#p=${esc(i.c)}"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span><b>${esc(i.n)}</b>${esc(i.c)} · x${+i.q} · ${rs(i.amt)}</span></a>`).join('')}<div class="stp" data-rz="${esc(o.rz||'')}"></div>${o.eta?`<p class="ou etr">🚚 ${T('eta')}: <b>${etaDates(o.eta,o.ts)}</b></p>`:''}<p class="ou">${o.pid?`<b style="color:#17663a">✓ ${T('rz_paid')}</b><br>Payment ID: ${esc(o.pid)}`:`UTR: ${esc(o.utr)}`}</p><a class="big alt" target="_blank" rel="noopener" href="${esc(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, please share the status of my order.\nOrder ID: ${o.id}\nItems: ${o.items.map(i=>`${i.n} [${i.c}] x${i.q}`).join(', ')}\nTotal: ${rs(o.total)}\n${o.pid?'Payment ID: '+o.pid:'UTR: '+o.utr}`)}`)}">${T('ord_ask')}</a></div>`).join(''):`<p class="empty">${T('ord_none')}</p><a class="big" href="#collections" id="ordShop">${T('ord_shop')}</a>`)+`<p style="margin-top:18px"><a href="#page=track" data-pg="track">${T('ord_other')} →</a></p>`}
 document.addEventListener('click',e=>{if(e.target.closest('#ordShop')){e.preventDefault();closeView();$('#collections').scrollIntoView()}});
 /* customer comes back from the UPI app: take them straight to the UTR box */
 let upiGo=false;document.addEventListener('click',e=>{if(e.target.closest('a[href^="upi:"]')){upiGo=true;hold()}});
@@ -1246,7 +1272,7 @@ let RZ=null,rzP=null,rzBusy=false;
 const rzOn=()=>!!(RZ&&RZ.on&&!RZ.fell);
 const rzApi=async(b,ms=15000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch('/api/pay',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),signal:c.signal});const j=await r.json();j.http=r.status;return j}finally{clearTimeout(t)}};
 /* test keys work only with ?rzptest=1 in the address, so customers can never "pay" with test money */
-const rzConf=()=>rzP||(rzP=fetch('/api/pay',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{RZ={on:!!j.on&&(!j.test||/[?&]rzptest=1\b/.test(location.search)),test:!!j.test};if(rzOn()&&document.body.classList.contains('open')&&step==='pay'&&$('#utr')&&!$('#utr').value.trim()&&!upiGo)renderDrawer();return RZ}).catch(()=>{rzP=null;return RZ}));
+const rzConf=()=>rzP||(rzP=fetch('/api/pay',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{RZ={on:!!j.on&&(!j.test||/[?&]rzptest=1\b/.test(location.search)),test:!!j.test,inbox:!!j.inbox};if(rzOn()&&document.body.classList.contains('open')&&step==='pay'&&$('#utr')&&!$('#utr').value.trim()&&!upiGo)renderDrawer();return RZ}).catch(()=>{rzP=null;return RZ}));
 let rzS=null;const rzScript=()=>window.Razorpay?Promise.resolve():rzS||(rzS=new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://checkout.razorpay.com/v1/checkout.js';e.onload=()=>window.Razorpay?ok():no();e.onerror=()=>{rzS=null;e.remove();no(new Error('script'))};document.head.append(e)}));
 const rzItems=()=>cart.map(i=>({c:byId(i.id).code,z:i.size||'',q:i.q}));
 const rzMsg=(k,a)=>{const e=$('#er');if(e)e.textContent=k?T(k).replace('{a}',a||''):''};
@@ -1279,7 +1305,7 @@ async function rzResume(said){
     rzBusy=false;await rzConf();if(step==='pay'&&document.body.classList.contains('open')){renderDrawer();if(said)rzMsg('rz_fail')}}
   catch(e){rzWait()}
 }
-function rzDone(v){rzBusy=false;const h=rzHeld;if(!h)return;finishOrder({paid:v,snap:h.snap})}
+function rzDone(v){rzBusy=false;const h=rzHeld;if(!h)return;finishOrder({paid:v,snap:h.snap,rz:h.order})}
 const ordItems=()=>cart.map(i=>{const p=byId(i.id);return {c:p.code,n:withSize(p,i),img:p.img,q:i.q,amt:unitPrice(p,i.size)*i.q}});
 async function confirmOrder(shot){
   if(utrBusy)return;const t0=Date.now();
@@ -1288,24 +1314,31 @@ async function confirmOrder(shot){
     const btn=$('#done');utrBusy=true;btn.disabled=true;btn.textContent=T('utr_chk');$('#er').textContent='';const taken=await utrTaken(utr);utrBusy=false;if(!btn.isConnected)return;btn.disabled=false;btn.textContent=T('confirm');if(taken){$('#er').textContent=T('utr_taken');$('#shot').scrollIntoView({block:'center'});return}}
   finishOrder({shot,utr,t0});
 }
-function finishOrder({shot,utr,t0,paid,snap}){
+function finishOrder({shot,utr,t0,paid,snap,rz}){
+  const inbox=!!(paid&&paid.captured&&RZ&&RZ.inbox);storeAddr();
   const pid=paid&&paid.payment,txt=(paid?(paid.test?'*** TEST PAYMENT, NO MONEY RECEIVED ***\n':'')+snap.txt+`\nPAID ONLINE: ${rs(paid.amount)} (Razorpay)\nPayment ID: ${pid}`+(paid.captured?'':'\nNote: check this payment in Razorpay and press Capture.'):summaryText()+(shot?`\nPayment: UTR not entered. I will send the payment screenshot in this chat.`:`\nUTR: ${utr}`));
   const wl=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt)}`,amt=paid?paid.amount:total();t0=t0||Date.now();
-  saveOrder({id:orderId,ts:Date.now(),utr:utr||'',pid:pid||'',total:amt,eta:(PINC[cust.pin]||{}).d||null,items:paid?snap.items:ordItems()});
+  saveOrder({id:orderId,ts:Date.now(),utr:utr||'',pid:pid||'',rz:rz||'',total:amt,eta:(PINC[cust.pin]||{}).d||null,items:paid?snap.items:ordItems()});
   dropHold();
   $('#dt').textContent=T('thanks');
-  $('#db').innerHTML=`<div class="okp" role="status"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 21-23"/></svg><h3>${T(paid?'rz_paid':shot?'shot_ok':'pay_ok')}</h3><p class="oa">${rs(amt)}</p><p>Order ID: <b>${esc(orderId)}</b>${paid?`<br>Payment ID: <b>${esc(pid)}</b>`:shot?'':`<br>UTR: <b>${esc(utr)}</b>`}</p>${PINC[cust.pin]?`<div class="etab">🚚 ${T('eta')}: <b>${etaDates(PINC[cust.pin].d)}</b></div>`:''}<p>${T(paid?'rz_ok2':'pay_ok2')}</p></div>
-    <p class="okn">${T(shot?'shot_do':'send_must')}</p>
-    <a class="big alt" style="margin-bottom:10px" target="_blank" rel="noopener" href="${esc(wl)}">${T('wa_send')}</a>
+  $('#db').innerHTML=`<div class="okp" role="status"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 21-23"/></svg><h3>${T(paid?'rz_paid':shot?'shot_ok':'pay_ok')}</h3><p class="oa">${rs(amt)}</p><p>Order ID: <b>${esc(orderId)}</b>${paid?`<br>Payment ID: <b>${esc(pid)}</b>`:shot?'':`<br>UTR: <b>${esc(utr)}</b>`}</p>${PINC[cust.pin]?`<div class="etab">🚚 ${T('eta')}: <b>${etaDates(PINC[cust.pin].d)}</b></div>`:''}${inbox?'':`<p>${T(paid?'rz_ok2':'pay_ok2')}</p>`}</div>
+    <p class="okn${inbox?' okg':''}">${T(inbox?'ord_conf':shot?'shot_do':'send_must')}</p>
+    <a class="${inbox?'lbtn wab':'big alt'}" style="margin-bottom:10px" target="_blank" rel="noopener" href="${esc(wl)}">${T('wa_send')}</a>
     <button class="big" type="button" data-pg="orders" style="margin-bottom:10px">${T('my_ord')}</button>
     <button class="lbtn" type="button" id="cp" style="width:100%">${T('copy')}</button>`;
   $('#db').scrollTop=0;
   /* success tick first, then WhatsApp opens (under 1 second so phones do not block it) */
-  if(CFG.whatsapp)setTimeout(()=>window.open(wl,'_blank'),Math.max(150,900-(Date.now()-t0)));
+  if(CFG.whatsapp&&!inbox)setTimeout(()=>window.open(wl,'_blank'),Math.max(150,900-(Date.now()-t0)));
   $('#df').innerHTML='';
   $('#cp').onclick=()=>{navigator.clipboard.writeText(txt).then(()=>$('#cp').textContent=T('copied'),()=>$('#cp').textContent=T('copy_fail'))};
   cart=[];save();$('#cc').textContent=0;step='done';orderId='';
 }
+/* address of the last finished order, only on the customer's own phone */
+let keepAddr=true;
+const goodAddr=c=>!!c&&!!c.name&&/^[6-9]\d{9}$/.test(c.phone||'')&&(c.addr||'').length>=10&&/^\d{6}$/.test(c.pin||'');
+const savedAddr=()=>{try{const a=JSON.parse(localStorage.getItem('at_addr')||'null');return goodAddr(a)?{name:a.name,phone:a.phone,addr:a.addr,pin:a.pin}:null}catch(e){return null}};
+const storeAddr=()=>{try{keepAddr?localStorage.setItem('at_addr',JSON.stringify(cust)):localStorage.removeItem('at_addr')}catch(e){}};
+function goPay(){orderId=orderId||'AT'+Date.now().toString().slice(-7);step='pay';hold();renderDrawer()}
 function openCart(){if(step==='done')step='cart';document.body.classList.add('open');renderDrawer();rzConf()}
 function closeAll(){document.body.classList.remove('open');closeView()}
 $('#openCart').onclick=openCart;$('#closeCart').onclick=closeAll;$('#shade').onclick=closeAll;
@@ -1313,14 +1346,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 $('#drawer').addEventListener('click',e=>{
   const t=e.target;
   if(t.dataset.d){const i=cart[+t.dataset.k];if(+t.dataset.d>0&&left(i.id)<1)return;i.q+=+t.dataset.d;if(i.q<1)cart.splice(+t.dataset.k,1);save();$('#cc').textContent=count();renderDrawer()}
-  else if(t.id==='toForm'){step='form';hold();renderDrawer()}
+  else if(t.id==='toForm'){const a=!cust.name&&savedAddr();if(a){cust=a;goPay()}else{step='form';hold();renderDrawer()}}
+  else if(t.id==='dlch'){step='form';hold();renderDrawer()}
   else if(t.id==='bk'){step=step==='pay'?'form':'cart';step==='form'?hold():dropHold();renderDrawer()}
   else if(t.id==='toPay'){
-    cust={name:$('#fn').value.trim(),phone:$('#fp').value.trim(),addr:$('#fa').value.trim(),pin:$('#fz').value.trim()};
+    cust={name:$('#fn').value.trim(),phone:(p=>p.length>10&&/^(0|91|091)/.test(p)?p.slice(-10):p)($('#fp').value.replace(/\D/g,'')),addr:$('#fa').value.trim(),pin:$('#fz').value.trim()};
     let m='';if(!cust.name)m=T('e_name');else if(!/^[6-9]\d{9}$/.test(cust.phone))m=T('e_phone');
     else if(cust.addr.length<10)m=T('e_addr');else if(!/^\d{6}$/.test(cust.pin))m=T('e_pin');
     if(m){$('#er').textContent=m;return}
-    orderId=orderId||'AT'+Date.now().toString().slice(-7);step='pay';hold();renderDrawer()}
+    keepAddr=!$('#fkeep')||$('#fkeep').checked;goPay()}
   else if(t.id==='done')confirmOrder();
   else if(t.id==='shot')confirmOrder(true);
   else if(t.id==='rzpay')rzPay();
@@ -1400,10 +1434,8 @@ sizeguide:{en:()=>`<h2>Size guide</h2><p>For vesti shirts and the shirt in Combo
 ta:()=>`<h2>அளவு வழிகாட்டி</h2><p>வேட்டி சட்டை மற்றும் Combo Set சட்டைக்கு.</p>${sizeTable()}<p class="small">மார்பின் அகலமான பகுதியை, கைக்குக் கீழே tape வைத்து அளவிடுங்கள். இரண்டு அளவுக்கு நடுவில் இருந்தால் பெரிய அளவை எடுங்கள். சந்தேகம் இருந்தால் WhatsApp-ல் கேளுங்கள்.</p>`},
 muhurtham:{en:()=>`<h2>Muhurtham Dates 2027</h2><p>Tamil marriage muhurtham dates for 2027. Please confirm the date and time with your family priest or panchangam.</p><div class="mcal">${Object.entries(MUH).map(([m,ds])=>`<div><h4>${fmtD(new Date(2027,m-1,1),{month:'long'})}</h4>${ds.join(', ')}</div>`).join('')}</div><p style="margin-top:16px">Wedding coming up? <a href="#shop" onclick="closeView()">See our wedding silk sarees →</a></p>`,
 ta:()=>`<h2>முகூர்த்த நாட்கள் 2027</h2><p>2027 தமிழ் திருமண முகூர்த்த நாட்கள். நாள் மற்றும் நேரத்தை உங்கள் குடும்ப ஐயர் அல்லது பஞ்சாங்கத்தில் உறுதி செய்யுங்கள்.</p><div class="mcal">${Object.entries(MUH).map(([m,ds])=>`<div><h4>${fmtD(new Date(2027,m-1,1),{month:'long'})}</h4>${ds.join(', ')}</div>`).join('')}</div><p style="margin-top:16px">திருமணம் வருகிறதா? <a href="#shop" onclick="closeView()">எங்கள் முகூர்த்தப் பட்டுச் சேலைகள் →</a></p>`},
-track:{en:()=>`<h2>${T('trk')}</h2><p>Enter your Order ID (it starts with <b>AT</b>, you got it when you placed the order) and your mobile number. We will reply on WhatsApp with your parcel status and tracking number.</p>
-<form class="trk" id="trkf"><label>Order ID<input id="trkid" required placeholder="AT1234567" autocomplete="off"></label><label>Mobile number<input id="trkph" required inputmode="tel" placeholder="10-digit mobile"></label><button type="submit">✆ Ask on WhatsApp</button></form>`,
-ta:()=>`<h2>Order நிலை</h2><p>உங்கள் Order ID (<b>AT</b> என்று தொடங்கும், order செய்தபோது கிடைத்தது) மற்றும் mobile எண் கொடுங்கள். உங்கள் parcel நிலை மற்றும் tracking எண்ணை WhatsApp-ல் அனுப்புவோம்.</p>
-<form class="trk" id="trkf"><label>Order ID<input id="trkid" required placeholder="AT1234567" autocomplete="off"></label><label>Mobile எண்<input id="trkph" required inputmode="tel" placeholder="10 இலக்க mobile"></label><button type="submit">✆ WhatsApp-ல் கேளுங்கள்</button></form>`},
+track:{en:()=>`<h2>${T('trk')}</h2><p>${T('trk_in')}</p>
+<form class="trk" id="trkf"><label>Order ID<input id="trkid" required placeholder="AT1234567" autocomplete="off"></label><label>${T('mobile')}<input id="trkph" required inputmode="tel" maxlength="18" autocomplete="tel"></label><button type="submit">${T('trk_go')}</button></form><div id="trko" aria-live="polite"></div>`},
 about:{en:()=>`<h2>About ANNAMALAIYAAR TEX</h2>
 <p>ANNAMALAIYAAR TEX is a saree house from Elampillai, Salem — the home of Elampillai silk. We make and sell wedding and festive silk sarees directly to you, with no middlemen.</p>
 <ul><li>Exclusive Elampillai silk sarees</li><li>Wholesale price, premium quality</li><li>Every saree has its own code — just tell us the code to order</li><li>Free shipping all over India, order help on WhatsApp</li></ul>
@@ -1423,9 +1455,9 @@ ta:()=>`<h2>திருப்பி அனுப்புதல் &amp; மா
 <ul><li><b>Return கிடையாது.</b></li><li><b>பொருள் சேதமடைந்து வந்தால் மட்டும் மாற்றித் தரப்படும்.</b></li><li>Delivery ஆன <b>2 நாளுக்குள்</b> WhatsApp-ல் தெரிவிக்கவும்.</li><li>Parcel திறப்பதிலிருந்து முழு <b>unboxing video</b> அவசியம்.</li><li>Video-வை சரிபார்த்த பின் மாற்றம் செய்து தருவோம்.</li></ul>
 <div class="box">WhatsApp: ${waL(CFG.whatsapp)}</div>`},
 privacy:{en:()=>`<h2>Privacy policy</h2>
-<ul><li>We ask for your name, mobile number and address only to deliver your order.</li><li>We do not sell your details. We share your address only with the courier who delivers your parcel.</li><li>You pay in your own UPI app or on the secure Razorpay payment page. We never see or store your card or bank details.</li><li>If you pay through Razorpay, your name, mobile number, address and order items are shared with Razorpay to process the payment.</li><li>Your cart, wishlist, My Orders list, language choice and the address of an unfinished order are saved only in your own browser.</li></ul>`,
+<ul><li>We ask for your name, mobile number and address only to deliver your order.</li><li>We do not sell your details. We share your address only with the courier who delivers your parcel.</li><li>You pay in your own UPI app or on the secure Razorpay payment page. We never see or store your card or bank details.</li><li>If you pay through Razorpay, your name, mobile number, address and order items are shared with Razorpay to process the payment.</li><li>Your cart, wishlist, My Orders list, language choice and your address for the next order are saved only in your own browser. You can untick this at checkout.</li></ul>`,
 ta:()=>`<h2>தனியுரிமை</h2>
-<ul><li>உங்கள் பெயர், mobile எண், முகவரி — order-ஐ அனுப்ப மட்டுமே கேட்கிறோம்.</li><li>உங்கள் விவரங்களை விற்பதில்லை. Parcel-ஐ கொண்டு செல்லும் courier-க்கு மட்டும் முகவரி பகிரப்படும்.</li><li>Payment உங்கள் UPI app-லோ, Razorpay-ன் பாதுகாப்பான payment page-லோ நடக்கிறது. Card, bank விவரங்களை நாங்கள் பார்ப்பதும் இல்லை, சேமிப்பதும் இல்லை.</li><li>Razorpay மூலம் செலுத்தினால், payment-க்காக உங்கள் பெயர், mobile எண், முகவரி, order விவரம் Razorpay-உடன் பகிரப்படும்.</li><li>உங்கள் Cart, விருப்பப் பட்டியல், ஆர்டர் பட்டியல், மொழித் தேர்வு, முடிக்காத order-ன் முகவரி உங்கள் browser-ல் மட்டுமே சேமிக்கப்படும்.</li></ul>`},
+<ul><li>உங்கள் பெயர், mobile எண், முகவரி — order-ஐ அனுப்ப மட்டுமே கேட்கிறோம்.</li><li>உங்கள் விவரங்களை விற்பதில்லை. Parcel-ஐ கொண்டு செல்லும் courier-க்கு மட்டும் முகவரி பகிரப்படும்.</li><li>Payment உங்கள் UPI app-லோ, Razorpay-ன் பாதுகாப்பான payment page-லோ நடக்கிறது. Card, bank விவரங்களை நாங்கள் பார்ப்பதும் இல்லை, சேமிப்பதும் இல்லை.</li><li>Razorpay மூலம் செலுத்தினால், payment-க்காக உங்கள் பெயர், mobile எண், முகவரி, order விவரம் Razorpay-உடன் பகிரப்படும்.</li><li>உங்கள் Cart, விருப்பப் பட்டியல், ஆர்டர் பட்டியல், மொழித் தேர்வு, அடுத்த order-க்கான முகவரி உங்கள் browser-ல் மட்டுமே சேமிக்கப்படும்.</li></ul>`},
 terms:{en:()=>`<h2>Terms</h2>
 <ul><li>All prices are in Indian Rupees (₹).</li><li>An order is confirmed after your payment is received.</li><li>Saree colours may look slightly different on different phone and computer screens.</li><li>Returns and exchanges follow our Return &amp; exchange policy.</li><li>For any question, contact us on WhatsApp.</li></ul>
 <div class="box">${esc(CFG.payee)} · GSTIN: ${esc(CFG.gstin)}</div>`,
@@ -1446,7 +1478,9 @@ function openPage(k){const pg=PAGES[k];if(!pg)return;document.body.classList.rem
   $('#vclose').onclick=closeView;document.body.classList.add('pv');$('#view').scrollTop=0;
   try{history.replaceState(history.state,'','#page='+k)}catch(e){}}
 document.addEventListener('submit',e=>{if(e.target.id!=='whf')return;e.preventDefault();const g=id=>$('#'+id).value.trim();window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, wholesale enquiry:\nName: ${g('wh_n')}\nShop: ${g('wh_s')||'-'}\nCity: ${g('wh_c')}\nCollection: ${g('wh_k')}\nQuantity: ${g('wh_q')} pcs\nMobile: ${g('wh_p')}`)}`,'_blank','noopener')});
-document.addEventListener('submit',e=>{if(e.target.id!=='trkf')return;e.preventDefault();const id=$('#trkid').value.trim().toUpperCase(),ph=$('#trkph').value.trim();window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, please share the status of my order.\nOrder ID: ${id}\nMobile: ${ph}`)}`,'_blank','noopener')});
+document.addEventListener('submit',async e=>{if(e.target.id!=='trkf')return;e.preventDefault();const id=$('#trkid').value.trim().toUpperCase(),ph=$('#trkph').value.trim(),out=$('#trko'),bt=e.target.querySelector('button');bt.disabled=true;out.innerHTML='';let r;try{r=await rzApi({action:'track',id,phone:ph},12000)}catch(x){r={}}if(!out.isConnected)return;bt.disabled=false;
+  const w=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Hi ANNAMALAIYAAR TEX, please share the status of my order.\nOrder ID: ${id}\nMobile: ${ph}`)}`;
+  out.innerHTML=(r.found?`<div class="box ord"><div class="oh"><div><b>${esc(r.id)}</b><span>${esc(ordDate(r.ts))}</span></div></div>${stepHTML(r)}</div>`:`<p class="okn">${T('trk_nf')}</p>`)+`<a class="big alt" target="_blank" rel="noopener" href="${esc(w)}">${T('ord_ask')}</a>`});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pg]');if(a){e.preventDefault();openPage(a.dataset.pg)}});
 $('#soc').innerHTML=socHTML();$('#fgrp').innerHTML=grpBtn();$('#faddr').textContent=CFG.address;
 

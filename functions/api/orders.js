@@ -1,0 +1,106 @@
+// Orders page for the shop owner (/orders). Paid orders come straight from Razorpay, so none can be missed.
+// Here we keep only: status, courier, tracking number, and orders added by hand (WhatsApp orders). Storage: KV "UTR_KV".
+import { rzp, ready, isTest, itemsOf } from './pay.js';
+
+// SHA-256 of the one-time code that lets the owner choose the password. New code = new hash here; the code itself is never stored.
+const SETUP = '3a47ede45ac4375340f1ea82c65ae5051d09a202b971050a5cb5a83c55bbbb2a';
+const STATES = ['new', 'packed', 'shipped', 'delivered', 'cancelled'];
+const json = (o, s = 200, h = {}) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...h } });
+const enc = new TextEncoder(), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const sha = async t => hex(await crypto.subtle.digest('SHA-256', enc.encode(t)));
+const same = (a, b) => { a = String(a); b = String(b); if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
+async function stretch(pw, salt) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 20000 }, k, 256));
+}
+async function sign(rec, msg) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(rec.key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', k, enc.encode(msg)));
+}
+const cookie = (v, age) => ({ 'set-cookie': `at_adm=${v}; Path=/api/orders; HttpOnly; Secure; SameSite=Strict; Max-Age=${age}` });
+async function login(rec) { const end = Date.now() + 30 * 864e5; return cookie(end + '.' + await sign(rec, 'adm' + end), 30 * 86400); }
+async function allowed(request, rec) {
+  const m = (request.headers.get('cookie') || '').match(/(?:^|; )at_adm=(\d+)\.([0-9a-f]{64})/);
+  return !!m && +m[1] > Date.now() && same(m[2], await sign(rec, 'adm' + m[1]));
+}
+const t = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
+
+async function list(env, days) {
+  const out = [], from = Math.floor(Date.now() / 1000) - days * 86400;
+  const st = new Map(); let cur;
+  do { const r = await env.UTR_KV.list({ prefix: 'ord:', cursor: cur }); r.keys.forEach(k => st.set(k.name.slice(4), k.metadata || {})); cur = r.list_complete ? null : r.cursor; } while (cur);
+  let more = false;
+  for (let p = 0; p < 10; p++) {
+    const l = (await rzp(env, `/orders?authorized=1&count=100&skip=${p * 100}&from=${from}`)).items || [];
+    for (const o of l) {
+      const n = o.notes || {};
+      if (!/^AT\d{7}$/.test(o.receipt || '') || !(o.amount_paid > 0 || o.status === 'paid')) continue;
+      out.push({ id: o.id, no: o.receipt, ts: o.created_at * 1000, amt: o.amount / 100, name: n.name || '', phone: n.phone || '', addr: n.address || '', pin: n.pincode || '', items: itemsOf(n), ...pick(st.get(o.id)) });
+    }
+    if (l.length < 100) break;
+    more = p === 9;
+  }
+  const hand = [...st].filter(([k, m]) => /^AT\d{7}$/.test(k) && (m.ts || 0) >= from * 1000).slice(0, 300);
+  for (const [k, m] of hand) { const v = await env.UTR_KV.get('ord:' + k, 'json'); if (v) out.push({ ...v, id: k, no: k, hand: true, ...pick(m) }); }
+  return { orders: out.sort((a, b) => b.ts - a.ts), more };
+}
+const pick = m => ({ s: (m && m.s) || 'new', courier: (m && m.c) || '', track: (m && m.t) || '', h: (m && m.h) || {} });
+
+export async function onRequestGet({ request, env }) {
+  if (!env.UTR_KV) return json({ error: 'storage' }, 503);
+  const rec = await env.UTR_KV.get('adm:pw', 'json');
+  if (!rec) return json({ error: 'setup' }, 401);
+  if (!(await allowed(request, rec))) return json({ error: 'login' }, 401);
+  const days = Math.min(180, Math.max(1, +new URL(request.url).searchParams.get('days') || 30));
+  try { return json({ ...(await list(env, days)), test: isTest(env), now: Date.now() }); }
+  catch (e) { console.error('orders:', e.status || '', e.message); return json({ error: 'gateway', why: e.status || 'network' }, 502); }
+}
+
+export async function onRequestPost({ request, env }) {
+  if (request.headers.get('origin') !== new URL(request.url).origin) return json({ error: 'origin' }, 403);
+  if (!env.UTR_KV) return json({ error: 'storage' }, 503);
+  let b; try { b = await request.json(); } catch { return json({ error: 'body' }, 400); }
+  const kv = env.UTR_KV, rec = await kv.get('adm:pw', 'json');
+  const ip = 'adm:f:' + (await sha(request.headers.get('cf-connecting-ip') || 'x')).slice(0, 16);
+
+  if (b.action === 'setup' || b.action === 'login') {
+    const f = +(await kv.get(ip)) || 0;
+    if (f >= 8) return json({ error: 'wait' }, 429);
+    const miss = async e => { await kv.put(ip, String(f + 1), { expirationTtl: 900 }); return json({ error: e }, 401); };
+    if (b.action === 'setup') {
+      const setup = env.SETUP_HASH || SETUP;
+      if (rec && rec.used === setup) return json({ error: 'used' }, 409);
+      if (!same(await sha(String(b.code || '')), setup)) return miss('code');
+      const pw = String(b.password || ''); if (pw.length < 8 || pw.length > 100) return json({ error: 'short' }, 400);
+      const salt = hex(crypto.getRandomValues(new Uint8Array(16))), n = { salt, hash: await stretch(pw, salt), key: hex(crypto.getRandomValues(new Uint8Array(32))), used: setup };
+      await kv.put('adm:pw', JSON.stringify(n));
+      return json({ ok: true }, 200, await login(n));
+    }
+    if (!rec) return json({ error: 'setup' }, 401);
+    if (!same(await stretch(String(b.password || '').slice(0, 100), rec.salt), rec.hash)) return miss('password');
+    return json({ ok: true }, 200, await login(rec));
+  }
+  if (b.action === 'logout') return json({ ok: true }, 200, cookie('', 0));
+  if (!rec || !(await allowed(request, rec))) return json({ error: 'login' }, 401);
+
+  if (b.action === 'set') {
+    const ids = Array.isArray(b.ids) ? b.ids.slice(0, 40) : [];
+    if (!ids.length || !STATES.includes(b.s) || ids.some(x => !/^(order_\w{6,40}|AT\d{7})$/.test(x))) return json({ error: 'input' }, 400);
+    const now = Date.now();
+    for (const id of ids) {
+      const r = await kv.getWithMetadata('ord:' + id), m = r.metadata || {};
+      const h = { ...(m.h || {}) }; h[b.s] = h[b.s] && m.s === b.s ? h[b.s] : now;
+      STATES.slice(STATES.indexOf(b.s) + 1).forEach(x => delete h[x]);
+      const n = { ...m, s: b.s, h, c: b.courier != null ? t(b.courier, 40) : m.c || '', t: b.track != null ? t(b.track, 40) : m.t || '' };
+      await kv.put('ord:' + id, r.value || '{}', { metadata: n });
+    }
+    return json({ ok: true, at: now });
+  }
+  if (b.action === 'add') {
+    const no = 'AT' + Date.now().toString().slice(-7), o = { ts: Date.now(), amt: Math.max(0, Math.round(+b.amt || 0)), name: t(b.name, 80), phone: t(b.phone, 20).replace(/\D/g, '').slice(-10), addr: t(b.addr, 300), pin: t(b.pin, 6), items: String(b.items || '').toUpperCase().split(/[\n,;]+/).map(x => t(x, 60)).filter(Boolean).slice(0, 40).map(x => { const m = x.match(/^(.*?)(?:\s*X\s*(\d{1,3}))?$/); return { c: m[1].trim(), z: '', q: +(m[2] || 1) }; }) };
+    if (!o.name || !/^[6-9]\d{9}$/.test(o.phone) || o.addr.length < 8 || !/^[1-9]\d{5}$/.test(o.pin) || !o.items.length) return json({ error: 'input' }, 400);
+    await kv.put('ord:' + no, JSON.stringify(o), { metadata: { s: 'new', ts: o.ts } });
+    return json({ ok: true, no });
+  }
+  return json({ error: 'action' }, 400);
+}

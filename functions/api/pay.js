@@ -13,10 +13,10 @@ function keys(env) {
   const left = t => (t.replace(new RegExp(rx, 'g'), ' ').match(/[A-Za-z0-9]{16,64}/g) || [])[0] || '';
   return { id, secret: left(b) || left(a) };
 }
-const ready = env => { const k = keys(env); return !!(k.id && k.secret); };
-const isTest = env => /^rzp_test_/.test(keys(env).id);
+export const ready = env => { const k = keys(env); return !!(k.id && k.secret); };
+export const isTest = env => /^rzp_test_/.test(keys(env).id);
 
-async function rzp(env, path, body) {
+export async function rzp(env, path, body) {
   const r = await fetch((env.RZP_BASE || 'https://api.razorpay.com/v1') + path, {
     method: body ? 'POST' : 'GET',
     headers: { authorization: 'Basic ' + btoa(keys(env).id + ':' + keys(env).secret), 'content-type': 'application/json' },
@@ -82,12 +82,28 @@ async function priceCart(items, env) {
   return { sum, text: lines.join('; ') };
 }
 
+// "AT-KDS-01 Age 1 x2; AT-SFS-01 x1" -> list
+export const itemsOf = n => ['items', 'items2', 'items3', 'items4'].map(k => n[k] || '').join('').split('; ').map(x => x.match(/^(AT-[A-Z0-9]+-\d+)\b ?(.*?) ?x(\d+)$/)).filter(Boolean).map(m => ({ c: m[1], z: m[2], q: +m[3] }));
+// Where is my order? With the Razorpay order id (kept on the customer's own phone) or Order ID + mobile number. Never returns name or address.
+async function track(env, b) {
+  let o, key, hand;
+  if (b.order) { if (!/^order_\w{6,40}$/.test(b.order)) return { found: false }; o = await rzp(env, `/orders/${b.order}`); key = o.id; }
+  else {
+    const no = String(b.id || '').trim().toUpperCase(), ph = String(b.phone || '').replace(/\D/g, '').slice(-10);
+    if (!/^AT\d{7}$/.test(no) || ph.length !== 10) return { found: false };
+    o = ((await rzp(env, `/orders?receipt=${no}&count=20`)).items || []).find(x => x.amount_paid > 0 && String((x.notes || {}).phone || '').replace(/\D/g, '').slice(-10) === ph);
+    key = o && o.id;
+    if (!o && env.UTR_KV) { hand = await env.UTR_KV.get('ord:' + no, 'json'); if (!hand || hand.phone !== ph) return { found: false }; key = no; }
+  }
+  if (!hand && !(o && (o.amount_paid > 0 || o.status === 'paid'))) return { found: false };
+  const m = (env.UTR_KV && (await env.UTR_KV.getWithMetadata('ord:' + key)).metadata) || {};
+  return { found: true, id: hand ? key : o.receipt, ts: hand ? hand.ts : o.created_at * 1000, pin: hand ? hand.pin : (o.notes || {}).pincode || '', s: m.s || 'new', courier: m.c || '', track: m.t || '', h: m.h || {}, items: (hand ? hand.items : itemsOf(o.notes || {})).map(i => ({ c: i.c, z: i.z, q: i.q })) };
+}
 // What was sold in a paid order. No customer details. The Apps Script asks for this, so it never has to trust the caller.
 async function sold(env, oid) {
   const o = await rzp(env, `/orders/${oid}`), n = o.notes || {};
   if (isTest(env) || (o.status !== 'paid' && !(((await rzp(env, `/orders/${oid}/payments`)).items || []).some(x => x.status === 'captured')))) return { paid: false };
-  const t = ['items', 'items2', 'items3', 'items4'].map(k => n[k] || '').join('');
-  const items = t.split('; ').map(x => x.match(/^(AT-[A-Z0-9]+-\d+)\b.* x(\d+)$/)).filter(Boolean).map(m => ({ c: m[1], q: +m[2] }));
+  const items = itemsOf(n).filter(i => /^AT-/.test(i.c)).map(i => ({ c: i.c, q: i.q }));
   return { paid: true, id: String(o.receipt || ''), items };
 }
 async function pushStock(env, oid) {
@@ -127,8 +143,8 @@ const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for
 
 export async function onRequestGet({ env, waitUntil }) {
   waitUntil(sweep(env));
-  const k = keys(env);
-  return json(ready(env) ? { on: true, test: isTest(env) } : { on: false, has_id: !!k.id, has_secret: !!k.secret });
+  const k = keys(env), inbox = !!(env.UTR_KV && await env.UTR_KV.get('adm:pw', { cacheTtl: 300 }));
+  return json(ready(env) ? { on: true, test: isTest(env), inbox } : { on: false, has_id: !!k.id, has_secret: !!k.secret });
 }
 
 export async function onRequestPost({ request, env, waitUntil }) {
@@ -149,6 +165,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       const o = await rzp(env, '/orders', { amount: Math.round(p.sum * 100), currency: 'INR', receipt: id, notes });
       return json({ order: o.id, amount: o.amount, key: keys(env).id, test: isTest(env) });
     }
+    if (b.action === 'track') return json(await track(env, b));
     const oid = String(b.order || '');
     if (!/^order_\w{6,40}$/.test(oid)) return json({ error: 'input' }, 400);
     oid0 = oid;
