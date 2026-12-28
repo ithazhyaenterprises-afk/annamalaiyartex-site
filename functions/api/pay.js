@@ -2,6 +2,8 @@
 //   RZP_KEY_ID, RZP_KEY_SECRET. Until both exist the site keeps using UPI + UTR.
 // The amount is always worked out here from data/price.json + the Google Sheet, never taken from the browser.
 import PRICES from '../../data/price.json';
+// Google Apps Script web app of the stock Sheet (tools/stock_script.gs). It lowers the Stock number after a paid order.
+const STOCK_URL = 'https://script.google.com/macros/s/AKfycbwBvwGfc06oFcRa7FbF-VbRhef9YOZcrWvY1BFvQzrCO-SS_8O9paVtqVSGni91nmMRHg/exec';
 
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 // The two values may have been pasted in the wrong boxes, or as a whole line of the key file: pick the right part of each.
@@ -42,7 +44,7 @@ const pct = v => { v = String(v || '').trim(); if (!v) return null; let n = pars
 // Same rules as the website: Sheet price, row discount, Settings discount, offer dates.
 async function sheetData(env) {
   const base = env.SHEET_BASE || `https://docs.google.com/spreadsheets/d/${PRICES.sheet}/gviz/tq`;
-  const get = async q => { const r = await fetch(`${base}?tqx=out:csv${q}`, { cf: { cacheTtl: 30 } }); if (!r.ok) throw new Error('sheet'); return csv(await r.text()); };
+  const get = async q => { const r = await fetch(`${base}?tqx=out:csv${q}&t=${Math.floor(Date.now() / 20000)}`, { cf: { cacheTtl: 30 } }); if (!r.ok) throw new Error('sheet'); return csv(await r.text()); };
   const out = { rows: new Map(), v: 0, s: 0, ok: false };
   try {
     const [st, rows] = await Promise.all([get('&sheet=Settings').catch(() => []), get('&headers=1')]);
@@ -80,6 +82,34 @@ async function priceCart(items, env) {
   return { sum, text: lines.join('; ') };
 }
 
+// What was sold in a paid order. No customer details. The Apps Script asks for this, so it never has to trust the caller.
+async function sold(env, oid) {
+  const o = await rzp(env, `/orders/${oid}`), n = o.notes || {};
+  if (isTest(env) || (o.status !== 'paid' && !(((await rzp(env, `/orders/${oid}/payments`)).items || []).some(x => x.status === 'captured')))) return { paid: false };
+  const t = ['items', 'items2', 'items3', 'items4'].map(k => n[k] || '').join('');
+  const items = t.split('; ').map(x => x.match(/^(AT-[A-Z0-9]+-\d+)\b.* x(\d+)$/)).filter(Boolean).map(m => ({ c: m[1], q: +m[2] }));
+  return { paid: true, id: String(o.receipt || ''), items };
+}
+async function pushStock(env, oid) {
+  const url = env.STOCK_URL || STOCK_URL;
+  if (!url || isTest(env) || !env.UTR_KV || await env.UTR_KV.get('stk:' + oid)) return;
+  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ order: oid }) });
+  const j = await r.json().catch(() => ({}));
+  if (j.ok) await env.UTR_KV.put('stk:' + oid, '1', { expirationTtl: 7776000 });
+}
+// Safety net: a customer may pay and never come back, or Google may be slow. Every 3 minutes at most, look at recent payments again.
+async function sweep(env) {
+  try {
+    if (!ready(env) || isTest(env) || !(env.STOCK_URL || STOCK_URL) || !env.UTR_KV) return;
+    const last = +(await env.UTR_KV.get('stk-last')) || 0, now = Date.now();
+    if (now - last < +(env.SWEEP_MS || 180000)) return;
+    await env.UTR_KV.put('stk-last', String(now));
+    const l = (await rzp(env, `/payments?count=100&from=${Math.floor(now / 1000) - 172800}`)).items || [];
+    let n = 0;
+    for (const p of l) if (p.status === 'captured' && p.order_id && n < 8 && !(await env.UTR_KV.get('stk:' + p.order_id))) { n++; await pushStock(env, p.order_id); }
+  } catch (e) { console.error('stock sweep:', e.message); }
+}
+
 async function settle(env, pay) {
   if (pay.status === 'authorized') {
     try { pay = await rzp(env, `/payments/${pay.id}/capture`, { amount: pay.amount, currency: pay.currency || 'INR' }); }
@@ -95,12 +125,15 @@ async function hmac(secret, msg) {
 }
 const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ env, waitUntil }) {
+  waitUntil(sweep(env));
   const k = keys(env);
   return json(ready(env) ? { on: true, test: isTest(env) } : { on: false, has_id: !!k.id, has_secret: !!k.secret });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
+  const done = r => { if (r.paid) waitUntil(pushStock(env, oid0).catch(e => console.error('stock:', e.message))); return json(r); };
+  let oid0 = '';
   const origin = request.headers.get('origin');
   if (origin && origin !== new URL(request.url).origin) return json({ error: 'origin' }, 403);
   if (!ready(env)) return json({ error: 'off' }, 503);
@@ -118,16 +151,18 @@ export async function onRequestPost({ request, env }) {
     }
     const oid = String(b.order || '');
     if (!/^order_\w{6,40}$/.test(oid)) return json({ error: 'input' }, 400);
+    oid0 = oid;
+    if (b.action === 'sold') return json(await sold(env, oid));
     if (b.action === 'verify') {
       const pid = String(b.payment || ''), sig = String(b.signature || '');
       if (!/^pay_\w{6,40}$/.test(pid) || !same(await hmac(keys(env).secret, oid + '|' + pid), sig)) return json({ paid: false, error: 'signature' }, 400);
       const pay = await rzp(env, `/payments/${pid}`);
       if (pay.order_id !== oid) return json({ paid: false, error: 'order' }, 400);
-      return json(await settle(env, pay));
+      return done(await settle(env, pay));
     }
     if (b.action === 'status') {
       const l = (await rzp(env, `/orders/${oid}/payments`)).items || [], pay = l.find(x => x.status === 'captured') || l.find(x => x.status === 'authorized');
-      return json(pay ? await settle(env, pay) : { paid: false });
+      return pay ? done(await settle(env, pay)) : json({ paid: false });
     }
     return json({ error: 'action' }, 400);
   } catch (e) {

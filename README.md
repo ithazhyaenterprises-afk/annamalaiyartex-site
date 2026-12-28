@@ -10,3 +10,6 @@
 It is off until the secrets `RZP_KEY_ID` and `RZP_KEY_SECRET` are added in Cloudflare (Pages project > Settings > Variables and secrets) and the site is redeployed. Never put the keys in this repository.
 Test keys (`rzp_test_...`) work only when the address has `?rzptest=1`.
 After changing a price, product or offer in `index.html`, run `python3 tools/make_price.py` and commit `data/price.json`.
+
+## Automatic stock
+Sheet1 > Stock is the base number. After an online order is paid, `functions/api/pay.js` calls the Apps Script web app (`tools/stock_script.gs`, bound to the Sheet, owner ithazhyaenterprises), which lowers the number and writes a line in the "Stock log" tab. An empty Stock cell means no limit. The script only accepts an order number and asks the site whether it is paid.
