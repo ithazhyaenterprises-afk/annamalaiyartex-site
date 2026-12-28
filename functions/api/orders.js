@@ -1,22 +1,19 @@
 // Orders page for the shop owner (/orders). Paid orders come straight from Razorpay, so none can be missed.
 // Here we keep only: status, courier, tracking number, and orders added by hand (WhatsApp orders). Storage: KV "UTR_KV".
-import { rzp, isTest, itemsOf, sheetData } from './pay.js';
+import PRICES from '../../data/price.json';
+import { rzp, isTest, itemsOf, sheetData, STOCK_URL } from './pay.js';
+import { hex, same, sign } from '../_lib/auth.js';
 import { vapid, sendAlerts, okEndpoint } from '../_lib/push.js';
 
 // SHA-256 of the one-time code that lets the owner choose the password. New code = new hash here; the code itself is never stored.
 const SETUP = '3a47ede45ac4375340f1ea82c65ae5051d09a202b971050a5cb5a83c55bbbb2a';
 const STATES = ['new', 'packed', 'shipped', 'delivered', 'cancelled'];
 const json = (o, s = 200, h = {}) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...h } });
-const enc = new TextEncoder(), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const enc = new TextEncoder();
 const sha = async t => hex(await crypto.subtle.digest('SHA-256', enc.encode(t)));
-const same = (a, b) => { a = String(a); b = String(b); if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
 async function stretch(pw, salt) {
   const k = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
   return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 20000 }, k, 256));
-}
-async function sign(rec, msg) {
-  const k = await crypto.subtle.importKey('raw', enc.encode(rec.key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  return hex(await crypto.subtle.sign('HMAC', k, enc.encode(msg)));
 }
 const cookie = (v, age) => ({ 'set-cookie': `at_adm=${v}; Path=/api/orders; HttpOnly; Secure; SameSite=Strict; Max-Age=${age}` });
 async function login(rec) { const end = Date.now() + 30 * 864e5; return cookie(end + '.' + await sign(rec, 'adm' + end), 30 * 86400); }
@@ -48,6 +45,33 @@ async function list(env, days) {
   return { orders: out.sort((a, b) => b.ts - a.ts), more };
 }
 const pick = m => ({ s: (m && m.s) || 'new', courier: (m && m.c) || '', track: (m && m.t) || '', h: (m && m.h) || {} });
+
+// Price, stock, discount or name changed on the Orders page: send it to the Apps Script, which writes it in the Google Sheet.
+// The change is signed; the script asks us (/api/pay, action "check") whether the signature is right before it writes.
+async function changeSheet(env, rec, b) {
+  const bad = () => json({ error: 'input' }, 400), num = (v, max) => (v === '' ? '' : /^\d{1,6}$/.test(String(v)) && +v <= max ? +v : null);
+  const name = v => t(v, 120).replace(/^[=+\-@\s]+/, ''), rows = [];
+  if (!Array.isArray(b.rows) || b.rows.length > 300) return bad();
+  for (const r of b.rows) {
+    const p = PRICES.items[r.c], x = { c: r.c }; if (!p) return bad();
+    if (r.stock !== undefined) { x.stock = num(r.stock, 99999); x.was = t(r.was, 12); if (x.stock === null) return bad(); }
+    if (r.price !== undefined) { x.price = num(r.price, 500000); if (x.price === null || x.price === 0 || p.r) return bad(); }
+    if (r.disc !== undefined) { x.disc = num(r.disc, 89); if (x.disc === null) return bad(); }
+    if (r.n !== undefined) { x.n = name(r.n); if (!x.n) return bad(); }
+    if (r.ta !== undefined) x.ta = name(r.ta);
+    x.add = { g: name(r.g), n: name(r.dn) }; // used only when the product has no row yet
+    rows.push(x);
+  }
+  const set = {}; for (const k of ['s', 'v']) if (b.set && b.set[k] !== undefined) { set[k] = num(b.set[k], 89); if (set[k] === null) return bad(); }
+  if (!rows.length && !Object.keys(set).length) return bad();
+  // plain ASCII, so no letter can change on the way and break the signature
+  const edit = JSON.stringify({ t: Date.now(), rows, set }).replace(/[\u007f-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+  try {
+    const r = await fetch(env.STOCK_URL || STOCK_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ edit, sig: await sign(rec, 'edit' + edit) }) });
+    const j = await r.json();
+    return j.ok ? json({ ok: true, done: j.done, clash: j.clash || [] }) : json({ error: 'sheet', why: j.why || '' }, 502);
+  } catch (e) { console.error('sheet:', e.message); return json({ error: 'sheet', why: 'network' }, 502); }
+}
 
 export async function onRequestGet({ request, env }) {
   if (!env.UTR_KV) return json({ error: 'storage' }, 503);
@@ -88,6 +112,8 @@ export async function onRequestPost({ request, env }) {
   }
   if (b.action === 'logout') return json({ ok: true }, 200, cookie('', 0));
   if (!rec || !(await allowed(request, rec))) return json({ error: 'login' }, 401);
+
+  if (b.action === 'sheet') return changeSheet(env, rec, b);
 
   if (b.action === 'push-key') return json({ key: (await vapid(kv)).pub });
   if (b.action === 'push-on' || b.action === 'push-off') {

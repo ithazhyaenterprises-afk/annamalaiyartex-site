@@ -4,8 +4,9 @@
 import PRICES from '../../data/price.json';
 import COURIERS from '../../data/couriers.json';
 import { sendAlerts } from '../_lib/push.js';
+import { same, sign } from '../_lib/auth.js';
 // Google Apps Script web app of the stock Sheet (tools/stock_script.gs). It lowers the Stock number after a paid order.
-const STOCK_URL = 'https://script.google.com/macros/s/AKfycbwBvwGfc06oFcRa7FbF-VbRhef9YOZcrWvY1BFvQzrCO-SS_8O9paVtqVSGni91nmMRHg/exec';
+export const STOCK_URL = 'https://script.google.com/macros/s/AKfycbwBvwGfc06oFcRa7FbF-VbRhef9YOZcrWvY1BFvQzrCO-SS_8O9paVtqVSGni91nmMRHg/exec';
 
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 // The two values may have been pasted in the wrong boxes, or as a whole line of the key file: pick the right part of each.
@@ -161,7 +162,6 @@ async function hmac(secret, msg) {
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return [...new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(msg)))].map(x => x.toString(16).padStart(2, '0')).join('');
 }
-const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
 
 export async function onRequestGet({ env, waitUntil }) {
   waitUntil(sweep(env));
@@ -187,6 +187,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
       if (p.rates.length <= 250) notes.rates = p.rates; // price of each line, for the bill
       const o = await rzp(env, '/orders', { amount: Math.round(p.sum * 100), currency: 'INR', receipt: id, notes });
       return json({ order: o.id, amount: o.amount, key: keys(env).id, test: isTest(env) });
+    }
+    if (b.action === 'check') { // asked by the Apps Script: did this change really come from the Orders page, in the last 5 minutes?
+      const e = String(b.edit || ''), rec = env.UTR_KV && await env.UTR_KV.get('adm:pw', 'json'); let at = 0; try { at = JSON.parse(e).t; } catch { }
+      return json({ ok: !!rec && Math.abs(Date.now() - at) < 300000 && same(await sign(rec, 'edit' + e), b.sig || '') });
     }
     if (b.action === 'track') return json(await track(env, b));
     const oid = String(b.order || '');
