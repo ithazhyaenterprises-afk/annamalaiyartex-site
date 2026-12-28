@@ -125,6 +125,9 @@ export async function onRequestPost({ request, env }) {
   } catch (e) {
     const k = ['items', 'gone', 'stock', 'price'].includes(e.message) ? e.message : 'gateway';
     if (k === 'gateway') console.error('razorpay:', e.status || '', e.message);
-    return json({ error: k }, k === 'gateway' ? 502 : 409);
+    if (k !== 'gateway') return json({ error: k }, 409);
+    // helps to find a wrong key without ever showing it: Razorpay's status and whether each key has the right shape
+    const i = env.RZP_KEY_ID.trim(), x = env.RZP_KEY_SECRET.trim();
+    return json({ error: k, why: e.status || 'network', id_shape: /^rzp_(live|test)_\w{10,20}$/.test(i), secret_shape: /^[A-Za-z0-9]{16,64}$/.test(x) }, 502);
   }
 }
