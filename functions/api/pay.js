@@ -1,0 +1,130 @@
+// Razorpay payments. Secrets in Cloudflare (Pages project > Settings > Variables and secrets):
+//   RZP_KEY_ID, RZP_KEY_SECRET. Until both exist the site keeps using UPI + UTR.
+// The amount is always worked out here from data/price.json + the Google Sheet, never taken from the browser.
+import PRICES from '../../data/price.json';
+
+const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const ready = env => !!(env.RZP_KEY_ID && env.RZP_KEY_SECRET);
+const isTest = env => /^rzp_test_/.test(env.RZP_KEY_ID || '');
+
+async function rzp(env, path, body) {
+  const r = await fetch((env.RZP_BASE || 'https://api.razorpay.com/v1') + path, {
+    method: body ? 'POST' : 'GET',
+    headers: { authorization: 'Basic ' + btoa(env.RZP_KEY_ID.trim() + ':' + env.RZP_KEY_SECRET.trim()), 'content-type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error((j.error && j.error.description) || 'razorpay ' + r.status); e.status = r.status; throw e; }
+  return j;
+}
+
+function csv(t) {
+  const R = []; let r = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true; else if (c === ',') { r.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; r.push(f); R.push(r); r = []; f = ''; }
+    else f += c;
+  }
+  if (f || r.length) { r.push(f); R.push(r); }
+  return R;
+}
+const pct = v => { v = String(v || '').trim(); if (!v) return null; let n = parseFloat(v.replace(/[^\d.]/g, '')); if (isNaN(n)) return null; if (!/%/.test(v) && n > 0 && n < 1) n *= 100; return n; };
+
+// Same rules as the website: Sheet price, row discount, Settings discount, offer dates.
+async function sheetData(env) {
+  const base = env.SHEET_BASE || `https://docs.google.com/spreadsheets/d/${PRICES.sheet}/gviz/tq`;
+  const get = async q => { const r = await fetch(`${base}?tqx=out:csv${q}`, { cf: { cacheTtl: 30 } }); if (!r.ok) throw new Error('sheet'); return csv(await r.text()); };
+  const out = { rows: new Map(), v: 0, s: 0, ok: false };
+  try {
+    const [st, rows] = await Promise.all([get('&sheet=Settings').catch(() => []), get('&headers=1')]);
+    st.forEach(r => { const k = (r[0] || '').toLowerCase(); if (!/discount/.test(k)) return; const v = pct(r[1]); if (v == null) return; if (/vesti|dhoti|shirt/.test(k)) out.v = v; else if (/saree/.test(k)) out.s = v; });
+    const h = (rows.shift() || []).map(x => x.trim().toLowerCase()), col = (...n) => h.findIndex(x => n.some(k => x === k || x.startsWith(k)));
+    const cc = col('code'), cs = col('stock', 'inventory'), cp = col('price'), cd = col('discount', 'offer');
+    if (cc >= 0) rows.forEach(r => {
+      const key = (r[cc] || '').trim().toUpperCase(); if (!key) return;
+      const pr = cp >= 0 ? parseFloat((r[cp] || '').replace(/[^\d.]/g, '')) : NaN, sv = cs >= 0 ? (r[cs] || '').trim() : '';
+      out.rows.set(key, { price: pr > 0 ? pr : 0, stock: sv !== '' && !isNaN(+sv) ? Math.max(0, Math.floor(+sv)) : null, d: cd > 0 ? pct(r[cd]) : null });
+    });
+    out.ok = out.rows.size >= 5;
+  } catch (e) { /* Sheet not reachable: use the prices built into the site */ }
+  return out;
+}
+
+async function priceCart(items, env) {
+  if (!Array.isArray(items) || !items.length || items.length > 60) throw new Error('items');
+  const S = await sheetData(env), o = PRICES.offer, now = env.NOW ? Date.parse(env.NOW) : Date.now();
+  const on = o && now >= Date.parse(o.start) && now < Date.parse(o.end) ? o.pct : 0;
+  let sum = 0; const lines = [], used = {};
+  for (const i of items) {
+    const code = String(i.c || '').toUpperCase(), q = Math.floor(+i.q), p = PRICES.items[code], row = S.rows.get(code);
+    if (!p || !(q > 0 && q <= 100)) throw new Error('items');
+    if (S.ok && p.h && !row) throw new Error('gone');
+    used[code] = (used[code] || 0) + q;
+    if (row && row.stock != null && used[code] > row.stock) throw new Error('stock');
+    const z = String(i.z || '').slice(0, 6), b = p.r && p.r.find(x => +(z || p.a) >= x[0] && +(z || p.a) <= x[1]);
+    const base = b ? b[2] : (row && row.price) || p.b;
+    if (!(base > 0)) throw new Error('price');
+    const d0 = Math.max((row && row.d != null ? row.d : p.k === 'v' ? S.v : p.k === 'c' ? 0 : S.s) || 0, on), d = d0 > 0 && d0 < 90 ? d0 : 0;
+    sum += (d ? Math.round(base * (1 - d / 100)) : base) * q;
+    lines.push(`${code}${z ? ' ' + (p.k === 'c' ? 'Age ' : 'Size ') + z.replace(/[^\w.-]/g, '') : ''} x${q}`);
+  }
+  return { sum, text: lines.join('; ') };
+}
+
+async function settle(env, pay) {
+  if (pay.status === 'authorized') {
+    try { pay = await rzp(env, `/payments/${pay.id}/capture`, { amount: pay.amount, currency: pay.currency || 'INR' }); }
+    catch (e) { pay = await rzp(env, `/payments/${pay.id}`).catch(() => pay); }
+  }
+  const paid = pay.status === 'captured' || pay.status === 'authorized';
+  return { paid, captured: pay.status === 'captured', payment: pay.id, amount: Math.round(pay.amount) / 100, test: isTest(env) };
+}
+
+async function hmac(secret, msg) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return [...new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(msg)))].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
+
+export async function onRequestGet({ env }) {
+  return json(ready(env) ? { on: true, test: isTest(env) } : { on: false });
+}
+
+export async function onRequestPost({ request, env }) {
+  const origin = request.headers.get('origin');
+  if (origin && origin !== new URL(request.url).origin) return json({ error: 'origin' }, 403);
+  if (!ready(env)) return json({ error: 'off' }, 503);
+  let b; try { b = await request.json(); } catch { return json({ error: 'body' }, 400); }
+  try {
+    if (b.action === 'create') {
+      const id = String(b.id || ''), c = b.cust || {}, t = (v, n = 250) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
+      if (!/^AT\d{7}$/.test(id)) return json({ error: 'input' }, 400);
+      const p = await priceCart(b.items, env);
+      if (+b.total !== p.sum) return json({ error: 'amount', total: p.sum }, 409);
+      const notes = { order_id: id, name: t(c.name), phone: t(c.phone, 20), address: t(c.addr), pincode: t(c.pin, 10) };
+      for (let i = 0; i < 4 && p.text.length > i * 250; i++) notes['items' + (i ? i + 1 : '')] = p.text.slice(i * 250, i * 250 + 250);
+      const o = await rzp(env, '/orders', { amount: Math.round(p.sum * 100), currency: 'INR', receipt: id, notes });
+      return json({ order: o.id, amount: o.amount, key: env.RZP_KEY_ID.trim(), test: isTest(env) });
+    }
+    const oid = String(b.order || '');
+    if (!/^order_\w{6,40}$/.test(oid)) return json({ error: 'input' }, 400);
+    if (b.action === 'verify') {
+      const pid = String(b.payment || ''), sig = String(b.signature || '');
+      if (!/^pay_\w{6,40}$/.test(pid) || !same(await hmac(env.RZP_KEY_SECRET.trim(), oid + '|' + pid), sig)) return json({ paid: false, error: 'signature' }, 400);
+      const pay = await rzp(env, `/payments/${pid}`);
+      if (pay.order_id !== oid) return json({ paid: false, error: 'order' }, 400);
+      return json(await settle(env, pay));
+    }
+    if (b.action === 'status') {
+      const l = (await rzp(env, `/orders/${oid}/payments`)).items || [], pay = l.find(x => x.status === 'captured') || l.find(x => x.status === 'authorized');
+      return json(pay ? await settle(env, pay) : { paid: false });
+    }
+    return json({ error: 'action' }, 400);
+  } catch (e) {
+    const k = ['items', 'gone', 'stock', 'price'].includes(e.message) ? e.message : 'gateway';
+    if (k === 'gateway') console.error('razorpay:', e.status || '', e.message);
+    return json({ error: k }, k === 'gateway' ? 502 : 409);
+  }
+}
