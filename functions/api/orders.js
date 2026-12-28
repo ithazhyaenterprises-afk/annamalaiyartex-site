@@ -1,6 +1,7 @@
 // Orders page for the shop owner (/orders). Paid orders come straight from Razorpay, so none can be missed.
 // Here we keep only: status, courier, tracking number, and orders added by hand (WhatsApp orders). Storage: KV "UTR_KV".
-import { rzp, ready, isTest, itemsOf } from './pay.js';
+import { rzp, isTest, itemsOf, sheetData } from './pay.js';
+import { vapid, sendAlerts, okEndpoint } from '../_lib/push.js';
 
 // SHA-256 of the one-time code that lets the owner choose the password. New code = new hash here; the code itself is never stored.
 const SETUP = '3a47ede45ac4375340f1ea82c65ae5051d09a202b971050a5cb5a83c55bbbb2a';
@@ -25,6 +26,8 @@ async function allowed(request, rec) {
 }
 const t = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
 
+const withRates = (items, r) => { r = String(r || '').split(',').map(Number); return r.length === items.length && r.every(x => x > 0) ? items.map((i, k) => ({ ...i, r: r[k] })) : items; };
+
 async function list(env, days) {
   const out = [], from = Math.floor(Date.now() / 1000) - days * 86400;
   const st = new Map(); let cur;
@@ -35,7 +38,7 @@ async function list(env, days) {
     for (const o of l) {
       const n = o.notes || {};
       if (!/^AT\d{7}$/.test(o.receipt || '') || !(o.amount_paid > 0 || o.status === 'paid')) continue;
-      out.push({ id: o.id, no: o.receipt, ts: o.created_at * 1000, amt: o.amount / 100, name: n.name || '', phone: n.phone || '', addr: n.address || '', pin: n.pincode || '', items: itemsOf(n), ...pick(st.get(o.id)) });
+      out.push({ id: o.id, no: o.receipt, ts: o.created_at * 1000, amt: o.amount / 100, name: n.name || '', phone: n.phone || '', addr: n.address || '', pin: n.pincode || '', items: withRates(itemsOf(n), n.rates), ...pick(st.get(o.id)) });
     }
     if (l.length < 100) break;
     more = p === 9;
@@ -51,7 +54,10 @@ export async function onRequestGet({ request, env }) {
   const rec = await env.UTR_KV.get('adm:pw', 'json');
   if (!rec) return json({ error: 'setup' }, 401);
   if (!(await allowed(request, rec))) return json({ error: 'login' }, 401);
-  const days = Math.min(180, Math.max(1, +new URL(request.url).searchParams.get('days') || 30));
+  const P = new URL(request.url).searchParams;
+  // products with 2 or fewer left; only rows with a number in the Stock column are known
+  if (P.get('stock')) { const S = await sheetData(env), all = [...S.rows].filter(x => x[1].stock != null); return json({ ok: S.ok, counted: all.length, low: all.filter(x => x[1].stock <= 2).map(x => ({ c: x[0], n: x[1].stock })).sort((a, b) => a.n - b.n || a.c.localeCompare(b.c)) }); }
+  const days = Math.min(180, Math.max(1, +P.get('days') || 30));
   try { return json({ ...(await list(env, days)), test: isTest(env), now: Date.now() }); }
   catch (e) { console.error('orders:', e.status || '', e.message); return json({ error: 'gateway', why: e.status || 'network' }, 502); }
 }
@@ -82,6 +88,17 @@ export async function onRequestPost({ request, env }) {
   }
   if (b.action === 'logout') return json({ ok: true }, 200, cookie('', 0));
   if (!rec || !(await allowed(request, rec))) return json({ error: 'login' }, 401);
+
+  if (b.action === 'push-key') return json({ key: (await vapid(kv)).pub });
+  if (b.action === 'push-on' || b.action === 'push-off') {
+    if (!okEndpoint(env, b.endpoint)) return json({ error: 'input' }, 400);
+    if (b.action === 'push-on' && (await vapid(kv)).pub !== b.key) return json({ error: 'again' }, 409);
+    const L = ((await kv.get('adm:push', 'json')) || []).filter(x => x.e !== b.endpoint);
+    if (b.action === 'push-on') L.push({ e: b.endpoint, ts: Date.now() });
+    await kv.put('adm:push', JSON.stringify(L.slice(-10)));
+    return json({ ok: true });
+  }
+  if (b.action === 'push-test') return json(await sendAlerts(env, String(b.endpoint || '-')));
 
   if (b.action === 'set') {
     const ids = Array.isArray(b.ids) ? b.ids.slice(0, 40) : [];

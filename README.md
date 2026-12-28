@@ -19,3 +19,7 @@ Sheet1 > Stock is the base number. After an online order is paid, `functions/api
 Customers see the status in My Orders and Track order (`/api/pay`, action `track`), which never returns a name or address.
 Password forgotten: make a new one-time code, put its SHA-256 in `SETUP` in `functions/api/orders.js`, then open `/orders/#setup=<code>`.
 Run `python3 tools/make_price.py` after any product or price change; it also writes `data/items.json`, used by the Orders page.
+
+Also on the Orders page: Sales, Low stock (2 or fewer, only rows with a Stock number), Packing list, bills, Excel file, courier links (`data/couriers.json`, used for the shop and the customer).
+Phone alerts: `functions/_lib/push.js` + `orders/sw.js`. The sending key (`adm:vapid`) and the devices (`adm:push`) are in KV. An alert goes out when a payment is confirmed; if the customer closed the browser, the next site visit (3 minutes at most) sends it.
+New orders keep the price of each line in the Razorpay note `rates`, so the bill can show it.

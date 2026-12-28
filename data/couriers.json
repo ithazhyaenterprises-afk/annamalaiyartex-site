@@ -1,0 +1,7 @@
+[
+ {"name":"ST Courier","match":"^s\\.?\\s*t\\b|^st ?cour","url":"https://stcourier.com/#track_shipment"},
+ {"name":"DTDC","match":"dtdc","url":"https://www.dtdc.com/track-your-shipment/"},
+ {"name":"Professional Courier","match":"profes|\\btpc\\b","url":"https://www.tpcindia.com/"},
+ {"name":"India Post","match":"india ?post|speed ?post|postal|post office","url":"https://www.indiapost.gov.in/"},
+ {"name":"Delhivery","match":"delhiv|delhiver","url":"https://www.delhivery.com/tracking"}
+]
