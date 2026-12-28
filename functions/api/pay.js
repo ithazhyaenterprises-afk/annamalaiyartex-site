@@ -4,13 +4,20 @@
 import PRICES from '../../data/price.json';
 
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-const ready = env => !!(env.RZP_KEY_ID && env.RZP_KEY_SECRET);
-const isTest = env => /^rzp_test_/.test(env.RZP_KEY_ID || '');
+// The two values may have been pasted in the wrong boxes, or as a whole line of the key file: pick the right part of each.
+function keys(env) {
+  const a = String(env.RZP_KEY_ID || ''), b = String(env.RZP_KEY_SECRET || ''), rx = /rzp_(?:live|test)_[A-Za-z0-9]+/;
+  const id = ((a.match(rx) || b.match(rx)) || [''])[0];
+  const left = t => (t.replace(new RegExp(rx, 'g'), ' ').match(/[A-Za-z0-9]{16,64}/g) || [])[0] || '';
+  return { id, secret: left(b) || left(a) };
+}
+const ready = env => { const k = keys(env); return !!(k.id && k.secret); };
+const isTest = env => /^rzp_test_/.test(keys(env).id);
 
 async function rzp(env, path, body) {
   const r = await fetch((env.RZP_BASE || 'https://api.razorpay.com/v1') + path, {
     method: body ? 'POST' : 'GET',
-    headers: { authorization: 'Basic ' + btoa(env.RZP_KEY_ID.trim() + ':' + env.RZP_KEY_SECRET.trim()), 'content-type': 'application/json' },
+    headers: { authorization: 'Basic ' + btoa(keys(env).id + ':' + keys(env).secret), 'content-type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined
   });
   const j = await r.json().catch(() => ({}));
@@ -89,7 +96,8 @@ async function hmac(secret, msg) {
 const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
 
 export async function onRequestGet({ env }) {
-  return json(ready(env) ? { on: true, test: isTest(env) } : { on: false });
+  const k = keys(env);
+  return json(ready(env) ? { on: true, test: isTest(env) } : { on: false, has_id: !!k.id, has_secret: !!k.secret });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -106,13 +114,13 @@ export async function onRequestPost({ request, env }) {
       const notes = { order_id: id, name: t(c.name), phone: t(c.phone, 20), address: t(c.addr), pincode: t(c.pin, 10) };
       for (let i = 0; i < 4 && p.text.length > i * 250; i++) notes['items' + (i ? i + 1 : '')] = p.text.slice(i * 250, i * 250 + 250);
       const o = await rzp(env, '/orders', { amount: Math.round(p.sum * 100), currency: 'INR', receipt: id, notes });
-      return json({ order: o.id, amount: o.amount, key: env.RZP_KEY_ID.trim(), test: isTest(env) });
+      return json({ order: o.id, amount: o.amount, key: keys(env).id, test: isTest(env) });
     }
     const oid = String(b.order || '');
     if (!/^order_\w{6,40}$/.test(oid)) return json({ error: 'input' }, 400);
     if (b.action === 'verify') {
       const pid = String(b.payment || ''), sig = String(b.signature || '');
-      if (!/^pay_\w{6,40}$/.test(pid) || !same(await hmac(env.RZP_KEY_SECRET.trim(), oid + '|' + pid), sig)) return json({ paid: false, error: 'signature' }, 400);
+      if (!/^pay_\w{6,40}$/.test(pid) || !same(await hmac(keys(env).secret, oid + '|' + pid), sig)) return json({ paid: false, error: 'signature' }, 400);
       const pay = await rzp(env, `/payments/${pid}`);
       if (pay.order_id !== oid) return json({ paid: false, error: 'order' }, 400);
       return json(await settle(env, pay));
@@ -126,8 +134,6 @@ export async function onRequestPost({ request, env }) {
     const k = ['items', 'gone', 'stock', 'price'].includes(e.message) ? e.message : 'gateway';
     if (k === 'gateway') console.error('razorpay:', e.status || '', e.message);
     if (k !== 'gateway') return json({ error: k }, 409);
-    // helps to find a wrong key without ever showing it: Razorpay's status and whether each key has the right shape
-    const i = env.RZP_KEY_ID.trim(), x = env.RZP_KEY_SECRET.trim();
-    return json({ error: k, why: e.status || 'network', id_shape: /^rzp_(live|test)_\w{10,20}$/.test(i), secret_shape: /^[A-Za-z0-9]{16,64}$/.test(x) }, 502);
+    return json({ error: k, why: e.status || 'network' }, 502);
   }
 }
