@@ -79,5 +79,7 @@ On the Orders page, Mark packed, Mark shipped (also a changed tracking number) a
 - `/gimg/...` is the same photo with the IPTC mark "made with AI" that Google asks for (not on Digital Print, those are real photos).
 - Words, colours and sizes: `data/feed.json`, made by `python3 tools/make_feed.py` together with `sitemap-products.xml`. Run it after adding or changing products (after `make_price.py`).
 
+`/returns/` is the return policy as its own page for Google Merchant Center (made by `tools/make_guide.py`); keep its words the same as `PAGES.returns` in `index.html` and as the policy typed in Merchant Center.
+
 ## Contact for complaints
 The name is in `CFG.officer`. The direct phone number is typed on the Orders page (bottom of the order list) and kept in KV (`adm:help`); `/api/pay` action `track` gives it only together with a real order. Never write it in this repository.
