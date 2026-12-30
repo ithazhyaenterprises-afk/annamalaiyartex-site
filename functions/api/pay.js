@@ -89,7 +89,7 @@ async function priceCart(items, env) {
 export const itemsOf = n => ['items', 'items2', 'items3', 'items4'].map(k => n[k] || '').join('').split('; ').map(x => x.match(/^(AT-[A-Z0-9]+-\d+)\b ?(.*?) ?x(\d+)$/)).filter(Boolean).map(m => ({ c: m[1], z: m[2], q: +m[3] }));
 export const courierLink = c => { const x = c && COURIERS.find(k => new RegExp(k.match, 'i').test(String(c).trim())); return x ? x.url : ''; };
 // Where is my order? With the Razorpay order id (kept on the customer's own phone) or Order ID + mobile number. Never returns name or address.
-async function track(env, b) {
+export async function track(env, b) {
   let o, key, hand;
   if (b.order) { if (!/^order_\w{6,40}$/.test(b.order)) return { found: false }; o = await rzp(env, `/orders/${b.order}`); key = o.id; }
   else {

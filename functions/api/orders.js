@@ -4,6 +4,7 @@ import PRICES from '../../data/price.json';
 import { rzp, isTest, itemsOf, sheetData, STOCK_URL } from './pay.js';
 import { hex, same, sign } from '../_lib/auth.js';
 import { vapid, sendAlerts, okEndpoint } from '../_lib/push.js';
+import { KEY, decide, allReviews, photo } from '../_lib/reviews.js';
 
 // SHA-256 of the one-time code that lets the owner choose the password. New code = new hash here; the code itself is never stored.
 const SETUP = '3a47ede45ac4375340f1ea82c65ae5051d09a202b971050a5cb5a83c55bbbb2a';
@@ -81,6 +82,8 @@ export async function onRequestGet({ request, env }) {
   const P = new URL(request.url).searchParams;
   // products with 2 or fewer left; only rows with a number in the Stock column are known
   if (P.get('stock')) { const S = await sheetData(env), all = [...S.rows].filter(x => x[1].stock != null); return json({ ok: S.ok, counted: all.length, low: all.filter(x => x[1].stock <= 2).map(x => ({ c: x[0], n: x[1].stock })).sort((a, b) => a.n - b.n || a.c.localeCompare(b.c)) }); }
+  if (P.get('reviews')) return json(await allReviews(env.UTR_KV));
+  if (P.get('rphoto')) return photo(env.UTR_KV, P.get('rphoto'));
   const days = Math.min(180, Math.max(1, +P.get('days') || 30));
   try { return json({ ...(await list(env, days)), test: isTest(env), now: Date.now() }); }
   catch (e) { console.error('orders:', e.status || '', e.message); return json({ error: 'gateway', why: e.status || 'network' }, 502); }
@@ -114,6 +117,11 @@ export async function onRequestPost({ request, env }) {
   if (!rec || !(await allowed(request, rec))) return json({ error: 'login' }, 401);
 
   if (b.action === 'sheet') return changeSheet(env, rec, b);
+  if (b.action === 'review') {
+    if (!KEY.test(b.k || '') || !['ok', 'no', 'del'].includes(b.s)) return json({ error: 'input' }, 400);
+    const v = await decide(kv, b.k, b.s, b.re == null ? null : t(b.re, 400));
+    return v ? json({ ok: true, review: v }) : json({ error: 'gone' }, 404);
+  }
 
   if (b.action === 'push-key') return json({ key: (await vapid(kv)).pub });
   if (b.action === 'push-on' || b.action === 'push-off') {

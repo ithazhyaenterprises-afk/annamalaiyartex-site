@@ -36,3 +36,12 @@ Small colour photos are in `img/t/` (132 x 132, same file name as in `img/`). A 
 - `COLR` in `index.html` holds the colours of every product, in code order: R red, M maroon, P pink, O orange, Y yellow, G green, B blue, V purple, N brown, K black/grey, W white. A new product needs its letter added at the end of its list (Kids Dhoti: one entry per 16 photos).
 - `smart()` understands colours, kinds ("combo", "vesti", "wedding") and "under 1000" in English, Tamil and other languages; voice search uses it too.
 - Buy Now on a card goes straight to the address or payment when it is the only item in the cart.
+
+## Same colour for the whole family
+Page `#page=family-G` (letters R M P O Y G B V): sarees, vesti shirts, kids dhoti, pattu paavadai and couple combos in one colour, taken from `COLR`; the main colour comes first. Products without a price or stock are left out. The product page shows one match of each kind.
+
+## Customer reviews
+- Only someone whose order has the product can write one: `functions/api/reviews.js` checks the order (order id kept on the phone, or Order ID + mobile number). It opens when the order is marked delivered, was shipped 2 days ago, or is 5 days old. One review for each product of an order.
+- Nothing shows until the owner presses "Show on website" in Reviews on the Orders page (`/api/orders`, action `review`). There the owner can also hide, reply or delete.
+- KV: `rv:<order>:<code>` (review), `rvp:<id>` (photo, made small on the phone), `rvpub` (what the website shows, without order number or phone).
+- Link for customers: `/#review=AT1234567`. "WhatsApp customer" on a delivered order sends it.
