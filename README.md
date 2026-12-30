@@ -26,3 +26,7 @@ New orders keep the price of each line in the Razorpay note `rates`, so the bill
 
 Products section of the Orders page: reads the Google Sheet directly, and saves stock, price, discount and names through `/api/orders` (action `sheet`) and the Apps Script. The change is signed with the owner's key; the script asks `/api/pay` (action `check`) before it writes. After changing `tools/stock_script.gs`, paste it in the Apps Script editor and deploy a NEW VERSION of the same deployment (the link must stay the same).
 Vesti shirts get a row in Sheet1 the first time their stock, price or discount is saved.
+
+## One design, many colours
+`FAMS` in `index.html` lists the codes that are the same design in other colours (`[design, codes, search words]`). The shop shows one card per design with its colours under the main photo; the product page shows all colours, and the same saree as a couple combo when there is one. Vesti shirts are grouped by style, Pattu Paavadai by age, Kids Dhoti Shirt as one card (age is chosen on its page).
+Small colour photos are in `img/t/` (132 x 132, same file name as in `img/`). A new product needs one too, and its number added to its design in `FAMS`.
