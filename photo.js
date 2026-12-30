@@ -106,3 +106,11 @@ export async function like(c) {
   for (let i = 0; i < D.n; i++) { const p = i * 6, e = k => Math.hypot((c[0] - D.pal[p + k]) * .55, c[1] - D.pal[p + k + 1], c[2] - D.pal[p + k + 2]); o.push({ c: D.codes[i], d: Math.min(e(0), e(3) + 7) }); }
   return o.sort((a, b) => a.d - b.d);
 }
+
+// one of our own products -> all the others, nearest colours first (main colour, then the second one: border)
+export async function near(code) {
+  const D = await load(), i = D.codes.indexOf(code) * 6, o = []; if (i < 0) return o;
+  const e = (p, k) => Math.hypot((D.pal[i + k] - D.pal[p + k]) * .7, D.pal[i + k + 1] - D.pal[p + k + 1], D.pal[i + k + 2] - D.pal[p + k + 2]);
+  for (let n = 0; n < D.n; n++) if (n * 6 !== i) o.push({ c: D.codes[n], d: e(n * 6, 0) + .35 * e(n * 6, 3) });
+  return o.sort((a, b) => a.d - b.d);
+}

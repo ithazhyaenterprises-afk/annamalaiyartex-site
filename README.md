@@ -62,5 +62,8 @@ In `index.html`: `FABS` = fabric per collection, `DSG` = design words and border
 ## Search by photo
 `photo.js` compares the customer's photo with `data/photo.bin` on the phone itself; nothing is uploaded. First "is it one of our photos" (also screenshots, forwarded and cut photos), then the nearest colours; the customer can tap the saree to choose the colour. After adding product photos run `python3 tools/make_photo.py`.
 
+## Similar
+The "Similar" button on every photo (`simBtn`, page `similar`) shows other designs in the same colour, nearest first: `near()` in `photo.js` compares the main and second colour in `data/photo.bin`, products with the same kind of design come a little earlier. Only the same kind of product, in stock, one per design. Not on Kids Dhoti Shirt (all are one design). A new product needs `python3 tools/make_photo.py`; without it the letters in `COLR` are used.
+
 ## Contact for complaints
 The name is in `CFG.officer`. The direct phone number is typed on the Orders page (bottom of the order list) and kept in KV (`adm:help`); `/api/pay` action `track` gives it only together with a real order. Never write it in this repository.
