@@ -5,6 +5,7 @@ import PRICES from '../../data/price.json';
 import COURIERS from '../../data/couriers.json';
 import { sendAlerts } from '../_lib/push.js';
 import { same, sign } from '../_lib/auth.js';
+import { RULE, earn, most, keyOf, balance, book } from '../_lib/points.js';
 // Google Apps Script web app of the stock Sheet (tools/stock_script.gs). It lowers the Stock number after a paid order.
 export const STOCK_URL = 'https://script.google.com/macros/s/AKfycbwBvwGfc06oFcRa7FbF-VbRhef9YOZcrWvY1BFvQzrCO-SS_8O9paVtqVSGni91nmMRHg/exec';
 
@@ -88,20 +89,44 @@ async function priceCart(items, env) {
 // "AT-KDS-01 Age 1 x2; AT-SFS-01 x1" -> list
 export const itemsOf = n => ['items', 'items2', 'items3', 'items4'].map(k => n[k] || '').join('').split('; ').map(x => x.match(/^(AT-[A-Z0-9]+-\d+)\b ?(.*?) ?x(\d+)$/)).filter(Boolean).map(m => ({ c: m[1], z: m[2], q: +m[3] }));
 export const courierLink = c => { const x = c && COURIERS.find(k => new RegExp(k.match, 'i').test(String(c).trim())); return x ? x.url : ''; };
-// Where is my order? With the Razorpay order id (kept on the customer's own phone) or Order ID + mobile number. Never returns name or address.
-export async function track(env, b) {
+// Finds one paid order. With the Razorpay order id (kept on the customer's own phone) or Order ID + mobile number.
+async function locate(env, b) {
   let o, key, hand;
-  if (b.order) { if (!/^order_\w{6,40}$/.test(b.order)) return { found: false }; o = await rzp(env, `/orders/${b.order}`); key = o.id; }
+  if (b.order) { if (!/^order_\w{6,40}$/.test(b.order)) return null; o = await rzp(env, `/orders/${b.order}`); key = o.id; }
   else {
     const no = String(b.id || '').trim().toUpperCase(), ph = String(b.phone || '').replace(/\D/g, '').slice(-10);
-    if (!/^AT\d{7}$/.test(no) || ph.length !== 10) return { found: false };
+    if (!/^AT\d{7}$/.test(no) || ph.length !== 10) return null;
     o = ((await rzp(env, `/orders?receipt=${no}&count=20`)).items || []).find(x => x.amount_paid > 0 && String((x.notes || {}).phone || '').replace(/\D/g, '').slice(-10) === ph);
     key = o && o.id;
-    if (!o && env.UTR_KV) { hand = await env.UTR_KV.get('ord:' + no, 'json'); if (!hand || hand.phone !== ph) return { found: false }; key = no; }
+    if (!o && env.UTR_KV) { hand = await env.UTR_KV.get('ord:' + no, 'json'); if (!hand || hand.phone !== ph) return null; key = no; }
   }
-  if (!hand && !(o && (o.amount_paid > 0 || o.status === 'paid'))) return { found: false };
+  return hand || (o && (o.amount_paid > 0 || o.status === 'paid')) ? { o, key, hand } : null;
+}
+// Where is my order? Never returns name or address.
+export async function track(env, b) {
+  const f = await locate(env, b); if (!f) return { found: false };
+  const { o, key, hand } = f;
   const m = (env.UTR_KV && (await env.UTR_KV.getWithMetadata('ord:' + key)).metadata) || {};
   return { found: true, id: hand ? key : o.receipt, ts: hand ? hand.ts : o.created_at * 1000, pin: hand ? hand.pin : (o.notes || {}).pincode || '', s: m.s || 'new', courier: m.c || '', track: m.t || '', link: m.t ? courierLink(m.c) : '', h: m.h || {}, items: (hand ? hand.items : itemsOf(o.notes || {})).map(i => ({ c: i.c, z: i.z, q: i.q })) };
+}
+// Points of the customer who made this earlier order. "now" = the order being made, its own points are not counted as used.
+const goods = o => o.amount / 100 - (+(o.notes || {}).gift || 0);
+async function points(env, b, now) {
+  if (!env.UTR_KV || !RULE.per100 || isTest(env)) return { found: false };
+  const f = await locate(env, b); if (!f) return { found: false };
+  const { o, hand } = f, id = hand ? f.key : o.receipt, at = hand ? hand.ts : o.created_at * 1000, k = await keyOf(hand ? hand.phone : (o.notes || {}).phone);
+  const L = await book(env.UTR_KV, k, /^AT\d{7}$/.test(id || '') ? { got: [id, earn(hand ? hand.amt : goods(o)), at] } : {});
+  return { found: true, bal: balance(L, Date.now(), now), k };
+}
+// After payment: give the points of this order, and close the points used in it.
+async function settlePoints(env, oid) {
+  if (!env.UTR_KV || !RULE.per100 || isTest(env)) return true;
+  const o = await rzp(env, `/orders/${oid}`), n = o.notes || {}, id = o.receipt || '';
+  if (!/^AT\d{7}$/.test(id)) return true;
+  const k = await keyOf(n.phone), got = [id, earn(goods(o)), o.created_at * 1000], use = +n.points > 0 ? [id, +n.points, true] : null;
+  if (use && n.pts_from !== k) { await book(env.UTR_KV, n.pts_from, { use }); await book(env.UTR_KV, k, { got }); }
+  else await book(env.UTR_KV, k, { got, use });
+  return true;
 }
 // What was sold in a paid order. No customer details. The Apps Script asks for this, so it never has to trust the caller.
 async function sold(env, oid) {
@@ -142,7 +167,7 @@ async function sweep(env) {
       if (n >= 8) continue; n++;
       const o = await rzp(env, `/orders/${p.order_id}`), ours = /^AT\d{7}$/.test(o.receipt || '');
       const log = e => { console.error('sweep:', e.message); return false; };
-      if (ours && !((await Promise.all([pushStock(env, p.order_id).catch(log), tellOwner(env, p.order_id).catch(log)])).every(Boolean))) continue;
+      if (ours && !((await Promise.all([pushStock(env, p.order_id).catch(log), tellOwner(env, p.order_id).catch(log), settlePoints(env, p.order_id).catch(log)])).every(Boolean))) continue;
       keep.push(p.order_id); add = true;
     }
     if (add) await kv.put('swp', JSON.stringify(keep), { expirationTtl: 259200 });
@@ -170,7 +195,7 @@ export async function onRequestGet({ env, waitUntil }) {
 }
 
 export async function onRequestPost({ request, env, waitUntil }) {
-  const done = r => { if (r.paid) for (const f of [pushStock, tellOwner]) waitUntil(f(env, oid0).catch(e => console.error('after payment:', e.message))); return json(r); };
+  const done = r => { if (r.paid) for (const f of [pushStock, tellOwner, settlePoints]) waitUntil(f(env, oid0).catch(e => console.error('after payment:', e.message))); return json(r); };
   let oid0 = '';
   const origin = request.headers.get('origin');
   if (origin && origin !== new URL(request.url).origin) return json({ error: 'origin' }, 403);
@@ -181,11 +206,18 @@ export async function onRequestPost({ request, env, waitUntil }) {
       const id = String(b.id || ''), c = b.cust || {}, t = (v, n = 250) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
       if (!/^AT\d{7}$/.test(id)) return json({ error: 'input' }, 400);
       const p = await priceCart(b.items, env);
-      if (+b.total !== p.sum) return json({ error: 'amount', total: p.sum }, 409);
+      const gift = b.gift && PRICES.gift > 0 ? PRICES.gift : 0, w = b.points && Math.floor(+b.points.n) > 0 ? await points(env, b.points, id) : null;
+      const use = w ? Math.floor(+b.points.n) : 0, left = w && w.found ? Math.min(w.bal, most(p.sum)) : 0;
+      if (use > left) return json({ error: 'points', bal: w.found ? w.bal : 0 }, 409);
+      const sum = p.sum + gift - use;
+      if (+b.total !== sum) return json({ error: 'amount', total: sum }, 409);
       const notes = { order_id: id, name: t(c.name), phone: t(c.phone, 20), address: t(c.addr), pincode: t(c.pin, 10) };
       for (let i = 0; i < 4 && p.text.length > i * 250; i++) notes['items' + (i ? i + 1 : '')] = p.text.slice(i * 250, i * 250 + 250);
       if (p.rates.length <= 250) notes.rates = p.rates; // price of each line, for the bill
-      const o = await rzp(env, '/orders', { amount: Math.round(p.sum * 100), currency: 'INR', receipt: id, notes });
+      if (gift) { notes.gift = String(gift); const m = t(b.gift.msg, 160); if (m) notes.gift_msg = m; }
+      if (use) { notes.points = String(use); notes.pts_from = w.k; }
+      const o = await rzp(env, '/orders', { amount: Math.round(sum * 100), currency: 'INR', receipt: id, notes });
+      if (use) await book(env.UTR_KV, w.k, { use: [id, use, false] });
       return json({ order: o.id, amount: o.amount, key: keys(env).id, test: isTest(env) });
     }
     if (b.action === 'check') { // asked by the Apps Script: did this change really come from the Orders page, in the last 5 minutes?
@@ -193,6 +225,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       return json({ ok: !!rec && Math.abs(Date.now() - at) < 300000 && same(await sign(rec, 'edit' + e), b.sig || '') });
     }
     if (b.action === 'track') return json(await track(env, b));
+    if (b.action === 'points') { const w = await points(env, b, String(b.now || '')); return json(w.found ? { found: true, bal: w.bal } : { found: false }); }
     const oid = String(b.order || '');
     if (!/^order_\w{6,40}$/.test(oid)) return json({ error: 'input' }, 400);
     oid0 = oid;

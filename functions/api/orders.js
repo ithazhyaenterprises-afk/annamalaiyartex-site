@@ -5,6 +5,7 @@ import { rzp, isTest, itemsOf, sheetData, STOCK_URL } from './pay.js';
 import { hex, same, sign } from '../_lib/auth.js';
 import { vapid, sendAlerts, okEndpoint } from '../_lib/push.js';
 import { KEY, decide, allReviews, photo } from '../_lib/reviews.js';
+import { earn } from '../_lib/points.js';
 
 // SHA-256 of the one-time code that lets the owner choose the password. New code = new hash here; the code itself is never stored.
 const SETUP = '3a47ede45ac4375340f1ea82c65ae5051d09a202b971050a5cb5a83c55bbbb2a';
@@ -36,13 +37,13 @@ async function list(env, days) {
     for (const o of l) {
       const n = o.notes || {};
       if (!/^AT\d{7}$/.test(o.receipt || '') || !(o.amount_paid > 0 || o.status === 'paid')) continue;
-      out.push({ id: o.id, no: o.receipt, ts: o.created_at * 1000, amt: o.amount / 100, name: n.name || '', phone: n.phone || '', addr: n.address || '', pin: n.pincode || '', items: withRates(itemsOf(n), n.rates), ...pick(st.get(o.id)) });
+      out.push({ id: o.id, no: o.receipt, ts: o.created_at * 1000, amt: o.amount / 100, name: n.name || '', phone: n.phone || '', addr: n.address || '', pin: n.pincode || '', items: withRates(itemsOf(n), n.rates), gift: +n.gift || 0, gm: n.gift_msg || '', pts: +n.points || 0, got: earn(o.amount / 100 - (+n.gift || 0)), ...pick(st.get(o.id)) });
     }
     if (l.length < 100) break;
     more = p === 9;
   }
   const hand = [...st].filter(([k, m]) => /^AT\d{7}$/.test(k) && (m.ts || 0) >= from * 1000).slice(0, 300);
-  for (const [k, m] of hand) { const v = await env.UTR_KV.get('ord:' + k, 'json'); if (v) out.push({ ...v, id: k, no: k, hand: true, ...pick(m) }); }
+  for (const [k, m] of hand) { const v = await env.UTR_KV.get('ord:' + k, 'json'); if (v) out.push({ got: earn(v.amt), ...v, id: k, no: k, hand: true, ...pick(m) }); }
   return { orders: out.sort((a, b) => b.ts - a.ts), more };
 }
 const pick = m => ({ s: (m && m.s) || 'new', courier: (m && m.c) || '', track: (m && m.t) || '', h: (m && m.h) || {} });

@@ -49,3 +49,15 @@ Page `#page=family-G` (letters R M P O Y G B V): sarees, vesti shirts, kids dhot
 ## Saree details
 Told by the owner on 30 Dec 2026: saree 5.5 m plus a 0.8 m blouse piece (`sareeLength`, `blouseLength`), zari work (ordinary zari, not real silver or gold: the page says only "Zari", never write pure or real zari), semi silk (silk collections) or silk cotton (Kollam, Poontamil, Digital Print, Ruthratcham, Kalamkari). Narayana Cotton is "Cotton" from its name. A combo takes the fabric of the saree inside it.
 In `index.html`: `FABS` = fabric per collection, `DSG` = design words and border per design, seen on the photos (also used by the search). A new collection needs its fabric in `FABS`; a new design needs a line in `DSG`.
+
+## Points
+`CFG.points` in `index.html`: 2 points for every ₹100 paid online, 1 point = ₹1, at most 20% of a bill, valid 365 days after the last order. `functions/_lib/points.js` keeps them in KV (`pts:<scrambled mobile number>`). They are given when a payment is confirmed (or when the customer looks them up), and used only with proof of an earlier order: the order id kept on the phone, or Order ID + mobile number. Points in an unpaid order are free again after 20 minutes. If online payment is down, the order goes on without points.
+
+## Gift pack
+`CFG.gift` (₹30 for one order). The message for the card is in the Razorpay note `gift_msg` and shows on the Orders page. After changing points or gift run `python3 tools/make_price.py`.
+
+## Sent the same day
+`CFG.sendBy` = 20: orders paid before 8 pm India time are promised for the same day, not on Sunday. Use the same number in `SENDBY` in `orders/index.html` (colours "Ship today", "Late").
+
+## Search by photo
+`photo.js` compares the customer's photo with `data/photo.bin` on the phone itself; nothing is uploaded. First "is it one of our photos" (also screenshots, forwarded and cut photos), then the nearest colours; the customer can tap the saree to choose the colour. After adding product photos run `python3 tools/make_photo.py`.
