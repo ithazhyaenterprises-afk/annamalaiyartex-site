@@ -46,7 +46,7 @@ async function list(env, days) {
   for (const [k, m] of hand) { const v = await env.UTR_KV.get('ord:' + k, 'json'); if (v) out.push({ got: earn(v.amt), ...v, id: k, no: k, hand: true, ...pick(m) }); }
   return { orders: out.sort((a, b) => b.ts - a.ts), more };
 }
-const pick = m => ({ s: (m && m.s) || 'new', courier: (m && m.c) || '', track: (m && m.t) || '', h: (m && m.h) || {} });
+const pick = m => ({ s: (m && m.s) || 'new', courier: (m && m.c) || '', track: (m && m.t) || '', w: (m && m.w) || '', h: (m && m.h) || {} });
 
 // Price, stock, discount or name changed on the Orders page: send it to the Apps Script, which writes it in the Google Sheet.
 // The change is signed; the script asks us (/api/pay, action "check") whether the signature is right before it writes.
@@ -150,9 +150,17 @@ export async function onRequestPost({ request, env }) {
       const h = { ...(m.h || {}) }; h[b.s] = h[b.s] && m.s === b.s ? h[b.s] : now;
       STATES.slice(STATES.indexOf(b.s) + 1).forEach(x => delete h[x]);
       const n = { ...m, s: b.s, h, c: b.courier != null ? t(b.courier, 40) : m.c || '', t: b.track != null ? t(b.track, 40) : m.t || '' };
+      if (m.w) n.w = [...m.w].filter(x => 'psd'.indexOf(x) < STATES.indexOf(b.s)).join('');
       await kv.put('ord:' + id, r.value || '{}', { metadata: n });
     }
     return json({ ok: true, at: now });
+  }
+  // WhatsApp was opened for this customer: p = packed, s = shipped, d = delivered
+  if (b.action === 'told') {
+    if (!/^(order_\w{6,40}|AT\d{7})$/.test(b.id) || !['packed', 'shipped', 'delivered'].includes(b.s)) return json({ error: 'input' }, 400);
+    const r = await kv.getWithMetadata('ord:' + b.id), m = r.metadata || {}, w = m.w || '', x = b.s[0];
+    if (!w.includes(x)) await kv.put('ord:' + b.id, r.value || '{}', { metadata: { ...m, w: w + x } });
+    return json({ ok: true });
   }
   if (b.action === 'add') {
     const no = 'AT' + Date.now().toString().slice(-7), o = { ts: Date.now(), amt: Math.max(0, Math.round(+b.amt || 0)), name: t(b.name, 80), phone: t(b.phone, 20).replace(/\D/g, '').slice(-10), addr: t(b.addr, 300), pin: t(b.pin, 6), items: String(b.items || '').toUpperCase().split(/[\n,;]+/).map(x => t(x, 60)).filter(Boolean).slice(0, 40).map(x => { const m = x.match(/^(.*?)(?:\s*X\s*(\d{1,3}))?$/); return { c: m[1].trim(), z: '', q: +(m[2] || 1) }; }) };

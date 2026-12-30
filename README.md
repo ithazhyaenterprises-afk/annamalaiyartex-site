@@ -69,5 +69,8 @@ The "Similar" button on every photo (`simBtn`, page `similar`) shows other desig
 Pages for Google in `guide/` (English) and `guide/ta/` (Tamil). The words are in `tools/guide_text.py`; `python3 tools/make_guide.py` makes the pages, the "Saree guide" row of `index.html` and `sitemap.xml`. Do not edit the pages by hand. The gift pack price (₹30), 5.5 m + 0.8 m and the 2 days for damage are written in the text: change them there too. Links such as `/#c=softsilk` open a collection of the shop.
 Owner said no (30 Dec 2026): how to wear a saree, how to tie a vesti.
 
+## WhatsApp to the customer
+On the Orders page, Mark packed, Mark shipped (also a changed tracking number) and Mark delivered open WhatsApp with the message ready; the owner presses Send. Words: `waText` in `orders/index.html`, with a Tamil line for Tamil Nadu pincodes. "Customer not told yet" / "WhatsApp opened" comes from `w` in the order's KV metadata (action `told`; p, s, d). We cannot see whether Send was really pressed. Fully automatic sending needs the paid WhatsApp Cloud API of Meta.
+
 ## Contact for complaints
 The name is in `CFG.officer`. The direct phone number is typed on the Orders page (bottom of the order list) and kept in KV (`adm:help`); `/api/pay` action `track` gives it only together with a real order. Never write it in this repository.
