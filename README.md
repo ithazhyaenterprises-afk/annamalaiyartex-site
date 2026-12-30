@@ -45,3 +45,7 @@ Page `#page=family-G` (letters R M P O Y G B V): sarees, vesti shirts, kids dhot
 - Nothing shows until the owner presses "Show on website" in Reviews on the Orders page (`/api/orders`, action `review`). There the owner can also hide, reply or delete.
 - KV: `rv:<order>:<code>` (review), `rvp:<id>` (photo, made small on the phone), `rvpub` (what the website shows, without order number or phone).
 - Link for customers: `/#review=AT1234567`. "WhatsApp customer" on a delivered order sends it.
+
+## Saree details
+Told by the owner on 30 Dec 2026: saree 5.5 m plus a 0.8 m blouse piece (`sareeLength`, `blouseLength`), zari work (ordinary zari, not real silver or gold: the page says only "Zari", never write pure or real zari), semi silk (silk collections) or silk cotton (Kollam, Poontamil, Digital Print, Ruthratcham, Kalamkari). Narayana Cotton is "Cotton" from its name. A combo takes the fabric of the saree inside it.
+In `index.html`: `FABS` = fabric per collection, `DSG` = design words and border per design, seen on the photos (also used by the search). A new collection needs its fabric in `FABS`; a new design needs a line in `DSG`.
