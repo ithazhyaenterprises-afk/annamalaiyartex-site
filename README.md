@@ -30,3 +30,9 @@ Vesti shirts get a row in Sheet1 the first time their stock, price or discount i
 ## One design, many colours
 `FAMS` in `index.html` lists the codes that are the same design in other colours (`[design, codes, search words]`). The shop shows one card per design with its colours under the main photo; the product page shows all colours, and the same saree as a couple combo when there is one. Vesti shirts are grouped by style, Pattu Paavadai by age, Kids Dhoti Shirt as one card (age is chosen on its page).
 Small colour photos are in `img/t/` (132 x 132, same file name as in `img/`). A new product needs one too, and its number added to its design in `FAMS`.
+
+## Easy shopping
+- Photo buttons (`#quick`, pictures in `img/q/`) and the sarees come first; on phones the big banner is moved below them.
+- `COLR` in `index.html` holds the colours of every product, in code order: R red, M maroon, P pink, O orange, Y yellow, G green, B blue, V purple, N brown, K black/grey, W white. A new product needs its letter added at the end of its list (Kids Dhoti: one entry per 16 photos).
+- `smart()` understands colours, kinds ("combo", "vesti", "wedding") and "under 1000" in English, Tamil and other languages; voice search uses it too.
+- Buy Now on a card goes straight to the address or payment when it is the only item in the cart.
