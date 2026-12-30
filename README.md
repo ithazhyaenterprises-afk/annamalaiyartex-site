@@ -72,5 +72,12 @@ Owner said no (30 Dec 2026): how to wear a saree, how to tie a vesti.
 ## WhatsApp to the customer
 On the Orders page, Mark packed, Mark shipped (also a changed tracking number) and Mark delivered open WhatsApp with the message ready; the owner presses Send. Words: `waText` in `orders/index.html`, with a Tamil line for Tamil Nadu pincodes. "Customer not told yet" / "WhatsApp opened" comes from `w` in the order's KV metadata (action `told`; p, s, d). We cannot see whether Send was really pressed. Fully automatic sending needs the paid WhatsApp Cloud API of Meta.
 
+## Product pages, Google free listing, Meta catalogue
+- Every product has its own address `/p/AT-SFS-01` (`functions/p/[code].js`): the shop page with this product's name, photo, price and schema.org data at the top. Old links with `#p=` still work. `index.html` has `<base href="/">`; use `pUrl(p)` / `pLink(p)` for links.
+- Someone who comes straight to a product sees the product first and the offer poster after closing it. Google does not accept a pop-up that covers the product.
+- `/products.txt` (`functions/products.txt.js`) is the product list for Google Merchant Center and Meta: price and stock from the Google Sheet each time, same rule as payments (`rate()` in `functions/api/pay.js`). Products without a price are left out.
+- `/gimg/...` is the same photo with the IPTC mark "made with AI" that Google asks for (not on Digital Print, those are real photos).
+- Words, colours and sizes: `data/feed.json`, made by `python3 tools/make_feed.py` together with `sitemap-products.xml`. Run it after adding or changing products (after `make_price.py`).
+
 ## Contact for complaints
 The name is in `CFG.officer`. The direct phone number is typed on the Orders page (bottom of the order list) and kept in KV (`adm:help`); `/api/pay` action `track` gives it only together with a real order. Never write it in this repository.

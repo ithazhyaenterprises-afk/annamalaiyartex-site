@@ -65,22 +65,27 @@ export async function sheetData(env) {
   return out;
 }
 
+// The price rule, used for payments, product pages (/p/...) and the product list for Google (/products.txt).
+export const offerNow = env => { const o = PRICES.offer, now = env.NOW ? Date.parse(env.NOW) : Date.now(); return o && now >= Date.parse(o.start) && now < Date.parse(o.end) ? o : null; };
+export function rate(code, z, S, on) {
+  const p = PRICES.items[code], row = S.rows.get(code), b = p.r && p.r.find(x => +(z || p.a) >= x[0] && +(z || p.a) <= x[1]);
+  const base = b ? b[2] : (row && row.price) || p.b, d0 = Math.max((row && row.d != null ? row.d : p.k === 'v' ? S.v : p.k === 'c' ? 0 : S.s) || 0, on), d = d0 > 0 && d0 < 90 ? d0 : 0;
+  return { base, each: d ? Math.round(base * (1 - d / 100)) : base, gone: S.ok && !!p.h && !row, stock: row ? row.stock : null };
+}
+
 async function priceCart(items, env) {
   if (!Array.isArray(items) || !items.length || items.length > 60) throw new Error('items');
-  const S = await sheetData(env), o = PRICES.offer, now = env.NOW ? Date.parse(env.NOW) : Date.now();
-  const on = o && now >= Date.parse(o.start) && now < Date.parse(o.end) ? o.pct : 0;
+  const S = await sheetData(env), on = (offerNow(env) || { pct: 0 }).pct;
   let sum = 0; const lines = [], rates = [], used = {};
   for (const i of items) {
-    const code = String(i.c || '').toUpperCase(), q = Math.floor(+i.q), p = PRICES.items[code], row = S.rows.get(code);
+    const code = String(i.c || '').toUpperCase(), q = Math.floor(+i.q), p = PRICES.items[code];
     if (!p || !(q > 0 && q <= 100)) throw new Error('items');
-    if (S.ok && p.h && !row) throw new Error('gone');
+    const z = String(i.z || '').slice(0, 6), { base, each, gone, stock } = rate(code, z, S, on);
+    if (gone) throw new Error('gone');
     used[code] = (used[code] || 0) + q;
-    if (row && row.stock != null && used[code] > row.stock) throw new Error('stock');
-    const z = String(i.z || '').slice(0, 6), b = p.r && p.r.find(x => +(z || p.a) >= x[0] && +(z || p.a) <= x[1]);
-    const base = b ? b[2] : (row && row.price) || p.b;
+    if (stock != null && used[code] > stock) throw new Error('stock');
     if (!(base > 0)) throw new Error('price');
-    const d0 = Math.max((row && row.d != null ? row.d : p.k === 'v' ? S.v : p.k === 'c' ? 0 : S.s) || 0, on), d = d0 > 0 && d0 < 90 ? d0 : 0;
-    const each = d ? Math.round(base * (1 - d / 100)) : base; sum += each * q; rates.push(each);
+    sum += each * q; rates.push(each);
     lines.push(`${code}${z ? ' ' + (p.k === 'c' ? 'Age ' : 'Size ') + z.replace(/[^\w.-]/g, '') : ''} x${q}`);
   }
   return { sum, text: lines.join('; '), rates: rates.join(',') };

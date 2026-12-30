@@ -34,7 +34,7 @@ def links(b, l):
     def ph(m):
         o = ''
         for c in m[1].split():
-            n, im, cat = items[c]; n = re.sub(r' – Design.*', '', n); o += f'<a href="/#p={c}"><img src="/{im}" alt="{html.escape(n)} {c}" loading="lazy" width="800" height="800"><span><b>{html.escape(n)}</b>{c}</span></a>'
+            n, im, cat = items[c]; n = re.sub(r' – Design.*', '', n); o += f'<a href="/p/{c}"><img src="/{im}" alt="{html.escape(n)} {c}" loading="lazy" width="800" height="800"><span><b>{html.escape(n)}</b>{c}</span></a>'
         return f'<div class="ph">{o}</div>'
     b = re.sub(r'\{P:([^}]*)\}', ph, b); assert '{' not in b, b[b.index('{'):][:60]; return b.strip()
 def shell(l, path, title, desc, img, body, ld, wide=False, kind='article'):
