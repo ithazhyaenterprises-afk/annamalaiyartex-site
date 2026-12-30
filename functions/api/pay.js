@@ -224,7 +224,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       const e = String(b.edit || ''), rec = env.UTR_KV && await env.UTR_KV.get('adm:pw', 'json'); let at = 0; try { at = JSON.parse(e).t; } catch { }
       return json({ ok: !!rec && Math.abs(Date.now() - at) < 300000 && same(await sign(rec, 'edit' + e), b.sig || '') });
     }
-    if (b.action === 'track') return json(await track(env, b));
+    if (b.action === 'track') { const r = await track(env, b); if (r.found && env.UTR_KV) r.help = await env.UTR_KV.get('adm:help', { type: 'json', cacheTtl: 300 }); return json(r); }
     if (b.action === 'points') { const w = await points(env, b, String(b.now || '')); return json(w.found ? { found: true, bal: w.bal } : { found: false }); }
     const oid = String(b.order || '');
     if (!/^order_\w{6,40}$/.test(oid)) return json({ error: 'input' }, 400);

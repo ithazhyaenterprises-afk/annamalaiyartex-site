@@ -3,7 +3,7 @@
 import PRICES from '../../data/price.json';
 import { rzp, isTest, itemsOf, sheetData, STOCK_URL } from './pay.js';
 import { hex, same, sign } from '../_lib/auth.js';
-import { vapid, sendAlerts, okEndpoint } from '../_lib/push.js';
+import { vapid, sendAlerts, okEndpoint, devices } from '../_lib/push.js';
 import { KEY, decide, allReviews, photo } from '../_lib/reviews.js';
 import { earn } from '../_lib/points.js';
 
@@ -86,7 +86,7 @@ export async function onRequestGet({ request, env }) {
   if (P.get('reviews')) return json(await allReviews(env.UTR_KV));
   if (P.get('rphoto')) return photo(env.UTR_KV, P.get('rphoto'));
   const days = Math.min(180, Math.max(1, +P.get('days') || 30));
-  try { return json({ ...(await list(env, days)), test: isTest(env), now: Date.now() }); }
+  try { return json({ ...(await list(env, days)), dev: await devices(env.UTR_KV), help: await env.UTR_KV.get('adm:help', 'json'), test: isTest(env), now: Date.now() }); }
   catch (e) { console.error('orders:', e.status || '', e.message); return json({ error: 'gateway', why: e.status || 'network' }, 502); }
 }
 
@@ -124,12 +124,18 @@ export async function onRequestPost({ request, env }) {
     return v ? json({ ok: true, review: v }) : json({ error: 'gone' }, 404);
   }
 
+  // the person customers can call about a problem; shown only to someone who has an order (action "track" in pay.js)
+  if (b.action === 'help') {
+    const n = t(b.name, 60), p = t(b.phone, 20).replace(/\D/g, '').slice(-10);
+    if (!n || !/^[6-9]\d{9}$/.test(p)) return json({ error: 'input' }, 400);
+    await kv.put('adm:help', JSON.stringify({ n, p })); return json({ ok: true, help: { n, p } });
+  }
   if (b.action === 'push-key') return json({ key: (await vapid(kv)).pub });
   if (b.action === 'push-on' || b.action === 'push-off') {
     if (!okEndpoint(env, b.endpoint)) return json({ error: 'input' }, 400);
     if (b.action === 'push-on' && (await vapid(kv)).pub !== b.key) return json({ error: 'again' }, 409);
     const L = ((await kv.get('adm:push', 'json')) || []).filter(x => x.e !== b.endpoint);
-    if (b.action === 'push-on') L.push({ e: b.endpoint, ts: Date.now() });
+    if (b.action === 'push-on') L.push({ e: b.endpoint, ts: Date.now(), n: t(b.name, 20) });
     await kv.put('adm:push', JSON.stringify(L.slice(-10)));
     return json({ ok: true });
   }

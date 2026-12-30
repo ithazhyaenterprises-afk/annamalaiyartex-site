@@ -15,6 +15,7 @@ export async function vapid(kv) {
   return v;
 }
 
+export const devices = async kv => ((await kv.get('adm:push', 'json')) || []).map(x => x.n || '');
 // Sends the alert to every device. Returns { sent, failed }.
 export async function sendAlerts(env, only) {
   const kv = env.UTR_KV, subs = (await kv.get('adm:push', 'json')) || [], list = only ? subs.filter(s => s.e === only) : subs;

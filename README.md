@@ -47,7 +47,7 @@ Page `#page=family-G` (letters R M P O Y G B V): sarees, vesti shirts, kids dhot
 - Link for customers: `/#review=AT1234567`. "WhatsApp customer" on a delivered order sends it.
 
 ## Saree details
-Told by the owner on 30 Dec 2026: saree 5.5 m plus a 0.8 m blouse piece (`sareeLength`, `blouseLength`), zari work (ordinary zari, not real silver or gold: the page says only "Zari", never write pure or real zari), semi silk (silk collections) or silk cotton (Kollam, Poontamil, Digital Print, Ruthratcham, Kalamkari). Narayana Cotton is "Cotton" from its name. A combo takes the fabric of the saree inside it.
+Told by the owner on 30 Dec 2026: saree 5.5 m plus a 0.8 m blouse piece (`sareeLength`, `blouseLength`), zari work (ordinary zari, not real silver or gold: the page says only "Zari", never write pure or real zari), semi silk (silk collections) or silk cotton (Kollam, Poontamil, Digital Print, Ruthratcham, Kalamkari). Narayana Cotton and Kids Dhoti Shirt are cotton, Pattu Paavadai is semi silk. A combo takes the fabric of the saree inside it.
 In `index.html`: `FABS` = fabric per collection, `DSG` = design words and border per design, seen on the photos (also used by the search). A new collection needs its fabric in `FABS`; a new design needs a line in `DSG`.
 
 ## Points
@@ -61,3 +61,6 @@ In `index.html`: `FABS` = fabric per collection, `DSG` = design words and border
 
 ## Search by photo
 `photo.js` compares the customer's photo with `data/photo.bin` on the phone itself; nothing is uploaded. First "is it one of our photos" (also screenshots, forwarded and cut photos), then the nearest colours; the customer can tap the saree to choose the colour. After adding product photos run `python3 tools/make_photo.py`.
+
+## Contact for complaints
+The name is in `CFG.officer`. The direct phone number is typed on the Orders page (bottom of the order list) and kept in KV (`adm:help`); `/api/pay` action `track` gives it only together with a real order. Never write it in this repository.
