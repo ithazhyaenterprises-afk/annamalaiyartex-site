@@ -157,6 +157,8 @@ The check of `/api/pay` also starts `sweep()`, so a payment from a closed page i
 - Measured on a slow phone (4x slower, 3.2 Mbit): largest picture of an Instagram visitor 3.2 s before, 1.1 s after (31 Dec 2026).
 
 ## A second photo for a saree
+A third photo is `<name>-3.jpg`, added in the same `EXTRA` line. Model photos can leave out the border: compare the blouse print and colour too before adding a saree as new (AT-KMK-05 and 08 were the same sarees as AT-KMK-02 and 01, joined on 31 Dec 2026; those two numbers stay unused).
+
 1. Save the opened-saree photo as `img/hq/<name>-2.jpg` (big) and `img/<name>-2.jpg` (800 x 800).
 2. Add the product id to `EXTRA` in `index.html`.
 3. Run `python3 tools/make_small.py`, `python3 tools/make_photo.py` and `python3 tools/make_feed.py` (the price lists then get both photos).

@@ -40,8 +40,8 @@ for p in P:
     x.update(t=t[:150], c=col); x['m'] = fab
     g = p['fam'] or p['cf']; key = (g, col, x['z'])
     if g and key not in seen: seen[key] = c; x['f'] = g
-    two = re.sub(r'\.jpg$', '-2.jpg', x['i'])  # second photo (saree opened, with the blouse piece)
-    if os.path.exists(os.path.join(root, two)): x['j'] = [two]
+    more = [y for y in (re.sub(r'\.jpg$', f'-{n}.jpg', x['i']) for n in (2, 3)) if os.path.exists(os.path.join(root, y))]  # second and third photo
+    if more: x['j'] = more
     OUT[c] = {k: v for k, v in x.items() if v}
 assert len(OUT) == len(P) and len({v['t'] + k for k, v in OUT.items()}) == len(P)
 json.dump({'items': OUT}, open(os.path.join(root, 'data', 'feed.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
