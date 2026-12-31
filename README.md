@@ -78,7 +78,7 @@ On the Orders page, Mark packed, Mark shipped (also a changed tracking number) a
 - `/products.txt` (`functions/products.txt.js`) is the product list for Google Merchant Center and Meta: price and stock from the Google Sheet each time, same rule as payments (`rate()` in `functions/api/pay.js`). Products without a price are left out.
 - Pinterest account: the tag `p:domain_verify` in `index.html` proves that the website is ours; do not remove it.
 - `/pinterest.tsv` is the same list for Pinterest ("in stock" with a space, `free_shipping_label`, links with `?utm_source=pinterest`).
-- `/gimg/...` is the same photo with the IPTC mark "made with AI" that Google asks for (not on Digital Print 01 to 62, those are real photos).
+- `/gimg/...` is the same photo with the IPTC mark "made with AI" that Google asks for (not on Digital Print, those are real photos).
 - Words, colours and sizes: `data/feed.json`, made by `python3 tools/make_feed.py` together with `sitemap-products.xml`. Run it after adding or changing products (after `make_price.py`).
 
 `/returns/` is the return policy as its own page for Google Merchant Center (made by `tools/make_guide.py`); keep its words the same as `PAGES.returns` in `index.html` and as the policy typed in Merchant Center.
@@ -163,6 +163,6 @@ The check of `/api/pay` also starts `sweep()`, so a payment from a closed page i
 
 ## A new saree in a collection
 1. Photos `img/`, `img/hq/`, `img/t/` with the next number; add the `hq` name to `HQ`.
-2. In `index.html`: `n` (and `prices`, when the price is different) in `CATS`, the colour letters at the end of its list in `COLR`, its design in `FAMS` and `DSG`. When the fabric is different from the collection, put it in `FABX` (`semi`, `sc`, `cot`, or empty when not known).
+2. In `index.html`: `n` (and `prices`, when the price is different) in `CATS`, the colour letters at the end of its list in `COLR`, its design in `FAMS` and `DSG`. The fabric of a collection is in `FABS`; Fancy Saree is not there yet (the page says ask us). A new collection also needs a line in `CATS`, `CODE`, `OCC`, `COL` in `functions/api/ask.js` and `PAGES` in `orders/index.html`.
 3. Run `make_price.py`, `make_small.py`, `make_photo.py`, `make_feed.py`.
 4. Add a row in the Google Sheet (code, collection, name, price). Without a row the saree stays hidden. Never type in the Photo column: one formula fills the whole column, and anything typed there hides all photos in the Sheet.

@@ -11,7 +11,7 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, ' ').replace(/ +/g, ' ').trim().slice(0, n);
 
 const KIND = ['saree', 'combo', 'vesti', 'girl', 'boy'];
-const COL = ['royal', 'wedding', 'spacesilk', 'kalamkari', 'banarasi', 'kubera', 'digital', 'tissuewed', 'vairaoosisoft', 'vairaoosi', 'ruthratcham', 'kollam', 'poontamil', 'narayana', 'softsilk'];
+const COL = ['royal', 'wedding', 'spacesilk', 'kalamkari', 'banarasi', 'kubera', 'digital', 'fancy', 'tissuewed', 'vairaoosisoft', 'vairaoosi', 'ruthratcham', 'kollam', 'poontamil', 'narayana', 'softsilk'];
 const COLOUR = { red: 'R', maroon: 'M', pink: 'P', orange: 'O', yellow: 'Y', green: 'G', blue: 'B', purple: 'V', brown: 'N', black: 'K', white: 'W' };
 const FOR = ['wedding', 'festival', 'daily'], FAB = { 'semi silk': 'semi', 'silk cotton': 'sc', cotton: 'cot' };
 const MOTIF = ['elephant', 'horse', 'flower', 'bird', 'rose', 'leaf', 'checks', 'stripe', 'temple', 'butta', 'mango', 'dancer', 'peacock', 'lotus', 'tree'];
@@ -53,7 +53,7 @@ Facts:
 - Online payment only: UPI (GPay, PhonePe, Paytm), cards, net banking through Razorpay. No cash on delivery.
 - No returns. A damaged item is exchanged when it is reported on WhatsApp within 2 days of delivery with a full unboxing video.
 - Every saree is 5.5 m plus a 0.8 m blouse piece that is not stitched. No ready-stitched sarees, no fall/pico work, no sarees woven in a colour of the customer's choice.
-- Fabric: semi silk (soft silk, vairaoosi, wedding, royal, kubera, tissue wedding, space silk, banarasi, girls' pavadai), silk cotton (kollam, poontamil, digital print, ruthratcham, kalamkari; not known for AT-DPS-63 to AT-DPS-67, ask on WhatsApp), cotton (narayana cotton, boys' dhoti shirts). None of them is pure silk. Say only "zari"; when a customer asks if it is real gold or silver zari, say it is not.
+- Fabric: semi silk (soft silk, vairaoosi, wedding, royal, kubera, tissue wedding, space silk, banarasi, girls' pavadai), silk cotton (kollam, poontamil, digital print, ruthratcham, kalamkari), cotton (narayana cotton, boys' dhoti shirts). Fancy Saree: fabric not known, ask on WhatsApp. None of them is pure silk. Say only "zari"; when a customer asks if it is real gold or silver zari, say it is not.
 - Care: dry wash for the first wash. Semi silk: dry wash is the safest. Silk cotton: cold water and mild liquid by hand. Cotton: easy hand wash, dark colours separately the first two times. Always dry in the shade.
 - Shirt sizes 36, 38, 40, 42, 44 (chest in inches 34-36, 36-38, 38-40, 40-42, 42-44). Girls' pavadai: ages 1 to 13. Boys' dhoti shirts: ages 1 to 16.
 - Family matching colours, search by photo, search by voice, gift pack with a message (30 rupees extra) and points on every order are on the website.
