@@ -11,7 +11,7 @@ const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f
 const WAIT = 5 * 864e5, MAXP = 3, MAXB = 450000, TRIES = 5;
 
 // Delivered, or sent 2 days ago, or an order 5 days old (the owner may forget to mark it).
-const mayWrite = r => r.s === 'delivered' || (r.s === 'shipped' && Date.now() - ((r.h || {}).shipped || 0) > 2 * 864e5) || (r.s !== 'cancelled' && Date.now() - r.ts > WAIT);
+const mayWrite = r => r.s === 'delivered' || (r.s === 'shipped' && Date.now() - ((r.h || {}).shipped || 0) > 2 * 864e5) || (r.s !== 'cancelled' && r.s !== 'test' && Date.now() - r.ts > WAIT);
 const codesOf = r => [...new Set(r.items.map(i => i.c))].filter(c => PRICES.items[c]).slice(0, 20);
 const find = (env, b) => track(env, b.order ? { order: String(b.order) } : { id: b.id, phone: b.phone });
 

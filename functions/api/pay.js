@@ -112,7 +112,7 @@ export async function track(env, b) {
   const f = await locate(env, b); if (!f) return { found: false };
   const { o, key, hand } = f;
   const m = (env.UTR_KV && (await env.UTR_KV.getWithMetadata('ord:' + key)).metadata) || {};
-  return { found: true, id: hand ? key : o.receipt, ts: hand ? hand.ts : o.created_at * 1000, pin: hand ? hand.pin : (o.notes || {}).pincode || '', s: m.s || 'new', courier: m.c || '', track: m.t || '', link: m.t ? courierLink(m.c) : '', h: m.h || {}, items: (hand ? hand.items : itemsOf(o.notes || {})).map(i => ({ c: i.c, z: i.z, q: i.q })) };
+  return { found: true, id: hand ? key : o.receipt, ts: hand ? hand.ts : o.created_at * 1000, pin: hand ? hand.pin : (o.notes || {}).pincode || '', s: m.s === 'test' ? 'cancelled' : m.s || 'new', courier: m.c || '', track: m.t || '', link: m.t ? courierLink(m.c) : '', h: m.h || {}, items: (hand ? hand.items : itemsOf(o.notes || {})).map(i => ({ c: i.c, z: i.z, q: i.q })) };
 }
 // Points of the customer who made this earlier order. "now" = the order being made, its own points are not counted as used.
 const goods = o => o.amount / 100 - (+(o.notes || {}).gift || 0);

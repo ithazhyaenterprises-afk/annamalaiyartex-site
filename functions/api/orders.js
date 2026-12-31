@@ -9,7 +9,7 @@ import { earn } from '../_lib/points.js';
 
 // SHA-256 of the one-time code that lets the owner choose the password. New code = new hash here; the code itself is never stored.
 const SETUP = '3a47ede45ac4375340f1ea82c65ae5051d09a202b971050a5cb5a83c55bbbb2a';
-const STATES = ['new', 'packed', 'shipped', 'delivered', 'cancelled'];
+const STATES = ['new', 'packed', 'shipped', 'delivered', 'cancelled', 'test']; // test = our own trial order: kept in Razorpay, not shown or counted here. Set it back to 'new' to see it again
 const json = (o, s = 200, h = {}) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...h } });
 const enc = new TextEncoder();
 const sha = async t => hex(await crypto.subtle.digest('SHA-256', enc.encode(t)));
@@ -37,12 +37,13 @@ async function list(env, days) {
     for (const o of l) {
       const n = o.notes || {};
       if (!/^AT\d{7}$/.test(o.receipt || '') || !(o.amount_paid > 0 || o.status === 'paid')) continue;
+      if ((st.get(o.id) || {}).s === 'test') continue;
       out.push({ id: o.id, no: o.receipt, ts: o.created_at * 1000, amt: o.amount / 100, name: n.name || '', phone: n.phone || '', addr: n.address || '', pin: n.pincode || '', items: withRates(itemsOf(n), n.rates), gift: +n.gift || 0, gm: n.gift_msg || '', pts: +n.points || 0, got: earn(o.amount / 100 - (+n.gift || 0)), ...pick(st.get(o.id)) });
     }
     if (l.length < 100) break;
     more = p === 9;
   }
-  const hand = [...st].filter(([k, m]) => /^AT\d{7}$/.test(k) && (m.ts || 0) >= from * 1000).slice(0, 300);
+  const hand = [...st].filter(([k, m]) => /^AT\d{7}$/.test(k) && m.s !== 'test' && (m.ts || 0) >= from * 1000).slice(0, 300);
   for (const [k, m] of hand) { const v = await env.UTR_KV.get('ord:' + k, 'json'); if (v) out.push({ got: earn(v.amt), ...v, id: k, no: k, hand: true, ...pick(m) }); }
   return { orders: out.sort((a, b) => b.ts - a.ts), more };
 }
