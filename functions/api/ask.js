@@ -17,7 +17,10 @@ const FOR = ['wedding', 'festival', 'daily'], FAB = { 'semi silk': 'semi', 'silk
 const MOTIF = ['elephant', 'horse', 'flower', 'bird', 'rose', 'leaf', 'checks', 'stripe', 'temple', 'butta', 'mango', 'dancer', 'peacock', 'lotus', 'tree'];
 const GO = ['track', 'orders', 'shipping', 'returns', 'sizes', 'wholesale', 'points', 'whatsapp'];
 
-function rules(env, x, code) {
+// the letters the customer typed in decide the letters of the answer
+const LETTERS = [[/[\u0b80-\u0bff]/, 'Tamil, in Tamil letters'], [/[\u0900-\u097f]/, 'Hindi, in Hindi letters'], [/[\u0c00-\u0c7f]/, 'Telugu, in Telugu letters'], [/[\u0c80-\u0cff]/, 'Kannada, in Kannada letters'], [/[\u0d00-\u0d7f]/, 'Malayalam, in Malayalam letters']];
+const tongue = q => (LETTERS.find(x => x[0].test(q)) || [0, 'English when the message is English; when it is Tamil (or another language) typed in English letters, answer in that same way'])[1];
+function rules(env, x, code, q) {
   const o = offerNow(env);
   return `You are the AI helper on the website of ANNAMALAIYAAR TEX, a saree maker in Elampillai, Salem, Tamil Nadu, India.
 Reply with ONE JSON object and nothing else: {"say":"...","find":{...} or null,"go":"..."}
@@ -57,7 +60,7 @@ Facts:
 - Shop: #15/165-A, Salem Main Road, Elampillai, Salem 637502. Open 9 am to 9 pm every day, Sunday too. WhatsApp 90806 90940.
 - Wholesale for shops and resellers: go "wholesale".
 - We deliver in India. Whether we can send to another country: ask on WhatsApp.
-${o ? `- Mega Offer now: ${o.pct}% off all products till ${o.to}. The prices on the website already have it.` : '- No sale is running now.'}${x ? `\nThe customer is looking at this product: ${x.t} (${code}). ${x.d} "This" and "it" mean this product.` : ''}`;
+${o ? `- Mega Offer now: ${o.pct}% off all products till ${o.to}. The prices on the website already have it.` : '- No sale is running now.'}${x ? `\nThe customer is looking at this product: ${x.t} (${code}). ${x.d} "This" and "it" mean this product.` : ''}\n\nWrite "say" in ${tongue(q)}.`;
 }
 
 function read(text) {
@@ -106,7 +109,7 @@ export async function onRequestPost({ request, env }) {
   if (await tooMany(request)) return json({ error: 'wait' }, 429);
   const code = /^AT-[A-Z0-9]{2,4}-\d{1,4}$/.test(b.c || '') ? b.c : '';
   const hist = (Array.isArray(b.h) ? b.h.slice(-6) : []).map(x => ({ role: x && x.r === 'a' ? 'assistant' : 'user', content: clean(x && x.t, 300) })).filter(x => x.content);
-  const messages = [{ role: 'system', content: rules(env, code && LIST.items[code], code) }, ...hist.map(x => (x.role === 'assistant' ? { ...x, content: JSON.stringify({ say: x.content }) } : x)), { role: 'user', content: q }];
+  const messages = [{ role: 'system', content: rules(env, code && LIST.items[code], code, q) }, ...hist.map(x => (x.role === 'assistant' ? { ...x, content: JSON.stringify({ say: x.content }) } : x)), { role: 'user', content: q }];
   const run = env.AI_BASE ? (m, i) => fetch(env.AI_BASE + m, { method: 'POST', body: JSON.stringify(i) }).then(r => r.json()) : (m, i) => env.AI.run(m, i);
   let last = '';
   for (const m of MODELS) {
