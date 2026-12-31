@@ -126,3 +126,9 @@ Someone who left products in the cart and comes back 30 minutes later or more se
 ## Bing and IndexNow
 Bing Webmaster Tools is open since 31 Dec 2026 (owner's Google login). `BingSiteAuth.xml` and the `msvalidate.01` tag in `index.html` must stay. Both sitemaps are there. `llms.txt` is a short summary of the shop for AI search; keep it true when prices, delivery or policies change.
 `/api/orders`, action `indexnow` (owner login needed) sends every page of both sitemaps to IndexNow, which passes them to Bing and others. The key is public by design: the file `<key>.txt` in this folder must stay. Run it after adding products: log in to the Orders page and send `{action:'indexnow'}`.
+
+## AI helper ("Ask AI")
+Cloudflare Workers AI, binding `AI` in the Pages settings (added 31 Dec 2026). Free plan: 10,000 units a day, about 400 questions; then it stops until 5:30 am and never costs money while the account stays on the free plan.
+- `functions/api/ask.js`: the rules and the shop's facts (`rules`). Change the facts there when delivery, sizes, fabric, policy or contact change. The AI never writes prices: `tidy` removes any sentence with an amount that is not the customer's own, and the product list comes from our own data (`askFind` in `index.html`).
+- If it does not answer, the chat uses the normal search and shows the WhatsApp button. Questions are not stored; Clarity does not see the chat (events `AskOpen`, `AskSent` only).
+- It is on the home page (left button), on every product page and when a search finds nothing.

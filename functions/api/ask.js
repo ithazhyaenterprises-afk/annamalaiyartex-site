@@ -4,6 +4,7 @@
 // by the AI: it returns a filter ("find") and the website shows the real products. Questions are not stored.
 import { hex } from '../_lib/auth.js';
 import { offerNow } from './pay.js';
+import LIST from '../../data/feed.json';
 
 const MODELS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/zai-org/glm-4.7-flash'];
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -13,17 +14,18 @@ const KIND = ['saree', 'combo', 'vesti', 'girl', 'boy'];
 const COL = ['royal', 'wedding', 'spacesilk', 'kalamkari', 'banarasi', 'kubera', 'digital', 'tissuewed', 'vairaoosisoft', 'vairaoosi', 'ruthratcham', 'kollam', 'poontamil', 'narayana', 'softsilk'];
 const COLOUR = { red: 'R', maroon: 'M', pink: 'P', orange: 'O', yellow: 'Y', green: 'G', blue: 'B', purple: 'V', brown: 'N', black: 'K', white: 'W' };
 const FOR = ['wedding', 'festival', 'daily'], FAB = { 'semi silk': 'semi', 'silk cotton': 'sc', cotton: 'cot' };
-const MOTIF = ['elephant', 'horse', 'flower', 'bird', 'rose', 'leaf', 'checks', 'stripe', 'temple', 'butta', 'mango', 'dancer'];
-const GO = ['track', 'orders', 'shipping', 'returns', 'sizes', 'wholesale', 'points', 'offer', 'whatsapp'];
+const MOTIF = ['elephant', 'horse', 'flower', 'bird', 'rose', 'leaf', 'checks', 'stripe', 'temple', 'butta', 'mango', 'dancer', 'peacock', 'lotus', 'tree'];
+const GO = ['track', 'orders', 'shipping', 'returns', 'sizes', 'wholesale', 'points', 'whatsapp'];
 
-function rules(env) {
+function rules(env, x, code) {
   const o = offerNow(env);
   return `You are the AI helper on the website of ANNAMALAIYAAR TEX, a saree maker in Elampillai, Salem, Tamil Nadu, India.
 Reply with ONE JSON object and nothing else: {"say":"...","find":{...} or null,"go":"..."}
 
 say: 1 to 3 short, warm sentences in the SAME language and SAME letters as the customer's last message (Tamil letters -> Tamil letters; Tamil typed in English letters -> the same style; English -> English; Hindi, Telugu, Kannada, Malayalam likewise). No links, no lists, no markdown.
+Examples: "saree irukka?" is Tamil in English letters, so answer like "Aama, irukku."; "is this pure silk?" is English, so answer in English.
 find: only when the customer wants to see or choose products, else null. The website shows matching products with photo, live price and stock below your words. All keys are optional, use only what the customer said:
-  kind: ${KIND.join(' | ')}  (combo = saree with matching vesti and shirt for a couple; vesti = men's vesti/dhoti and shirt set; girl = girls' pattu pavadai; boy = boys' dhoti shirt)
+  kind: ${KIND.join(' | ')}  (combo = saree with matching vesti and shirt for a couple; vesti = men's vesti/dhoti and shirt set; girl = girls' pattu pavadai, always use it for pavadai/skirt or a dress for a daughter; boy = boys' dhoti shirt, for a son)
   collection: ${COL.join(' | ')}
   colour: ${Object.keys(COLOUR).join(' | ')}
   max, min: rupees, numbers
@@ -54,8 +56,8 @@ Facts:
 - Family matching colours, search by photo, search by voice, gift pack with a message (30 rupees extra) and points on every order are on the website.
 - Shop: #15/165-A, Salem Main Road, Elampillai, Salem 637502. Open 9 am to 9 pm every day, Sunday too. WhatsApp 90806 90940.
 - Wholesale for shops and resellers: go "wholesale".
-- Selling outside India: ask on WhatsApp.
-${o ? `- Mega Offer now: ${o.pct}% off all products till ${o.to}. The prices on the website already have it.` : '- No sale is running now.'}`;
+- We deliver in India. Whether we can send to another country: ask on WhatsApp.
+${o ? `- Mega Offer now: ${o.pct}% off all products till ${o.to}. The prices on the website already have it.` : '- No sale is running now.'}${x ? `\nThe customer is looking at this product: ${x.t} (${code}). ${x.d} "This" and "it" mean this product.` : ''}`;
 }
 
 function read(text) {
@@ -79,7 +81,7 @@ function tidy(j, asked, offer) {
   }
   // a sentence with an amount or a percentage that is neither the customer's own nor a fact of ours is left out
   const nums = new Set([...(asked.match(/\d[\d,]*/g) || []).map(x => x.replace(/,/g, '')), '30', '1', ...(offer ? [String(offer.pct)] : [])]);
-  const say = clean(j.say, 700).replace(/https?:\/\/\S+/g, '').replace(/[*_#`]/g, '').split(/(?<=[.!?।])\s+/).filter(s => ![...s.matchAll(/(?:₹|\brs\.?|\binr)\s*(\d[\d,]*)|(\d[\d,]*)\s*(?:%|₹|rupees?|rs\b|ரூபா|रुपय|रुपये|రూపా|ರೂಪಾ|രൂപ)/gi)].some(m => !nums.has((m[1] || m[2]).replace(/,/g, '')))).join(' ').slice(0, 480).trim();
+  const say = clean(j.say, 700).replace(/https?:\/\/\S+/g, '').replace(/<[^>]*>/g, '').replace(/[*_#`]/g, '').split(/(?<=[.!?।])\s+/).filter(s => ![...s.matchAll(/(?:₹|\brs\.?|\binr)\s*(\d[\d,]*)|(\d[\d,]*)\s*(?:%|₹|rupees?|rs\b|ரூபா|रुपय|रुपये|రూపా|ರೂಪಾ|രൂപ)/gi)].some(m => !nums.has((m[1] || m[2]).replace(/,/g, '')))).join(' ').slice(0, 480).trim();
   return { say, find: f && Object.keys(out).length ? out : null, go: GO.includes(low(j.go)) ? low(j.go) : '' };
 }
 
@@ -102,8 +104,9 @@ export async function onRequestPost({ request, env }) {
   let b; try { b = await request.json(); } catch { return json({ error: 'body' }, 400); }
   const q = clean(b.q, 300); if (q.length < 1) return json({ error: 'input' }, 400);
   if (await tooMany(request)) return json({ error: 'wait' }, 429);
+  const code = /^AT-[A-Z0-9]{2,4}-\d{1,4}$/.test(b.c || '') ? b.c : '';
   const hist = (Array.isArray(b.h) ? b.h.slice(-6) : []).map(x => ({ role: x && x.r === 'a' ? 'assistant' : 'user', content: clean(x && x.t, 300) })).filter(x => x.content);
-  const messages = [{ role: 'system', content: rules(env) }, ...hist.map(x => (x.role === 'assistant' ? { ...x, content: JSON.stringify({ say: x.content }) } : x)), { role: 'user', content: q }];
+  const messages = [{ role: 'system', content: rules(env, code && LIST.items[code], code) }, ...hist.map(x => (x.role === 'assistant' ? { ...x, content: JSON.stringify({ say: x.content }) } : x)), { role: 'user', content: q }];
   const run = env.AI_BASE ? (m, i) => fetch(env.AI_BASE + m, { method: 'POST', body: JSON.stringify(i) }).then(r => r.json()) : (m, i) => env.AI.run(m, i);
   let last = '';
   for (const m of MODELS) {
