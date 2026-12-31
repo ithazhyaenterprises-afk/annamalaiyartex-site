@@ -148,3 +148,11 @@ Needs the secret `META_TOKEN` in Cloudflare, Settings, Variables and secrets. Wi
 ## UptimeRobot (tells the owner when the site is down)
 Free plan, checks every 5 minutes: the home page, `/api/pay` (must hold `"on":true`) and `/products.txt` (must hold `in_stock`). If one of these addresses or words changes, change it there too, or false alerts come.
 The check of `/api/pay` also starts `sweep()`, so a payment from a closed page is found within about 5 minutes even when nobody is on the site.
+
+## Speed (what loads first)
+- `python3 tools/make_small.py` after adding or changing photos: small WebP copies in `img/m/` (product cards, 480 px) and `img/w/` (logo, poster, family photos). A card without a small copy shows the big photo (`sm()`), so nothing breaks, it is only slower. The product page, Google and WhatsApp still use the big photos.
+- Visitors from Instagram or Facebook see the offer poster before the main script is there (small script after `#ofw`). **A new offer needs its dates and words in three places: `CFG.offer`, `OFT` at the top of the page, and the words inside `#ofw`.** After the offer ends the poster and its photo are not loaded.
+- Fonts are in `fonts/` (Open Font License), no call to Google Fonts from the shop page. The QR library loads only when the UPI QR is shown.
+- `_headers`: photos are kept by the phone for a day, fonts for a year. A photo changed under the same name can show the old one for up to a day.
+- Measured on a slow phone (4x slower, 3.2 Mbit): largest picture of an Instagram visitor 3.2 s before, 1.1 s after (31 Dec 2026).
+
