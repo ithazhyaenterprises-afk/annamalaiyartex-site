@@ -156,3 +156,7 @@ The check of `/api/pay` also starts `sweep()`, so a payment from a closed page i
 - `_headers`: photos are kept by the phone for a day, fonts for a year. A photo changed under the same name can show the old one for up to a day.
 - Measured on a slow phone (4x slower, 3.2 Mbit): largest picture of an Instagram visitor 3.2 s before, 1.1 s after (31 Dec 2026).
 
+## A second photo for a saree
+1. Save the opened-saree photo as `img/hq/<name>-2.jpg` (big) and `img/<name>-2.jpg` (800 x 800).
+2. Add the product id to `EXTRA` in `index.html`.
+3. Run `python3 tools/make_small.py`, `python3 tools/make_photo.py` and `python3 tools/make_feed.py` (the price lists then get both photos).
