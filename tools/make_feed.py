@@ -7,12 +7,12 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=root)); threading.Thread(target=srv.serve_forever, daemon=True).start()
 page = open(os.path.join(root, 'index.html'), encoding='utf8').read(); a = 'window.__AT={'; assert page.count(a) == 1
-page = page.replace(a, 'Object.assign(window,{FABC,DFAB,DSG,I18N,isCombo,SIZES,CFG});' + a)
+page = page.replace(a, 'Object.assign(window,{FABC,FABX,DFAB,DSG,I18N,isCombo,SIZES,CFG});' + a)
 with sync_playwright() as pw:
     b = pw.chromium.launch(); pg = b.new_page(); base = f'http://127.0.0.1:{srv.server_port}/'
     pg.route('**/*', lambda r: r.fulfill(body=page, content_type='text/html') if r.request.url == base else r.continue_() if '127.0.0.1' in r.request.url else r.abort())
     pg.goto(base); pg.wait_for_function('window.__AT')
-    P = pg.evaluate("""()=>__AT.P.map(p=>({c:p.code,n:p.name,cat:p.cat,k:p.kind,kids:!!p.kids,a:p.ageN||0,fam:p.fam||'',cf:p.cf||'',co:p.co||'',combo:isCombo(p),fab:FABC[p.cat]||DFAB[p.dz]||'',g:DSG[p.dz]||DSG[p.code]||{m:[],b:'-'},dz:p.dz||'',base:p.base||0,hide:!!p.hideList}))""")
+    P = pg.evaluate("""()=>__AT.P.map(p=>({c:p.code,n:p.name,cat:p.cat,k:p.kind,kids:!!p.kids,a:p.ageN||0,fam:p.fam||'',cf:p.cf||'',co:p.co||'',combo:isCombo(p),fab:p.code in FABX?FABX[p.code]:FABC[p.cat]||DFAB[p.dz]||'',g:DSG[p.dz]||DSG[p.code]||{m:[],b:'-'},dz:p.dz||'',base:p.base||0,hide:!!p.hideList}))""")
     EN = pg.evaluate("()=>Object.fromEntries(Object.entries(I18N).filter(([k])=>/^(co|mo|bd)_/.test(k)).map(([k,v])=>[k,v.en]))"); SZ = pg.evaluate('()=>SIZES'); L1, L2 = pg.evaluate('()=>[CFG.sareeLength,CFG.blouseLength]'); b.close()
 IT = json.load(open(os.path.join(root, 'data', 'items.json'))); FAB = {'semi': 'Semi silk', 'sc': 'Silk cotton', 'cot': 'Cotton'}; END = 'Free shipping all over India, sent directly by the maker in Elampillai, Salem.'
 OUT = {}; seen = {}
