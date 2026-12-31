@@ -31,7 +31,7 @@ for p in P:
         t = core.replace('Couple Combo (Saree + Vesti + Shirt)', f'{one} Couple Combo, Saree + Vesti + Shirt'.strip()) + no; x.update(p='Couple Combo', y='o', g='unisex', a='adult', z=f'{SZ[0]}-{SZ[-1]}' if p['cat'] == 'combo' else 'Free Size')
         x['d'] = f'Matching set for a couple: one saree ({fab.lower()}, {L1}, with {L2} blouse piece, not stitched), one shirt and one vesti. Colour: {col}. {END}' if fab else f'Matching set for a couple: one saree with blouse piece, one shirt and one vesti. Colour: {col}. {END}'
     else:
-        t = core if p['cat'] == 'royal' else f'{one} {core}'.strip(); t += ('' if p['cat'] == 'royal' else ' Piece' if core.endswith('Blouse') else ' with Blouse Piece') + no; x.update(p='Sarees > ' + IT[c][2].replace(' Saree', ''), y='s', g='female', a='adult', z='Free Size')
+        t = core if p['cat'] == 'royal' else f'{one} {core}'.strip(); t += ('' if p['cat'] == 'royal' else ' Piece' if core.endswith('Blouse') else ' and Blouse Piece' if ' with ' in core else ' with Blouse Piece') + no; x.update(p='Sarees > ' + IT[c][2].replace(' Saree', ''), y='s', g='female', a='adult', z='Free Size')
         zari = not (p['cat'] in ('digital', 'fancy', 'narayana', 'spacesilk') or re.match(r'^(d\d+|n[12]|sp)$', p['dz']))
         x['d'] = f'{fab or "Saree"}{" saree" if fab else ""}, {L1} long, with a {L2} blouse piece (not stitched).' + (f' Design: {", ".join(mot).lower()}.' if mot else '') + (f' {bd}{" in zari" if zari else ""}.' if bd else '') + f' Colour: {col}. {END}'
     x.update(t=t[:150], c=col); x['m'] = fab
