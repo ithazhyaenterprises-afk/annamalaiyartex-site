@@ -10,6 +10,7 @@ import { TELLS, tellOrder, offerCount, sendOffer, offerTo, subOf } from '../_lib
 
 // SHA-256 of the one-time code that lets the owner choose the password. New code = new hash here; the code itself is never stored.
 const SETUP = '3a47ede45ac4375340f1ea82c65ae5051d09a202b971050a5cb5a83c55bbbb2a';
+const SITE = 'https://annamalaiyartex.pages.dev', INDEXNOW = '259003f0ee6e87c5af75f7b0acf4fb77';
 const STATES = ['new', 'packed', 'shipped', 'delivered', 'cancelled', 'test']; // test = our own trial order: kept in Razorpay, not shown or counted here. Set it back to 'new' to see it again
 const json = (o, s = 200, h = {}) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...h } });
 const enc = new TextEncoder();
@@ -194,6 +195,15 @@ export async function onRequestPost({ request, env }) {
     const r = await kv.getWithMetadata('ord:' + b.id), m = r.metadata || {}, w = m.w || '', x = b.s[0];
     if (!w.includes(x)) await kv.put('ord:' + b.id, r.value || '{}', { metadata: { ...m, w: w + x } });
     return json({ ok: true });
+  }
+  // Tells Bing (and the search engines that work with it, such as Yandex and Naver) which pages we have: IndexNow.
+  // The key is meant to be public: the file /<key>.txt on our website proves that the request is ours.
+  if (b.action === 'indexnow') {
+    const here = new URL(request.url).origin, urls = [];
+    for (const f of ['sitemap.xml', 'sitemap-products.xml']) { const r = await env.ASSETS.fetch(new URL('/' + f, here)); if (r.ok) urls.push(...[...(await r.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).filter(u => u.startsWith(SITE + '/'))); }
+    if (!urls.length) return json({ error: 'empty' }, 500);
+    const r = await fetch(env.INDEXNOW_URL || 'https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body: JSON.stringify({ host: SITE.slice(8), key: INDEXNOW, keyLocation: `${SITE}/${INDEXNOW}.txt`, urlList: [...new Set(urls)].slice(0, 10000) }) });
+    return json({ ok: r.ok, status: r.status, pages: urls.length, why: r.ok ? '' : (await r.text()).slice(0, 200) });
   }
   // Offer message to every customer who asked for offers. "me" = only this phone, to look at it first.
   if (b.action === 'offer') {

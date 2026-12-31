@@ -122,3 +122,6 @@ Free (Web Push), only for people who press a button on the website: "Send me ord
 
 ## "Your cart is waiting"
 Someone who left products in the cart and comes back 30 minutes later or more sees one bar with the photo, the total and "See cart" (`cartOld` in `index.html`). It goes away when they open the cart, add something or press ✕, and comes at most once in a visit. An unfinished order ("Continue order") always comes first. Clarity event: `CartBack`.
+
+## Bing and IndexNow
+`/api/orders`, action `indexnow` (owner login needed) sends every page of both sitemaps to IndexNow, which passes them to Bing and others. The key is public by design: the file `<key>.txt` in this folder must stay. Run it after adding products: log in to the Orders page and send `{action:'indexnow'}`.
