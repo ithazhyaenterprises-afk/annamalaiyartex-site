@@ -97,3 +97,9 @@ Test on a local copy with `?pxtest=1`.
 Loaded for the same visitors as the Pixel, with the same switch on the Privacy policy page. Events sent: ViewContent, AddToCart, InitiateCheckout, Purchase, Contact (names only).
 Hidden from it: everything inside an element with `data-clarity-mask="true"`: the cart drawer (cart, address, payment, order done), the track, orders, points, review and wholesale pages, and the pincode answer. **Any new screen that shows a customer's details must carry this attribute.**
 
+## Google Analytics (from where visitors come, what they buy)
+
+`CFG.ga` in `index.html` holds the measurement number (public, not a secret). Set it to `''` to turn it off. Reports: analytics.google.com, account "Annamalaiyaar Tex".
+Same visitors and same switch as the Pixel. Events: page_view, view_item, add_to_cart, begin_checkout, purchase (only after Razorpay confirms), whatsapp_click. The page address is sent without its `#` part.
+**Keep "Enhanced measurement" OFF in the web stream.** Its outbound-click tracking would send the full WhatsApp link, and that link holds the customer's name, mobile and address.
+Google signals and ad personalisation are off.
