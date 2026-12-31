@@ -1,6 +1,6 @@
 // Phone alert for a new order (Web Push). No order details are sent: the phone asks our own server for them, with the owner's login.
 // KV: adm:vapid = our sending key (made here once), adm:push = the phones/computers that turned alerts on.
-const HOSTS = /^https:\/\/([\w-]+\.)*(fcm\.googleapis\.com|push\.services\.mozilla\.com|push\.apple\.com|notify\.windows\.com)\//;
+const HOSTS = /^https:\/\/([\w-]+\.)*(fcm\.googleapis\.com|jmt17\.google\.com|push\.services\.mozilla\.com|push\.apple\.com|notify\.windows\.com)\//;
 const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const enc = t => new TextEncoder().encode(t);
 export const okEndpoint = (env, e) => typeof e === 'string' && e.length < 1000 && (HOSTS.test(e) || (!!env.PUSH_TEST && e.startsWith(env.PUSH_TEST)));

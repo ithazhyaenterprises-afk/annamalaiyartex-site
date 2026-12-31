@@ -21,7 +21,7 @@ Password forgotten: make a new one-time code, put its SHA-256 in `SETUP` in `fun
 Run `python3 tools/make_price.py` after any product or price change; it also writes `data/items.json`, used by the Orders page.
 
 Also on the Orders page: Sales, Low stock (2 or fewer, only rows with a Stock number), Packing list, bills, Excel file, courier links (`data/couriers.json`, used for the shop and the customer).
-Phone alerts: `functions/_lib/push.js` + `orders/sw.js`. The sending key (`adm:vapid`) and the devices (`adm:push`) are in KV. An alert goes out when a payment is confirmed; if the customer closed the browser, the next site visit (3 minutes at most) sends it.
+Phone alerts: `functions/_lib/push.js` + `orders/sw.js`. iPhone gives alerts only when Orders is opened from its Home Screen icon (iOS 16.4 or newer), so the page shows those steps in a normal iPhone tab (`iosSteps`) and the button only inside the icon. The sending key (`adm:vapid`) and the devices (`adm:push`) are in KV. An alert goes out when a payment is confirmed; if the customer closed the browser, the next site visit (3 minutes at most) sends it.
 New orders keep the price of each line in the Razorpay note `rates`, so the bill can show it.
 
 Products section of the Orders page: reads the Google Sheet directly, and saves stock, price, discount and names through `/api/orders` (action `sheet`) and the Apps Script. The change is signed with the owner's key; the script asks `/api/pay` (action `check`) before it writes. After changing `tools/stock_script.gs`, paste it in the Apps Script editor and deploy a NEW VERSION of the same deployment (the link must stay the same).

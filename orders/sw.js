@@ -3,7 +3,7 @@ self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('push',e=>e.waitUntil((async()=>{
   let t='New order',b='Open the Orders page to see it.';
-  try{const r=await fetch('/api/orders?days=4',{cache:'no-store'});
+  try{const r=await fetch('/api/orders?days=4',{cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined});
     if(r.ok){const n=((await r.json()).orders||[]).filter(o=>o.s==='new'&&!o.hand),o=n[0];
       if(o){const q=o.items.reduce((a,i)=>a+i.q,0);t=n.length>1?n.length+' new orders':'New order '+o.no;b=(n.length>1?'Latest: '+o.no+', ':'')+'₹'+Number(o.amt).toLocaleString('en-IN')+(q?', '+q+(q>1?' items':' item'):'')}
       else{t='Alerts are on';b='You will get a message here when a new order comes.'}}}catch(x){}
