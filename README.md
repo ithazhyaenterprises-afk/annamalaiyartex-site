@@ -168,4 +168,4 @@ The check of `/api/pay` also starts `sweep()`, so a payment from a closed page i
 4. Add a row in the Google Sheet (code, collection, name, price). Without a row the saree stays hidden. Go to the first empty row with the cell name box (top left), never by clicking on the screen: the Sheet can scroll and an old row gets overwritten (happened on 31 Dec 2026, put back from Version history). Never type in the Photo column: one formula fills the whole column, and anything typed there hides all photos in the Sheet.
 
 ## A pack of 2 sarees
-Put the numbers in `two:[...]` of the collection in `CATS` (Fancy Saree 40 to 49). The card then shows "2 sarees" and the product page "In this pack: 2 sarees (both in the photo)". One price and one Stock number for the pack.
+Put the numbers in `two:[...]` of the collection in `CATS`. No product uses it now (AT-FNC-40 to 49 were packs for one hour on 31 Dec 2026, then sold as single sarees with new codes; `skip:[...]` leaves those numbers out for good). The card then shows "2 sarees" and the product page "In this pack: 2 sarees (both in the photo)". One price and one Stock number for the pack.
