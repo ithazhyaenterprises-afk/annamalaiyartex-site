@@ -119,3 +119,6 @@ Free (Web Push), only for people who press a button on the website: "Send me ord
 - Marking an order packed, shipped or delivered on the Orders page sends the message by itself ("Phone message sent"); WhatsApp then does not open for that customer. Other customers still get the WhatsApp message.
 - Orders page, Offers: one message to everyone who asked for offers, 40 phones at a time. Ideas in `IDEAS`, pages in `PAGES` (a new collection needs a line there).
 - iPhone: works only when the customer added the website to the Home Screen, so the buttons are hidden in a normal iPhone tab. The Instagram and Facebook in-app browsers have no such messages either.
+
+## "Your cart is waiting"
+Someone who left products in the cart and comes back 30 minutes later or more sees one bar with the photo, the total and "See cart" (`cartOld` in `index.html`). It goes away when they open the cart, add something or press ✕, and comes at most once in a visit. An unfinished order ("Continue order") always comes first. Clarity event: `CartBack`.

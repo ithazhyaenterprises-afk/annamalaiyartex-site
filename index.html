@@ -462,7 +462,7 @@ background:#ffffff;animation:inOut .9s ease 4.4s forwards;cursor:pointer}
 .trl{display:inline-block;margin-top:8px;padding:9px 16px;border:1px solid var(--ma,#6b0f1f);border-radius:24px;color:#6b0f1f;font-weight:600;text-decoration:none}
 .steps li.on{color:var(--ink)}.steps li.on:before{content:'✓';background:#1f8a4c;border-color:#1f8a4c;color:#fff;font-weight:700;font-size:13px;line-height:18px}.steps li.on:after{background:#1f8a4c}
 /* unfinished order bar */
-.cont[hidden]{display:none}.cont{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:59;display:flex;align-items:center;gap:12px;width:min(520px,calc(100% - 24px));padding:10px 8px 10px 16px;background:var(--mar3);color:#fff6e2;border:1px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px rgba(40,4,10,.4)}
+.cont[hidden],.cont img[hidden]{display:none}.cont img{width:46px;height:56px;object-fit:cover;border-radius:8px;flex:none;margin-left:-6px}.cont{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:59;display:flex;align-items:center;gap:12px;width:min(520px,calc(100% - 24px));padding:10px 8px 10px 16px;background:var(--mar3);color:#fff6e2;border:1px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px rgba(40,4,10,.4)}
 .cont>div{flex:1;min-width:0;line-height:1.35;font-size:14.5px}.cont span{display:block;color:var(--gold2);font-weight:700}
 .cont button{font:inherit;border:0;cursor:pointer;min-height:44px}#contB{border-radius:999px;padding:0 18px;font-weight:800;font-size:14.5px;background:linear-gradient(180deg,#fbe9b8,#dcae4c);color:var(--mar2)}#contX{width:44px;background:none;color:var(--gold2);font-size:17px}
 @media(max-width:900px){.cont{bottom:calc(72px + env(safe-area-inset-bottom))}}
@@ -592,7 +592,7 @@ d.addEventListener('click',done);setTimeout(done,4300)})();</script>
 </header>
 
 <div class="ofw" id="ofw" hidden><div class="ofc" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ofh"><button type="button" class="x" id="ofx">✕</button><div class="pic"></div><div class="tx"><img src="img/logo-emblem.png" alt="ANNAMALAIYAAR TEX"><h2 id="ofh" data-i18n="of_t"></h2><div class="big"><b data-ofp></b><span data-i18n="of_off"></span></div><p class="al" data-i18n="of_all"></p><p class="sh" data-i18n="of_ship"></p><p class="dt"><span data-ofr></span></p><p class="lf" data-ofl></p><button type="button" class="go" id="ofgo" data-i18n="of_cta"></button></div></div></div>
-<div class="cont" id="cont" role="region" aria-live="polite" hidden><div><b id="contT"></b><span id="contA"></span></div><button type="button" id="contB"></button><button type="button" id="contX" aria-label="Close">✕</button></div>
+<div class="cont" id="cont" role="region" aria-live="polite" hidden><img id="contI" alt="" hidden><div><b id="contT"></b><span id="contA"></span></div><button type="button" id="contB"></button><button type="button" id="contX" aria-label="Close">✕</button></div>
 <section class="ofb" id="ofb" hidden aria-label="Mega Offer"><div class="in"><div class="a"><span data-i18n="of_t"></span><b><span data-ofp></span> <span data-i18n="of_off"></span></b></div><div class="b"><div data-i18n="of_ship"></div><span data-ofd></span></div><button type="button" data-i18n="of_cta"></button></div></section>
 <section class="hero" id="hero">
   <div class="hgrid">
@@ -832,6 +832,8 @@ trk_in:{ta:'உங்கள் Order ID (AT என்று தொடங்க�
 trk_go:{ta:'நிலையைப் பார்',en:'See status',hi:'स्थिति देखें',te:'స్థితి చూడండి',kn:'ಸ್ಥಿತಿ ನೋಡಿ',ml:'നില കാണുക'},
 trk_nf:{ta:'இந்த Order ID, mobile எண்ணுக்கு order கிடைக்கவில்லை. எண்களைச் சரிபார்க்கவும், அல்லது WhatsApp-ல் கேளுங்கள்.',en:'No order found for this Order ID and mobile number. Check both, or ask us on WhatsApp.',hi:'इस Order ID और मोबाइल नंबर का ऑर्डर नहीं मिला। दोनों जाँचें, या WhatsApp पर पूछें।',te:'ఈ Order ID, మొబైల్ నంబర్‌కు ఆర్డర్ దొరకలేదు. రెండూ సరిచూడండి, లేదా WhatsApp లో అడగండి.',kn:'ಈ Order ID ಮತ್ತು ಮೊಬೈಲ್ ಸಂಖ್ಯೆಗೆ ಆರ್ಡರ್ ಸಿಗಲಿಲ್ಲ. ಎರಡನ್ನೂ ಪರಿಶೀಲಿಸಿ, ಅಥವಾ WhatsApp ನಲ್ಲಿ ಕೇಳಿ.',ml:'ഈ Order ID, മൊബൈൽ നമ്പർ എന്നിവയ്ക്ക് ഓർഡർ കണ്ടെത്തിയില്ല. രണ്ടും പരിശോധിക്കുക, അല്ലെങ്കിൽ WhatsApp-ൽ ചോദിക്കുക.'},
 ord_wait:{ta:'உங்கள் ஆர்டர் இன்னும் முடியவில்லை',en:'Your order is not finished yet',hi:'आपका ऑर्डर अभी पूरा नहीं हुआ',te:'మీ ఆర్డర్ ఇంకా పూర్తి కాలేదు',kn:'ನಿಮ್ಮ ಆರ್ಡರ್ ಇನ್ನೂ ಮುಗಿದಿಲ್ಲ',ml:'നിങ്ങളുടെ ഓർഡർ പൂർത്തിയായിട്ടില്ല'},
+cw_t:{ta:'உங்கள் Cart காத்திருக்கிறது',en:'Your cart is waiting',hi:'आपका कार्ट इंतज़ार कर रहा है',te:'మీ కార్ట్ మీ కోసం వేచి ఉంది',kn:'ನಿಮ್ಮ ಕಾರ್ಟ್ ಕಾಯುತ್ತಿದೆ',ml:'നിങ്ങളുടെ കാർട്ട് കാത്തിരിക്കുന്നു'},
+cw_b:{ta:'Cart பார்க்க',en:'See cart',hi:'कार्ट देखें',te:'కార్ట్ చూడండి',kn:'ಕಾರ್ಟ್ ನೋಡಿ',ml:'കാർട്ട് കാണുക'},
 ord_cont:{ta:'தொடருங்கள்',en:'Continue order',hi:'ऑर्डर जारी रखें',te:'కొనసాగించండి',kn:'ಮುಂದುವರಿಸಿ',ml:'തുടരുക'},
 pay_ok:{ta:'பணம் செலுத்திய விவரம் வெற்றிகரமாகப் பதிவானது!',en:'Payment submitted successfully!',hi:'भुगतान विवरण सफलतापूर्वक जमा हुआ!',te:'చెల్లింపు వివరాలు విజయవంతంగా నమోదయ్యాయి!',kn:'ಪಾವತಿ ವಿವರಗಳು ಯಶಸ್ವಿಯಾಗಿ ದಾಖಲಾಗಿವೆ!',ml:'പേയ്‌മെന്റ് വിവരങ്ങൾ വിജയകരമായി രേഖപ്പെടുത്തി!'},
 pay_ok2:{ta:'நன்றி! பணம் வந்ததைச் சரிபார்த்து, உங்கள் order-ஐ WhatsApp-ல் உறுதி செய்வோம்.',en:'Thank you! We will check the payment and confirm your order on WhatsApp.',hi:'धन्यवाद! हम भुगतान जाँचकर WhatsApp पर आपका ऑर्डर पक्का करेंगे।',te:'ధన్యవాదాలు! చెల్లింపును సరిచూసి, మీ ఆర్డర్‌ను WhatsApp లో నిర్ధారిస్తాము.',kn:'ಧನ್ಯವಾದಗಳು! ಪಾವತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ, ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು WhatsApp ನಲ್ಲಿ ಖಚಿತಪಡಿಸುತ್ತೇವೆ.',ml:'നന്ദി! പേയ്‌മെന്റ് പരിശോധിച്ച് നിങ്ങളുടെ ഓർഡർ WhatsApp-ൽ ഉറപ്പാക്കും.'},
@@ -1364,6 +1366,9 @@ const priceHTML=p=>{if(!p.price)return `<div class="price askp">✆ ${T('ask_pri
 applyDisc();
 let cat='all',shown=24,cart=[],step='cart',cust={name:'',phone:'',addr:'',pin:''},orderId='';
 try{cart=JSON.parse(localStorage.getItem('at_saree_cart')||'[]').filter(i=>byId(i.id))}catch(e){cart=[]}
+/* someone who left products in the cart and comes back 30 minutes later or more: one bar, once in a visit */
+let cartOld=false;try{cartOld=cart.length>0&&Date.now()-(+localStorage.getItem('at_ct')||0)>18e5&&!sessionStorage.getItem('at_cw')}catch(e){}
+const cartSeen=()=>{cartOld=false;try{sessionStorage.setItem('at_cw','1');localStorage.setItem('at_ct',Date.now())}catch(e){}};
 const save=()=>{try{localStorage.setItem('at_saree_cart',JSON.stringify(cart))}catch(e){}};
 /* gift pack and points of this order, kept on the customer's phone until it is paid */
 let xtra={gift:false,msg:'',use:false,pts:null};try{xtra=Object.assign(xtra,JSON.parse(localStorage.getItem('at_x')||'{}'))}catch(e){}
@@ -1553,7 +1558,7 @@ $('#kchips').onclick=e=>{const ba=e.target.closest('[data-ka]');if(ba){kage=+ba.
 const inCart=id=>cart.filter(i=>i.id===id).reduce((s,i)=>s+i.q,0);
 const left=id=>{const p=byId(id);return p.stock==null?Infinity:p.stock-inCart(id)};
 const lowTxt=p=>p.stock>0&&p.stock<=3?`<div class="low">⚡ ${p.stock} ${T('left')} — ${T('sell_fast')}</div>`:'';
-function addToCart(id,q=1,size=''){if(!size){const pp=byId(id);if(pp&&pp.kids&&pp.ageN&&!pp.fam)size=String(pp.ageN)}q=Math.min(q,left(id));if(q<1)return false;const it=cart.find(i=>i.id===id&&(i.size||'')===size);it?it.q+=q:cart.push(size?{id,q,size}:{id,q});save();$('#cc').textContent=count();{const p=byId(id);if(p)ad('AddToCart',adItem(p,q,size))}return true}
+function addToCart(id,q=1,size=''){if(!size){const pp=byId(id);if(pp&&pp.kids&&pp.ageN&&!pp.fam)size=String(pp.ageN)}q=Math.min(q,left(id));if(q<1)return false;const it=cart.find(i=>i.id===id&&(i.size||'')===size);it?it.q+=q:cart.push(size?{id,q,size}:{id,q});save();cartSeen();$('#cc').textContent=count();{const p=byId(id);if(p)ad('AddToCart',adItem(p,q,size))}return true}
 const withSize=(p,i)=>p.name+(i.size?(p.kids?' – Age '+i.size:' – Size '+i.size):'');
 /* only this item in the cart: go on to the address (or payment, when the address is saved); other items too: show the cart first */
 const buyGo=()=>{step='cart';openCart();if(cart.length===1&&$('#toForm'))$('#toForm').click()};
@@ -1754,9 +1759,10 @@ const sameTab=()=>{try{return sessionStorage.getItem('at_chk')==='1'}catch(e){re
 /* only a freshly opened product or page link wins over an unfinished address form; an unfinished payment always comes first */
 const payAuto=()=>{const o=payHeld();return !!o&&Date.now()-o.ts<36e5&&(o.step==='pay'||sameTab()||!hereP()&&!/^#page=/.test(location.hash))};
 const goOn=()=>{const o=payHeld();if(!o)return;orderId=o.orderId||'';cust=o.cust;step=o.step;rzHeld=o.rz||null;closeView();openCart();if(step==='pay'){rzResume();if(o.utr&&$('#utr')){$('#utr').value=o.utr;utrHint()}upiGo=true;document.dispatchEvent(new Event('visibilitychange'))}};
-const contBar=()=>{const b=$('#cont'),o=payHeld(),on=!!o&&!document.body.classList.contains('open')&&!document.body.classList.contains('pv');b.hidden=!on;if(on){$('#contT').textContent=T('ord_wait');$('#contA').textContent=rs(total());$('#contB').textContent=T('ord_cont')}};
+const contBar=()=>{const b=$('#cont'),o=payHeld(),w=!o&&cartOld&&cart.length>0,on=(!!o||w)&&!document.body.classList.contains('open')&&!document.body.classList.contains('pv');b.hidden=!on;if(!on)return;const im=$('#contI'),p=w&&byId(cart[0].id);im.hidden=!p;if(p&&im.getAttribute('src')!==p.img)im.src=p.img;
+  $('#contT').textContent=T(w?'cw_t':'ord_wait');$('#contA').textContent=rs(total())+(w&&count()>1?' ('+count()+')':'');$('#contB').textContent=T(w?'cw_b':'ord_cont')};
 const resumePay=()=>{if(payAuto()&&!document.body.classList.contains('open'))goOn();contBar()};
-$('#contB').onclick=goOn;$('#contX').onclick=()=>{dropHold();step='cart';orderId='';contBar()};
+$('#contB').onclick=()=>{if(payHeld())return goOn();cl('event','CartBack');cartSeen();openCart()};$('#contX').onclick=()=>{if(payHeld()){dropHold();step='cart';orderId=''}else cartSeen();contBar()};
 $('#drawer').addEventListener('input',e=>{if(e.target.id==='utr'){utrHint();return hold()}if(!e.target.closest('#fm'))return;cust={name:$('#fn').value,phone:$('#fp').value,addr:$('#fa').value,pin:$('#fz').value};hold();if(e.target.id==='fz')showEta('#etaF',cust.pin.trim())});
 /* phone Back button: go one step back inside the site instead of leaving it */
 {const busy=()=>document.body.classList.contains('open')||document.body.classList.contains('pv'),arm=()=>{if(busy()&&!(history.state&&history.state.at))try{history.pushState({at:1},'',location.href)}catch(e){}};
@@ -1847,7 +1853,7 @@ const goodAddr=c=>!!c&&!!c.name&&/^[6-9]\d{9}$/.test(c.phone||'')&&(c.addr||'').
 const savedAddr=()=>{try{const a=JSON.parse(localStorage.getItem('at_addr')||'null');return goodAddr(a)?{name:a.name,phone:a.phone,addr:a.addr,pin:a.pin}:null}catch(e){return null}};
 const storeAddr=()=>{try{keepAddr?localStorage.setItem('at_addr',JSON.stringify(cust)):localStorage.removeItem('at_addr')}catch(e){}};
 function goPay(){orderId=orderId||'AT'+Date.now().toString().slice(-7);step='pay';hold();renderDrawer()}
-function openCart(){if(step==='done')step='cart';const was=rzOn();document.body.classList.add('open');renderDrawer();rzConf().then(()=>{if(!was&&rzOn()&&step==='cart'&&document.body.classList.contains('open'))renderDrawer()})}
+function openCart(){cartSeen();if(step==='done')step='cart';const was=rzOn();document.body.classList.add('open');renderDrawer();rzConf().then(()=>{if(!was&&rzOn()&&step==='cart'&&document.body.classList.contains('open'))renderDrawer()})}
 function closeAll(){document.body.classList.remove('open');closeView()}
 $('#openCart').onclick=openCart;$('#closeCart').onclick=closeAll;$('#shade').onclick=closeAll;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
@@ -1884,7 +1890,7 @@ function applyLang(){
   try{$('#annt').textContent=annTxt(ANNS[annI])}catch(e){}
   try{$('#fgrp').innerHTML=grpBtn()}catch(e){}
   renderCats();renderTiles();renderGrid();try{renderMuh();syncChips();renderOcc();$('#fdots').innerHTML=famDots();renderHappy()}catch(e){}
-  try{alDraw()}catch(e){}
+  try{alDraw();contBar()}catch(e){}
   if(document.body.classList.contains('open'))renderDrawer();
 }
 $('#lang').innerHTML=LANGS.map(([k,n])=>`<option value="${k}"${k===LANG?' selected':''}>${n}</option>`).join('');
