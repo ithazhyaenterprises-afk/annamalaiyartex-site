@@ -90,3 +90,10 @@ The name is in `CFG.officer`. The direct phone number is typed on the Orders pag
 Sent: page opened, product viewed, added to cart, checkout started, paid (only after Razorpay confirms), WhatsApp button pressed. Product codes are the same as in `/products.txt`, so they match the Meta catalogue.
 Never sent: name, mobile, address, order links (`#page=track`, `#page=orders`, `#review`). Automatic collection is off (`autoConfig` false). A visitor can turn it off on the Privacy policy page.
 Test on a local copy with `?pxtest=1`.
+
+## Microsoft Clarity (where visitors tap, scroll and leave)
+
+`CFG.clarity` in `index.html` holds the project number "Annamalaiyaar Tex" (public, not a secret). Set it to `''` to turn it off. Reports: clarity.microsoft.com.
+Loaded for the same visitors as the Pixel, with the same switch on the Privacy policy page. Events sent: ViewContent, AddToCart, InitiateCheckout, Purchase, Contact (names only).
+Hidden from it: everything inside an element with `data-clarity-mask="true"`: the cart drawer (cart, address, payment, order done), the track, orders, points, review and wholesale pages, and the pincode answer. **Any new screen that shows a customer's details must carry this attribute.**
+
