@@ -496,7 +496,8 @@ background:#ffffff;animation:inOut .9s ease 4.4s forwards;cursor:pointer}
 .ofc p{margin:0}.ofc .al{font-size:15px;color:#f3e2c4}
 .ofc .sh{margin:14px 0;padding:11px 18px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);font-weight:700;font-size:18px;line-height:1.35}
 .ofc .dt{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}.ofc .lf{font-size:14.5px;color:var(--gold2);margin-top:3px}
-.ofc .go{margin-top:18px;border:0;border-radius:999px;min-height:50px;padding:0 34px;font:inherit;font-weight:800;font-size:17px;color:var(--mar2);background:linear-gradient(180deg,#fbe9b8,#dcae4c);cursor:pointer}
+.ofc .go{position:relative;overflow:hidden;margin-top:18px;border:0;border-radius:999px;min-height:50px;padding:0 34px;font:inherit;font-weight:800;font-size:17px;color:var(--mar2);background:linear-gradient(180deg,#fbe9b8,#dcae4c);cursor:pointer}
+.ofc .go::after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--mar);transform:scaleX(0);transform-origin:left}.ofw.run .go::after{animation:ofrun var(--ofs,5s) linear forwards}@keyframes ofrun{to{transform:scaleX(1)}}
 .ofc .go:focus-visible,.ofc .x:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ofc .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:var(--mar3);color:var(--gold2);font-size:20px;line-height:1;cursor:pointer;z-index:2}
 html:not([lang=en]) .ofc h2,html:not([lang=en]) .ofb .a{letter-spacing:0}
@@ -1175,7 +1176,7 @@ const CFG = {
   hot: ['vairaoosisoft','vairaoosi'],   // "Hot" badge வேண்டிய collection id-கள் அல்லது saree code-கள் (உதா: 'AT-KLM-03')
   mrpMarkup: 1.8,          // MRP = விலை × 1.8 (80% கூடுதல்) — சேலைகளுக்கு மட்டும்
   /* Mega Offer: starts and ends by itself (India time). pct = discount on every priced product */
-  offer: {pct:20,start:'2026-12-28T00:00:00+05:30',end:'2027-01-13T00:00:00+05:30',from:'28.12.2026',to:'12.01.2027'},
+  offer: {pct:20,auto:5,start:'2026-12-28T00:00:00+05:30',end:'2027-01-13T00:00:00+05:30',from:'28.12.2026',to:'12.01.2027'},
   /* Points: per100 = points for every ₹100 paid, 1 point = ₹1, maxPct = most of one bill that points can pay, days = valid after the last order */
   points: {per100:2,maxPct:20,days:365},
   gift: 30,                // gift pack for one order (₹). 0 = off
@@ -1241,7 +1242,7 @@ const AGES=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16];
 const bandOf=(p,a)=>p.bands&&p.bands.find(b=>a>=b[0]&&a<=b[1]);
 /* ======= Meta Pixel: products viewed, added, bought. No name, mobile or address. Off for: visitors who turned it off, order / review links, test sites ======= */
 const adNo=()=>{try{return localStorage.getItem('at_noads')==='1'}catch(e){return false}};
-const adHere=!/^(localhost|127\.)/.test(location.hostname)||/[?&]pxtest=1\b/.test(location.search);
+const adHere=(!/^(localhost|127\.)/.test(location.hostname)||/[?&]pxtest=1\b/.test(location.search))&&!/bot\b|crawl|spider|Google-InspectionTool|Lighthouse|externalhit/i.test(navigator.userAgent); // robots that check the product pages are not customers
 const adLet=()=>!adNo()&&!navigator.globalPrivacyControl&&!/^#(review|page=(track|orders|review))/.test(location.hash)&&adHere;
 const adOk=()=>!!CFG.pixel&&adLet();
 /* Microsoft Clarity: same visitors as above. Cart, address, payment, order, points, review and wholesale screens carry data-clarity-mask, so it gets no words or photos from them */
@@ -2006,15 +2007,19 @@ window.__AT={offer:CFG.offer,points:CFG.points,gift:CFG.gift,sheet:CFG.stockShee
  if(!was)return;
  bar.hidden=false;txt();document.getElementById('lang').addEventListener('change',()=>setTimeout(txt,0));
  /* straight to the products with price and Add to cart, not to the collection tiles */
- const shop=()=>document.getElementById('shop').scrollIntoView();
+ const shop=()=>document.getElementById('grid').scrollIntoView();
  bar.onclick=shop;
- const root=document.documentElement,close=()=>{w.classList.remove('on');root.style.overflow='';document.removeEventListener('keydown',key);setTimeout(()=>{w.hidden=true},360)};
+ /* the poster closes by itself after o.auto seconds and the products with price come up: some visitors do not know that they must tap. It counts from when the photo is there; a touch or key on the poster starts the count again */
+ let tm=0;const goShop=()=>{if(!document.body.classList.contains('pv')&&!/[?&]q=/.test(location.search))shop()};
+ const count=go=>{if(!o.auto||!w.classList.contains('on'))return;clearTimeout(tm);w.style.setProperty('--ofs',o.auto+'s');w.classList.remove('run');w.offsetWidth;w.classList.add('run');tm=setTimeout(()=>{if(document.hidden)return count(go);cl('event','PosterAuto');close();if(go)goShop()},o.auto*1000)};
+ const root=document.documentElement,close=()=>{clearTimeout(tm);w.classList.remove('on','run');root.style.overflow='';document.removeEventListener('keydown',key);setTimeout(()=>{w.hidden=true},360)};
  const key=e=>{if(e.key==='Escape')close();else if(e.key==='Tab'){e.preventDefault();const a=document.getElementById('ofx'),b=document.getElementById('ofgo');(document.activeElement===b?a:b).focus()}};
- const open=()=>{if(document.getElementById('intro'))return setTimeout(open,150);if(!w.hidden)return;txt();w.hidden=false;w.offsetWidth;w.classList.add('on');root.style.overflow='hidden';document.addEventListener('keydown',key);w.querySelector('.ofc').focus({preventScroll:true})};
- document.getElementById('ofx').onclick=close;w.onclick=e=>{if(e.target===w)close()};document.getElementById('ofgo').onclick=()=>{close();if(!document.body.classList.contains('pv')&&!/[?&]q=/.test(location.search))shop()};
+ const open=(go=true)=>{if(document.getElementById('intro'))return setTimeout(()=>open(go),150);if(!w.hidden)return;txt();w.hidden=false;w.offsetWidth;w.classList.add('on');root.style.overflow='hidden';document.addEventListener('keydown',key);w.querySelector('.ofc').focus({preventScroll:true});
+  let on=false;const st=()=>{if(!on){on=true;count(go)}},im=new Image();im.onload=im.onerror=st;im.src='img/fam-models.jpg';setTimeout(st,2500);w.onpointerdown=w.onkeydown=e=>{if(on&&!e.target.closest('button'))count(go)}};
+ document.getElementById('ofx').onclick=()=>{cl('event','PosterClose');close()};w.onclick=e=>{if(e.target===w)close()};document.getElementById('ofgo').onclick=()=>{cl('event','PosterShop');close();goShop()};
  /* poster on every opening; also when a customer comes back after 10 minutes, but never over the cart or payment */
  if(!payAuto()){if(LAND)window.__ofLate=()=>{const b=document.body.classList;if(b.contains('open')||b.contains('pv'))return;window.__ofLate=null;open()};else open()}
- let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>6e5&&offerOn()&&!document.body.classList.contains('open'))open()});
+ let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>6e5&&offerOn()&&!document.body.classList.contains('open'))open(false)});
 })();
 /* Google Sheet-லிருந்து stock / விலை */
 function parseCSV(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];

@@ -105,4 +105,6 @@ Same visitors and same switch as the Pixel. Events: page_view, view_item, add_to
 Google signals and ad personalisation are off.
 
 ## Visitors from an Instagram or Facebook ad
-They (fbclid, igsh, utm_source, the Instagram / Facebook app or their link) see no logo animation, so the offer poster opens about 2 seconds earlier. Everyone else still sees the animation. "Shop the offer" and the gold offer bar go to the product list with prices (`#shop`), not to the collection tiles.
+They (fbclid, igsh, utm_source, the Instagram / Facebook app or their link) see no logo animation, so the offer poster opens about 2 seconds earlier. Everyone else still sees the animation. "Shop the offer" and the gold offer bar go to the product cards with prices (`#grid`), not to the collection tiles.
+The poster still opens on every visit, but closes by itself after `CFG.offer.auto` seconds (5; 0 = never) and the product cards come up. A touch on the poster starts the count again. When a customer comes back after 10 minutes it closes without moving the page. Reason: a visitor from Instagram looked at it for 29 seconds without tapping and left (Clarity, 31 Dec 2026). Clarity events: PosterAuto, PosterClose, PosterShop.
+Robots (Googlebot, Storebot and others) are left out of the Pixel, Clarity and Analytics.
