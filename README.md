@@ -76,6 +76,7 @@ On the Orders page, Mark packed, Mark shipped (also a changed tracking number) a
 - Every product has its own address `/p/AT-SFS-01` (`functions/p/[code].js`): the shop page with this product's name, photo, price and schema.org data at the top. Old links with `#p=` still work. `index.html` has `<base href="/">`; use `pUrl(p)` / `pLink(p)` for links.
 - Someone who comes straight to a product sees the product first and the offer poster after closing it. Google does not accept a pop-up that covers the product.
 - `/products.txt` (`functions/products.txt.js`) is the product list for Google Merchant Center and Meta: price and stock from the Google Sheet each time, same rule as payments (`rate()` in `functions/api/pay.js`). Products without a price are left out.
+- `/pinterest.tsv` is the same list for Pinterest ("in stock" with a space, `free_shipping_label`, links with `?utm_source=pinterest`).
 - `/gimg/...` is the same photo with the IPTC mark "made with AI" that Google asks for (not on Digital Print, those are real photos).
 - Words, colours and sizes: `data/feed.json`, made by `python3 tools/make_feed.py` together with `sitemap-products.xml`. Run it after adding or changing products (after `make_price.py`).
 
