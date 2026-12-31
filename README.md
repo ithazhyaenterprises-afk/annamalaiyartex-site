@@ -165,4 +165,4 @@ The check of `/api/pay` also starts `sweep()`, so a payment from a closed page i
 1. Photos `img/`, `img/hq/`, `img/t/` with the next number; add the `hq` name to `HQ`.
 2. In `index.html`: `n` (and `prices`, when the price is different) in `CATS`, the colour letters at the end of its list in `COLR`, its design in `FAMS` and `DSG`. When the fabric is different from the collection, put it in `FABX` (`semi`, `sc`, `cot`, or empty when not known).
 3. Run `make_price.py`, `make_small.py`, `make_photo.py`, `make_feed.py`.
-4. Add a row in the Google Sheet (code, collection, name, price). Without a row the saree stays hidden.
+4. Add a row in the Google Sheet (code, collection, name, price). Without a row the saree stays hidden. Never type in the Photo column: one formula fills the whole column, and anything typed there hides all photos in the Sheet.
