@@ -565,7 +565,10 @@ html:not([lang=en]) .ofc h2,html:not([lang=en]) .ofb .a{letter-spacing:0}
   <div class="itag"><i></i>Silk Sarees · Vesti Shirts · Kids Wear<br><span style="letter-spacing:.18em;font-size:.9em;opacity:.85">Elampillai, Salem</span></div>
   <span class="iskip">Tap to skip</span>
 </div>
-<script>(function(){var d=document.getElementById('intro');if(!d)return;if(/^\/p\//.test(location.pathname)){d.remove();return}var seen=false;try{seen=sessionStorage.getItem('at_intro')==='1';sessionStorage.setItem('at_intro','1')}catch(e){}
+<script>(function(){var d=document.getElementById('intro');if(!d)return;if(/^\/p\//.test(location.pathname)){d.remove();return}
+/* someone who taps an Instagram or Facebook ad or link sees the offer at once, without the logo animation */
+if(/[?&](fbclid|igsh|utm_source)=/.test(location.search)||/Instagram|FBAN|FBAV/.test(navigator.userAgent)||/(instagram|facebook)\.com/.test(document.referrer)){try{sessionStorage.setItem('at_intro','1')}catch(e){}d.remove();return}
+var seen=false;try{seen=sessionStorage.getItem('at_intro')==='1';sessionStorage.setItem('at_intro','1')}catch(e){}
 try{var h=JSON.parse(localStorage.getItem('at_pay')||'null');if(h&&Date.now()-h.ts<36e5)seen=true}catch(e){}
 if(seen){d.remove();return}
 document.documentElement.style.overflow='hidden';
@@ -2002,7 +2005,8 @@ window.__AT={offer:CFG.offer,points:CFG.points,gift:CFG.gift,sheet:CFG.stockShee
  setInterval(()=>{if(offerOn()!==was&&!document.body.classList.contains('open')&&!document.body.classList.contains('pv'))location.reload()},20000);
  if(!was)return;
  bar.hidden=false;txt();document.getElementById('lang').addEventListener('change',()=>setTimeout(txt,0));
- const shop=()=>document.getElementById('collections').scrollIntoView();
+ /* straight to the products with price and Add to cart, not to the collection tiles */
+ const shop=()=>document.getElementById('shop').scrollIntoView();
  bar.onclick=shop;
  const root=document.documentElement,close=()=>{w.classList.remove('on');root.style.overflow='';document.removeEventListener('keydown',key);setTimeout(()=>{w.hidden=true},360)};
  const key=e=>{if(e.key==='Escape')close();else if(e.key==='Tab'){e.preventDefault();const a=document.getElementById('ofx'),b=document.getElementById('ofgo');(document.activeElement===b?a:b).focus()}};

@@ -103,3 +103,6 @@ Hidden from it: everything inside an element with `data-clarity-mask="true"`: th
 Same visitors and same switch as the Pixel. Events: page_view, view_item, add_to_cart, begin_checkout, purchase (only after Razorpay confirms), whatsapp_click. The page address is sent without its `#` part.
 **Keep "Enhanced measurement" OFF in the web stream.** Its outbound-click tracking would send the full WhatsApp link, and that link holds the customer's name, mobile and address.
 Google signals and ad personalisation are off.
+
+## Visitors from an Instagram or Facebook ad
+They (fbclid, igsh, utm_source, the Instagram / Facebook app or their link) see no logo animation, so the offer poster opens about 2 seconds earlier. Everyone else still sees the animation. "Shop the offer" and the gold offer bar go to the product list with prices (`#shop`), not to the collection tiles.
