@@ -202,8 +202,12 @@ export async function onRequestPost({ request, env }) {
     const here = new URL(request.url).origin, urls = [];
     for (const f of ['sitemap.xml', 'sitemap-products.xml']) { const r = await env.ASSETS.fetch(new URL('/' + f, here)); if (r.ok) urls.push(...[...(await r.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).filter(u => u.startsWith(SITE + '/'))); }
     if (!urls.length) return json({ error: 'empty' }, 500);
-    const r = await fetch(env.INDEXNOW_URL || 'https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body: JSON.stringify({ host: SITE.slice(8), key: INDEXNOW, keyLocation: `${SITE}/${INDEXNOW}.txt`, urlList: [...new Set(urls)].slice(0, 10000) }) });
-    return json({ ok: r.ok, status: r.status, pages: urls.length, why: r.ok ? '' : (await r.text()).slice(0, 200) });
+    // the engines share the list with each other; Cloudflare's shared address is sometimes refused (429), so try the next one
+    const body = JSON.stringify({ host: SITE.slice(8), key: INDEXNOW, keyLocation: `${SITE}/${INDEXNOW}.txt`, urlList: [...new Set(urls)].slice(0, 10000) }), tried = [];
+    for (const to of env.INDEXNOW_URL ? [env.INDEXNOW_URL] : ['https://www.bing.com/indexnow', 'https://api.indexnow.org/indexnow', 'https://yandex.com/indexnow', 'https://searchadvisor.naver.com/indexnow', 'https://search.seznam.cz/indexnow']) {
+      try { const r = await fetch(to, { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body }); tried.push(new URL(to).host + ' ' + r.status); if (r.ok) return json({ ok: true, pages: urls.length, tried }); } catch (e) { tried.push(new URL(to).host + ' ' + e.message); }
+    }
+    return json({ ok: false, pages: urls.length, tried });
   }
   // Offer message to every customer who asked for offers. "me" = only this phone, to look at it first.
   if (b.action === 'offer') {
