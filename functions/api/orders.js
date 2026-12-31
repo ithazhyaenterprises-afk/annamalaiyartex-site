@@ -5,6 +5,7 @@ import { rzp, isTest, itemsOf, sheetData, STOCK_URL } from './pay.js';
 import { hex, same, sign } from '../_lib/auth.js';
 import { vapid, sendAlerts, okEndpoint, devices } from '../_lib/push.js';
 import { KEY, decide, allReviews, photo } from '../_lib/reviews.js';
+import { metaTest } from '../_lib/meta.js';
 import { earn } from '../_lib/points.js';
 import { TELLS, tellOrder, offerCount, sendOffer, offerTo, subOf } from '../_lib/customers.js';
 
@@ -198,6 +199,7 @@ export async function onRequestPost({ request, env }) {
   }
   // Tells Bing (and the search engines that work with it, such as Yandex and Naver) which pages we have: IndexNow.
   // The key is meant to be public: the file /<key>.txt on our website proves that the request is ours.
+  if (b.action === 'meta-test') return json(await metaTest(env, request, b.code));
   if (b.action === 'indexnow') {
     const here = new URL(request.url).origin, urls = [];
     for (const f of ['sitemap.xml', 'sitemap-products.xml']) { const r = await env.ASSETS.fetch(new URL('/' + f, here)); if (r.ok) urls.push(...[...(await r.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).filter(u => u.startsWith(SITE + '/'))); }

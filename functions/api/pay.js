@@ -4,6 +4,7 @@
 import PRICES from '../../data/price.json';
 import COURIERS from '../../data/couriers.json';
 import { sendAlerts } from '../_lib/push.js';
+import { metaKeep, metaSale } from '../_lib/meta.js';
 import { same, sign } from '../_lib/auth.js';
 import { RULE, earn, most, keyOf, balance, book } from '../_lib/points.js';
 // Google Apps Script web app of the stock Sheet (tools/stock_script.gs). It lowers the Stock number after a paid order.
@@ -156,6 +157,11 @@ async function tellOwner(env, oid) {
   await env.UTR_KV.put('ntf:' + oid, '1', { expirationTtl: 604800 });
   return true;
 }
+// The sale for Meta: products with the price of each line
+async function tellMeta(env, oid) {
+  if (isTest(env)) return true;
+  return metaSale(env, oid, async () => { const o = await rzp(env, `/orders/${oid}`), n = o.notes || {}, L = itemsOf(n), r = String(n.rates || '').split(',').map(Number); return { o, items: L.map((i, k) => ({ ...i, r: r.length === L.length && r[k] > 0 ? r[k] : 0 })) }; });
+}
 // Safety net: a customer may pay and never come back, or Google may be slow. Every 3 minutes at most, look at recent payments again.
 // "swp" keeps the finished ones, so each payment is looked up only once.
 async function sweep(env) {
@@ -172,7 +178,7 @@ async function sweep(env) {
       if (n >= 8) continue; n++;
       const o = await rzp(env, `/orders/${p.order_id}`), ours = /^AT\d{7}$/.test(o.receipt || '');
       const log = e => { console.error('sweep:', e.message); return false; };
-      if (ours && !((await Promise.all([pushStock(env, p.order_id).catch(log), tellOwner(env, p.order_id).catch(log), settlePoints(env, p.order_id).catch(log)])).every(Boolean))) continue;
+      if (ours && !((await Promise.all([pushStock(env, p.order_id).catch(log), tellOwner(env, p.order_id).catch(log), settlePoints(env, p.order_id).catch(log), tellMeta(env, p.order_id).catch(log)])).every(Boolean))) continue;
       keep.push(p.order_id); add = true;
     }
     if (add) await kv.put('swp', JSON.stringify(keep), { expirationTtl: 259200 });
@@ -200,7 +206,7 @@ export async function onRequestGet({ env, waitUntil }) {
 }
 
 export async function onRequestPost({ request, env, waitUntil }) {
-  const done = r => { if (r.paid) for (const f of [pushStock, tellOwner, settlePoints]) waitUntil(f(env, oid0).catch(e => console.error('after payment:', e.message))); return json(r); };
+  const done = r => { if (r.paid) for (const f of [pushStock, tellOwner, settlePoints, tellMeta]) waitUntil(f(env, oid0).catch(e => console.error('after payment:', e.message))); return json(r); };
   let oid0 = '';
   const origin = request.headers.get('origin');
   if (origin && origin !== new URL(request.url).origin) return json({ error: 'origin' }, 403);
@@ -223,6 +229,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       if (use) { notes.points = String(use); notes.pts_from = w.k; }
       const o = await rzp(env, '/orders', { amount: Math.round(sum * 100), currency: 'INR', receipt: id, notes });
       if (use) await book(env.UTR_KV, w.k, { use: [id, use, false] });
+      if (b.ad && !isTest(env)) waitUntil(metaKeep(env, request, o.id, b.ad).catch(e => console.error('meta:', e.message)));
       return json({ order: o.id, amount: o.amount, key: keys(env).id, test: isTest(env) });
     }
     if (b.action === 'check') { // asked by the Apps Script: did this change really come from the Orders page, in the last 5 minutes?

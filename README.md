@@ -132,3 +132,7 @@ Cloudflare Workers AI, binding `AI` in the Pages settings (added 31 Dec 2026). F
 - `functions/api/ask.js`: the rules and the shop's facts (`rules`). Change the facts there when delivery, sizes, fabric, policy or contact change. The AI never writes prices: `tidy` removes any sentence with an amount that is not the customer's own, and the product list comes from our own data (`askFind` in `index.html`).
 - If it does not answer, the chat uses the normal search and shows the WhatsApp button. Questions are not stored; Clarity does not see the chat (events `AskOpen`, `AskSent` only).
 - It is on the home page (left button), on every product page and when a search finds nothing.
+
+## Sales told to Meta by our server (Conversions API)
+`functions/_lib/meta.js`. The Pixel misses a sale when the customer pays and closes the page; the server then tells Meta (at once, or with the next visitor). Same event id as the Pixel (order number), so a sale counts once. Sent: products, amount, IP address, browser type and Meta's own cookie ids. Never sent: name, mobile number, address; nothing at all when the customer turned the Pixel off (privacy page).
+Needs the secret `META_TOKEN` in Cloudflare, Settings, Variables and secrets. Without it nothing is sent. Check: logged in on the Orders page, POST `{action:'meta-test', code:'TEST...'}` to `/api/orders`; the code is in Events Manager, Test events.
