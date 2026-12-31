@@ -6,6 +6,7 @@ import { hex, same, sign } from '../_lib/auth.js';
 import { vapid, sendAlerts, okEndpoint, devices } from '../_lib/push.js';
 import { KEY, decide, allReviews, photo } from '../_lib/reviews.js';
 import { earn } from '../_lib/points.js';
+import { TELLS, tellOrder, offerCount, sendOffer, offerTo, subOf } from '../_lib/customers.js';
 
 // SHA-256 of the one-time code that lets the owner choose the password. New code = new hash here; the code itself is never stored.
 const SETUP = '3a47ede45ac4375340f1ea82c65ae5051d09a202b971050a5cb5a83c55bbbb2a';
@@ -69,7 +70,7 @@ async function list(env, days) {
   for (const [k, m] of hand) { const v = await env.UTR_KV.get('ord:' + k, 'json'); if (v) out.push({ got: earn(v.amt), ...v, id: k, no: k, hand: true, ...pick(m) }); }
   return { orders: out.sort((a, b) => b.ts - a.ts), more };
 }
-const pick = m => ({ s: (m && m.s) || 'new', courier: (m && m.c) || '', track: (m && m.t) || '', w: (m && m.w) || '', h: (m && m.h) || {} });
+const pick = m => ({ s: (m && m.s) || 'new', courier: (m && m.c) || '', track: (m && m.t) || '', w: (m && m.w) || '', a: (m && m.a) || '', h: (m && m.h) || {} });
 
 // Price, stock, discount or name changed on the Orders page: send it to the Apps Script, which writes it in the Google Sheet.
 // The change is signed; the script asks us (/api/pay, action "check") whether the signature is right before it writes.
@@ -107,6 +108,7 @@ export async function onRequestGet({ request, env }) {
   // products with 2 or fewer left; only rows with a number in the Stock column are known
   if (P.get('stock')) { const S = await sheetData(env), all = [...S.rows].filter(x => x[1].stock != null); return json({ ok: S.ok, counted: all.length, low: all.filter(x => x[1].stock <= 2).map(x => ({ c: x[0], n: x[1].stock })).sort((a, b) => a.n - b.n || a.c.localeCompare(b.c)) }); }
   if (P.get('left')) { try { return json({ left: isTest(env) ? [] : await unpaid(env) }); } catch (e) { console.error('left:', e.status || '', e.message); return json({ error: 'gateway' }, 502); } }
+  if (P.get('offers')) return json({ n: await offerCount(env.UTR_KV), last: await env.UTR_KV.get('adm:offer', 'json') });
   if (P.get('reviews')) return json(await allReviews(env.UTR_KV));
   if (P.get('rphoto')) return photo(env.UTR_KV, P.get('rphoto'));
   const days = Math.min(180, Math.max(1, +P.get('days') || 30));
@@ -168,16 +170,23 @@ export async function onRequestPost({ request, env }) {
   if (b.action === 'set') {
     const ids = Array.isArray(b.ids) ? b.ids.slice(0, 40) : [];
     if (!ids.length || !STATES.includes(b.s) || ids.some(x => !/^(order_\w{6,40}|AT\d{7})$/.test(x))) return json({ error: 'input' }, 400);
-    const now = Date.now();
-    for (const id of ids) {
+    const now = Date.now(), nos = Array.isArray(b.nos) ? b.nos : [], told = [];
+    await Promise.all(ids.map(async (id, k) => {
       const r = await kv.getWithMetadata('ord:' + id), m = r.metadata || {};
       const h = { ...(m.h || {}) }; h[b.s] = h[b.s] && m.s === b.s ? h[b.s] : now;
       STATES.slice(STATES.indexOf(b.s) + 1).forEach(x => delete h[x]);
       const n = { ...m, s: b.s, h, c: b.courier != null ? t(b.courier, 40) : m.c || '', t: b.track != null ? t(b.track, 40) : m.t || '' };
-      if (m.w) n.w = [...m.w].filter(x => 'psd'.indexOf(x) < STATES.indexOf(b.s)).join('');
+      const upto = v => [...(v || '')].filter(x => 'psd'.indexOf(x) < STATES.indexOf(b.s)).join('');
+      if (m.w) n.w = upto(m.w);
+      // a = steps the customer already got as a message on the phone (only customers who asked for it)
+      n.a = b.s === 'cancelled' ? m.a || '' : upto(m.a);
+      const up = STATES.indexOf(b.s) > STATES.indexOf(m.s || 'new'), no = String(nos[k] || '');
+      if (TELLS.includes(b.s) && up && !n.a.includes(b.s[0]) && /^AT\d{7}$/.test(no)) {
+        try { if (await tellOrder(env, id, b.s, { no, courier: n.c, track: n.t })) { n.a += b.s[0]; told.push(id); } } catch (e) { console.error('tell:', e.message); }
+      }
       await kv.put('ord:' + id, r.value || '{}', { metadata: n });
-    }
-    return json({ ok: true, at: now });
+    }));
+    return json({ ok: true, at: now, told });
   }
   // WhatsApp was opened for this customer: p = packed, s = shipped, d = delivered
   if (b.action === 'told') {
@@ -185,6 +194,16 @@ export async function onRequestPost({ request, env }) {
     const r = await kv.getWithMetadata('ord:' + b.id), m = r.metadata || {}, w = m.w || '', x = b.s[0];
     if (!w.includes(x)) await kv.put('ord:' + b.id, r.value || '{}', { metadata: { ...m, w: w + x } });
     return json({ ok: true });
+  }
+  // Offer message to every customer who asked for offers. "me" = only this phone, to look at it first.
+  if (b.action === 'offer') {
+    const msg = { t: t(b.t, 60), b: t(b.b, 160), u: /^\/(#c=[\w-]{1,30}|p\/AT-[A-Z0-9]{2,4}-\d{1,4})?$/.test(b.u || '') ? b.u : '/', g: 'offer' };
+    if (/^\/?img\/[\w./-]{1,120}\.jpg$/.test(b.i || '') && !b.i.includes('..')) msg.i = '/' + b.i.replace(/^\//, '');
+    if (msg.t.length < 3 || msg.b.length < 3) return json({ error: 'input' }, 400);
+    if (b.me) { const s = subOf(env, b.me); return s ? json({ ok: true, sent: (await offerTo(env, s, msg)) === 'ok' ? 1 : 0 }) : json({ error: 'input' }, 400); }
+    const r = await sendOffer(env, msg, b.cursor ? String(b.cursor).slice(0, 600) : null), n = Math.max(0, Math.min(1e6, +b.sent || 0)) + r.sent;
+    if (!r.cursor) await kv.put('adm:offer', JSON.stringify({ t: msg.t, b: msg.b, u: msg.u, ts: Date.now(), sent: n }));
+    return json({ ok: true, ...r });
   }
   if (b.action === 'left') {
     if (!/^order_\w{6,40}$/.test(b.id) || !['t', 'x'].includes(b.s)) return json({ error: 'input' }, 400);

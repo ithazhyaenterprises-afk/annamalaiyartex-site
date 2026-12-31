@@ -112,3 +112,10 @@ Robots (Googlebot, Storebot and others) are left out of the Pixel, Clarity and A
 ## Not paid (customers who pressed PAY and stopped)
 Orders page, tab "Not paid": the last 7 days, one row for each mobile number, the latest try, 20 minutes after it (`LEFT_MS`). `unpaid()` in `functions/api/orders.js` reads it from Razorpay each time, so nothing about the customer is stored again; the address is not sent to the page. Someone who bought later is left out. KV `lft:<Razorpay order id>` holds only a mark for 10 days: t = WhatsApp opened, x = removed.
 The message (`leftText` in `orders/index.html`) carries `/#cart=AT-SFS-01.1_AT-KDS-01.1.5` (code.quantity.size): `cartFromLink()` in `index.html` fills the cart on any phone, because the Instagram browser and Chrome do not share a cart. The privacy policy says that we may send one such message.
+
+## Messages on customers' phones
+Free (Web Push), only for people who press a button on the website: "Send me order messages" (after paying and in My Orders) and "Send me offers" (below the products they looked at, and at the bottom of the page). The browser asks for permission only after that press.
+- `functions/api/push.js` saves the phone, `functions/_lib/customers.js` writes and sends the messages (6 languages), `sw.js` shows them. The text is locked for that phone (RFC 8291). KV: `cp:<id>` the phone, `cpo:<order id>` which phones follow an order (90 days), `adm:offer` the last offer.
+- Marking an order packed, shipped or delivered on the Orders page sends the message by itself ("Phone message sent"); WhatsApp then does not open for that customer. Other customers still get the WhatsApp message.
+- Orders page, Offers: one message to everyone who asked for offers, 40 phones at a time. Ideas in `IDEAS`, pages in `PAGES` (a new collection needs a line there).
+- iPhone: works only when the customer added the website to the Home Screen, so the buttons are hidden in a normal iPhone tab. The Instagram and Facebook in-app browsers have no such messages either.
