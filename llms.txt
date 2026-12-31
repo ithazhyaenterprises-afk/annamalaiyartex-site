@@ -1,0 +1,25 @@
+# ANNAMALAIYAAR TEX
+
+> Saree makers in Elampillai, Salem, Tamil Nadu, India. We sell semi silk, silk cotton and cotton sarees, couple combos (saree with matching vesti and shirt), men's vesti and shirt sets, and kids wear, directly on our own website.
+
+- Website: https://annamalaiyartex.pages.dev/
+- Prices are in Indian Rupees (INR). Free delivery all over India. Online payment only, no cash on delivery.
+- Every saree is 5.5 m with a 0.8 m blouse piece (not stitched).
+- No returns. A damaged item is exchanged when it is reported within 2 days of delivery with an unboxing video.
+- Address: #15/165-A, Salem Main Road, Elampillai, Salem 637502, Tamil Nadu, India. Open 9 am to 9 pm every day.
+- WhatsApp: +91 90806 90940. Email: annamalaiyaar280@gmail.com
+
+## Products
+- [All products with live price and stock](https://annamalaiyartex.pages.dev/products.txt): one line for each product, tab separated
+- [Product pages](https://annamalaiyartex.pages.dev/sitemap-products.xml): each page has price, stock, colour and photo as schema.org Product data
+
+## Guides
+- [How to choose a wedding saree](https://annamalaiyartex.pages.dev/guide/how-to-choose-a-wedding-saree/)
+- [Semi silk, silk cotton and cotton sarees](https://annamalaiyartex.pages.dev/guide/semi-silk-silk-cotton-cotton-sarees/)
+- [How to wash and keep sarees](https://annamalaiyartex.pages.dev/guide/how-to-wash-and-keep-sarees/)
+- [Same colour dress for the family](https://annamalaiyartex.pages.dev/guide/same-colour-dress-for-the-family/)
+- [Sarees for wedding gifts](https://annamalaiyartex.pages.dev/guide/sarees-for-wedding-gifts/)
+- [Elampillai sarees](https://annamalaiyartex.pages.dev/guide/elampillai-sarees/)
+
+## Policies
+- [Returns and exchange](https://annamalaiyartex.pages.dev/returns/)

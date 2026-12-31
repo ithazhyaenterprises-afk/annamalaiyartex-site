@@ -124,4 +124,5 @@ Free (Web Push), only for people who press a button on the website: "Send me ord
 Someone who left products in the cart and comes back 30 minutes later or more sees one bar with the photo, the total and "See cart" (`cartOld` in `index.html`). It goes away when they open the cart, add something or press ✕, and comes at most once in a visit. An unfinished order ("Continue order") always comes first. Clarity event: `CartBack`.
 
 ## Bing and IndexNow
+Bing Webmaster Tools is open since 31 Dec 2026 (owner's Google login). `BingSiteAuth.xml` and the `msvalidate.01` tag in `index.html` must stay. Both sitemaps are there. `llms.txt` is a short summary of the shop for AI search; keep it true when prices, delivery or policies change.
 `/api/orders`, action `indexnow` (owner login needed) sends every page of both sitemaps to IndexNow, which passes them to Bing and others. The key is public by design: the file `<key>.txt` in this folder must stay. Run it after adding products: log in to the Orders page and send `{action:'indexnow'}`.
