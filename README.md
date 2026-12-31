@@ -144,3 +144,7 @@ Needs the secret `META_TOKEN` in Cloudflare, Settings, Variables and secrets. Wi
 - Last order dates come from the usual delivery days (`DAYS`, Sundays not counted) and the 8 pm rule: `pgLast`. Computed for 2027: Tamil Nadu 9 January, up to 900 km 7, up to 1,600 km 6, farther 5, North East, J&K and islands 2.
 - Ask AI names only the Tamil Nadu date; for other places it mixed up the dates, so it sends the customer to the pincode check.
 - After Pongal: remove the line in `functions/api/ask.js`, and `#page=pongal` in `PAGES`/`IDEAS` of the Orders page. Next year: change `PGL`, `PONGAL` and the words `pg_left`.
+
+## UptimeRobot (tells the owner when the site is down)
+Free plan, checks every 5 minutes: the home page, `/api/pay` (must hold `"on":true`) and `/products.txt` (must hold `in_stock`). If one of these addresses or words changes, change it there too, or false alerts come.
+The check of `/api/pay` also starts `sweep()`, so a payment from a closed page is found within about 5 minutes even when nobody is on the site.
