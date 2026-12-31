@@ -15,7 +15,7 @@ const COL = ['royal', 'wedding', 'spacesilk', 'kalamkari', 'banarasi', 'kubera',
 const COLOUR = { red: 'R', maroon: 'M', pink: 'P', orange: 'O', yellow: 'Y', green: 'G', blue: 'B', purple: 'V', brown: 'N', black: 'K', white: 'W' };
 const FOR = ['wedding', 'festival', 'daily'], FAB = { 'semi silk': 'semi', 'silk cotton': 'sc', cotton: 'cot' };
 const MOTIF = ['elephant', 'horse', 'flower', 'bird', 'rose', 'leaf', 'checks', 'stripe', 'temple', 'butta', 'mango', 'dancer', 'peacock', 'lotus', 'tree'];
-const GO = ['track', 'orders', 'shipping', 'returns', 'sizes', 'wholesale', 'points', 'whatsapp'];
+const GO = ['track', 'orders', 'shipping', 'returns', 'sizes', 'wholesale', 'points', 'pongal', 'whatsapp'];
 
 // the letters the customer typed in decide the letters of the answer
 const LETTERS = [[/[\u0b80-\u0bff]/, 'Tamil, in Tamil letters'], [/[\u0900-\u097f]/, 'Hindi, in Hindi letters'], [/[\u0c00-\u0c7f]/, 'Telugu, in Telugu letters'], [/[\u0c80-\u0cff]/, 'Kannada, in Kannada letters'], [/[\u0d00-\u0d7f]/, 'Malayalam, in Malayalam letters']];
@@ -60,7 +60,7 @@ Facts:
 - Shop: #15/165-A, Salem Main Road, Elampillai, Salem 637502. Open 9 am to 9 pm every day, Sunday too. WhatsApp 90806 90940.
 - Wholesale for shops and resellers: go "wholesale".
 - We deliver in India. Whether we can send to another country: ask on WhatsApp.
-${o ? `- Mega Offer now: ${o.pct}% off all products till ${o.to}. The prices on the website already have it.` : '- No sale is running now.'}${x ? `\nThe customer is looking at this product: ${x.t} (${code}). ${x.d} "This" and "it" mean this product.` : ''}\n\nWrite "say" in ${tongue(q)}.`;
+${o ? `- Mega Offer now: ${o.pct}% off all products till ${o.to}. The prices on the website already have it.` : '- No sale is running now.'}${Date.now() < Date.UTC(2027, 0, 14, 18, 30) ? '\n- Pongal is on Friday 15 January 2027. So that it usually reaches before Pongal, order before 8 pm on: 9 January in Tamil Nadu, 7 January up to 900 km from Salem, 6 January up to 1,600 km, 5 January farther, 2 January for the North East, Jammu & Kashmir and islands. Never promise it; couriers are busy, so order early. For questions about Pongal dress or delivery before Pongal set go to "pongal" (there the customer can check the pincode).' : ''}${x ? `\nThe customer is looking at this product: ${x.t} (${code}). ${x.d} "This" and "it" mean this product.` : ''}\n\nWrite "say" in ${tongue(q)}.`;
 }
 
 function read(text) {

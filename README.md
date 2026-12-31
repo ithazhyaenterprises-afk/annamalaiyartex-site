@@ -136,3 +136,8 @@ Cloudflare Workers AI, binding `AI` in the Pages settings (added 31 Dec 2026). F
 ## Sales told to Meta by our server (Conversions API)
 `functions/_lib/meta.js`. The Pixel misses a sale when the customer pays and closes the page; the server then tells Meta (at once, or with the next visitor). Same event id as the Pixel (order number), so a sale counts once. Sent: products, amount, IP address, browser type and Meta's own cookie ids. Never sent: name, mobile number, address; nothing at all when the customer turned the Pixel off (privacy page).
 Needs the secret `META_TOKEN` in Cloudflare, Settings, Variables and secrets. Without it nothing is sent. Check: logged in on the Orders page, POST `{action:'meta-test', code:'TEST...'}` to `/api/orders`; the code is in Events Manager, Test events.
+
+## Pongal Special (till 15 January 2027)
+- Page `#page=pongal`; green band on the home page (`#pgb`), the announcement bar and Ask AI open it. The band hides itself when Pongal starts (`PGL`).
+- Last order dates come from the usual delivery days (`DAYS`, Sundays not counted) and the 8 pm rule: `pgLast`. Computed for 2027: Tamil Nadu 9 January, up to 900 km 7, up to 1,600 km 6, farther 5, North East, J&K and islands 2.
+- After Pongal: remove the line in `functions/api/ask.js`, and `#page=pongal` in `PAGES`/`IDEAS` of the Orders page. Next year: change `PGL`, `PONGAL` and the words `pg_left`.

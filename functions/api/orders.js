@@ -213,7 +213,7 @@ export async function onRequestPost({ request, env }) {
   }
   // Offer message to every customer who asked for offers. "me" = only this phone, to look at it first.
   if (b.action === 'offer') {
-    const msg = { t: t(b.t, 60), b: t(b.b, 160), u: /^\/(#c=[\w-]{1,30}|p\/AT-[A-Z0-9]{2,4}-\d{1,4})?$/.test(b.u || '') ? b.u : '/', g: 'offer' };
+    const msg = { t: t(b.t, 60), b: t(b.b, 160), u: /^\/(#c=[\w-]{1,30}|#page=pongal|p\/AT-[A-Z0-9]{2,4}-\d{1,4})?$/.test(b.u || '') ? b.u : '/', g: 'offer' };
     if (/^\/?img\/[\w./-]{1,120}\.jpg$/.test(b.i || '') && !b.i.includes('..')) msg.i = '/' + b.i.replace(/^\//, '');
     if (msg.t.length < 3 || msg.b.length < 3) return json({ error: 'input' }, 400);
     if (b.me) { const s = subOf(env, b.me); return s ? json({ ok: true, sent: (await offerTo(env, s, msg)) === 'ok' ? 1 : 0 }) : json({ error: 'input' }, 400); }
