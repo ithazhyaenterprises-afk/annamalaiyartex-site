@@ -1253,8 +1253,9 @@ const GAEV={ViewContent:'view_item',AddToCart:'add_to_cart',InitiateCheckout:'be
 function gaPage(){const u=location.origin+location.pathname+location.search;if(u===gaPg)return;gaPg=u;window.gtag('set',{page_location:u,page_title:document.title});window.gtag('event','page_view')}
 function gaStart(){if(gaUp||!CFG.ga||!adLet())return;gaUp=true;
   window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
-  window.gtag('js',new Date());window.gtag('set',{page_location:location.origin+location.pathname+location.search});
-  window.gtag('config',CFG.ga,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});gaPage();
+  window.gtag('js',new Date());gaPg=location.origin+location.pathname+location.search;window.gtag('set',{page_location:gaPg});
+  /* this line also sends the first page_view: Google sends it even with send_page_view:false, so never send a second one here */
+  window.gtag('config',CFG.ga,{allow_google_signals:false,allow_ad_personalization_signals:false});
   const go=()=>setTimeout(()=>{const e=document.createElement('script');e.async=true;e.src='https://www.googletagmanager.com/gtag/js?id='+CFG.ga;document.head.append(e)},1200);
   document.readyState==='complete'?go():addEventListener('load',go)}
 function ga(ev,d,id){try{if(!GAEV[ev]||!CFG.ga||!adLet())return;gaStart();if(ev==='ViewContent')gaPage();
