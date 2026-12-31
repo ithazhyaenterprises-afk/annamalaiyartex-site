@@ -163,6 +163,6 @@ The check of `/api/pay` also starts `sweep()`, so a payment from a closed page i
 
 ## A new saree in a collection
 1. Photos `img/`, `img/hq/`, `img/t/` with the next number; add the `hq` name to `HQ`.
-2. In `index.html`: `n` (and `prices`, when the price is different) in `CATS`, the colour letters at the end of its list in `COLR`, its design in `FAMS` and `DSG`. The fabric of a collection is in `FABS`; Fancy Saree is not there yet (the page says ask us). A new collection also needs a line in `CATS`, `CODE`, `OCC`, `COL` in `functions/api/ask.js` and `PAGES` in `orders/index.html`.
+2. In `index.html`: `n` (and `prices`, when the price is different) in `CATS`, the colour letters at the end of its list in `COLR`, its design in `FAMS` and `DSG`. The fabric of a collection is in `FABS`; Fancy Saree is not there yet (the page says ask us). A new collection also needs its code letters and photo name in the formula in G2 of the Google Sheet (`;"FNC","fancy"`), and a line in `CATS`, `CODE`, `OCC`, `COL` in `functions/api/ask.js` and `PAGES` in `orders/index.html`.
 3. Run `make_price.py`, `make_small.py`, `make_photo.py`, `make_feed.py`.
 4. Add a row in the Google Sheet (code, collection, name, price). Without a row the saree stays hidden. Never type in the Photo column: one formula fills the whole column, and anything typed there hides all photos in the Sheet.
