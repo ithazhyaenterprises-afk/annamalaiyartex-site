@@ -83,3 +83,10 @@ On the Orders page, Mark packed, Mark shipped (also a changed tracking number) a
 
 ## Contact for complaints
 The name is in `CFG.officer`. The direct phone number is typed on the Orders page (bottom of the order list) and kept in KV (`adm:help`); `/api/pay` action `track` gives it only together with a real order. Never write it in this repository.
+
+## Meta Pixel (which ads bring orders)
+
+`CFG.pixel` in `index.html` holds the dataset number "Annamalaiyaar Tex" (it is public, not a secret). Set it to `''` to turn the tracking off.
+Sent: page opened, product viewed, added to cart, checkout started, paid (only after Razorpay confirms), WhatsApp button pressed. Product codes are the same as in `/products.txt`, so they match the Meta catalogue.
+Never sent: name, mobile, address, order links (`#page=track`, `#page=orders`, `#review`). Automatic collection is off (`autoConfig` false). A visitor can turn it off on the Privacy policy page.
+Test on a local copy with `?pxtest=1`.

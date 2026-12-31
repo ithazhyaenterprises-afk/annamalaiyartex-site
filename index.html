@@ -1166,6 +1166,7 @@ const T=k=>(I18N[k]&&(I18N[k][LANG]||I18N[k].en))||k;
 
 /* ======= கடை விவரங்கள் — இங்கே மாற்றலாம் ======= */
 const CFG = {
+  pixel:'1404083694485724', // Meta Pixel (dataset "Annamalaiyaar Tex"): shows which ads bring orders. '' turns it off
   hot: ['vairaoosisoft','vairaoosi'],   // "Hot" badge வேண்டிய collection id-கள் அல்லது saree code-கள் (உதா: 'AT-KLM-03')
   mrpMarkup: 1.8,          // MRP = விலை × 1.8 (80% கூடுதல்) — சேலைகளுக்கு மட்டும்
   /* Mega Offer: starts and ends by itself (India time). pct = discount on every priced product */
@@ -1233,6 +1234,20 @@ const famOf=p=>P.filter(x=>x.fam&&x.fam===p.fam).sort((a,b)=>a.ageN-b.ageN);
 const dn=p=>p.fam?p.name.replace(/ – Design \d+$/,''):p.name;
 const AGES=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16];
 const bandOf=(p,a)=>p.bands&&p.bands.find(b=>a>=b[0]&&a<=b[1]);
+/* ======= Meta Pixel: products viewed, added, bought. No name, mobile or address. Off for: visitors who turned it off, order / review links, test sites ======= */
+const adNo=()=>{try{return localStorage.getItem('at_noads')==='1'}catch(e){return false}};
+const adHere=!/^(localhost|127\.)/.test(location.hostname)||/[?&]pxtest=1\b/.test(location.search);
+const adOk=()=>!!CFG.pixel&&!adNo()&&!navigator.globalPrivacyControl&&!/^#(review|page=(track|orders))/.test(location.hash)&&adHere;
+let adUp=false,adSeen='';
+function adStart(){if(adUp||!adOk())return;adUp=true;
+  if(!window.fbq){const n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};window._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];const e=document.createElement('script');e.async=true;e.src='https://connect.facebook.net/en_US/fbevents.js';document.head.append(e)}
+  fbq('set','autoConfig',false,CFG.pixel);fbq('init',CFG.pixel);fbq('track','PageView')}
+function ad(ev,d,id){try{if(!adOk())return;adStart();id?fbq('track',ev,d||{},{eventID:id}):fbq('track',ev,d||{})}catch(e){}}
+const adItem=(p,q,z)=>({content_type:'product',content_ids:[p.code],contents:[{id:p.code,quantity:q||1}],currency:'INR',value:(unitPrice(p,z)||0)*(q||1)});
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('a[href*="wa.me/"]'))ad('Contact');
+  const b=t.closest('[data-adt]');if(b){try{adNo()?localStorage.removeItem('at_noads'):localStorage.setItem('at_noads','1')}catch(x){}b.textContent=adTxt()}});
+const adTxt=()=>LANG==='ta'?(adNo()?'அணைக்கப்பட்டது. மீண்டும் இயக்க அழுத்தவும்':'இதை அணைக்கவும்'):(adNo()?'Turned off. Tap to turn on again':'Turn this off');
+if(document.readyState==='complete')setTimeout(adStart,300);else addEventListener('load',()=>setTimeout(adStart,300));
 const unitPrice=(p,sz)=>{sz=sz||p.ageN;const b=p.kids&&sz&&bandOf(p,+sz);if(!b)return p.price;return p.disc?Math.round(b[2]*(1-p.disc/100)):b[2]};
 const bandTxt=p=>(p.bands||[]).map(b=>`${b[0]}–${b[1]} ${T('yrs')}: ${rs(p.disc?Math.round(b[2]*(1-p.disc/100)):b[2])}`).join(' · ');
 const VGRP = [
@@ -1499,7 +1514,7 @@ $('#kchips').onclick=e=>{const ba=e.target.closest('[data-ka]');if(ba){kage=+ba.
 const inCart=id=>cart.filter(i=>i.id===id).reduce((s,i)=>s+i.q,0);
 const left=id=>{const p=byId(id);return p.stock==null?Infinity:p.stock-inCart(id)};
 const lowTxt=p=>p.stock>0&&p.stock<=3?`<div class="low">⚡ ${p.stock} ${T('left')} — ${T('sell_fast')}</div>`:'';
-function addToCart(id,q=1,size=''){if(!size){const pp=byId(id);if(pp&&pp.kids&&pp.ageN&&!pp.fam)size=String(pp.ageN)}q=Math.min(q,left(id));if(q<1)return false;const it=cart.find(i=>i.id===id&&(i.size||'')===size);it?it.q+=q:cart.push(size?{id,q,size}:{id,q});save();$('#cc').textContent=count();return true}
+function addToCart(id,q=1,size=''){if(!size){const pp=byId(id);if(pp&&pp.kids&&pp.ageN&&!pp.fam)size=String(pp.ageN)}q=Math.min(q,left(id));if(q<1)return false;const it=cart.find(i=>i.id===id&&(i.size||'')===size);it?it.q+=q:cart.push(size?{id,q,size}:{id,q});save();$('#cc').textContent=count();{const p=byId(id);if(p)ad('AddToCart',adItem(p,q,size))}return true}
 const withSize=(p,i)=>p.name+(i.size?(p.kids?' – Age '+i.size:' – Size '+i.size):'');
 /* only this item in the cart: go on to the address (or payment, when the address is saved); other items too: show the cart first */
 const buyGo=()=>{step='cart';openCart();if(cart.length===1&&$('#toForm'))$('#toForm').click()};
@@ -1572,7 +1587,7 @@ function openView(id,pre){
   document.body.classList.add('pv');
   $('#vclose').onclick=closeView;
   {const chk=async()=>{const v=$('#pin').value.trim(),o=$('#pinout');if(!/^[1-9]\d{5}$/.test(v)){o.textContent=T('pin_err');return}cust.pin=v;try{localStorage.setItem('at_pin',v)}catch(e){}const i=await pinInfo(v);if(!$('#pin')||$('#pin').value.trim()!==v)return;$('#pinout').innerHTML=i.nf?etaHTML(i):esc(T('pin_ok').replace('{pin}',(i.place?i.place+' ':'')+v).replace('{d}',i.d.join('–')))+`<br>🚚 ${T('eta')}: <b>${etaDates(i.d)}</b>`};$('#pinbtn').onclick=chk;$('#pin').onkeydown=e=>{if(e.key==='Enter')chk()};if($('#pin').value)chk()}
-  addRecent(p.id);
+  addRecent(p.id);if(adSeen!==p.code){adSeen=p.code;ad('ViewContent',adItem(p,1,vs))}
   if($('#sgbtn'))$('#sgbtn').onclick=()=>{$('#sgbox').hidden=!$('#sgbox').hidden};
   $('#vm').onclick=()=>{vq=Math.max(1,vq-1);$('#vqn').textContent=vq};
   $('#vp').onclick=()=>{if(vq<left(id))vq++;$('#vqn').textContent=vq};
@@ -1751,6 +1766,7 @@ function finishOrder({shot,utr,t0,paid,snap,rz}){
   const wl=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt)}`,amt=paid?paid.amount:total();t0=t0||Date.now();
   saveOrder({id:orderId,ts:Date.now(),utr:utr||'',pid:pid||'',rz:rz||'',total:amt,eta:(PINC[cust.pin]||{}).d||null,items:paid?snap.items:ordItems()});
   const got=paid&&!paid.test&&CFG.points.per100?earnOf(amt-((snap&&snap.gift)||0)):0;xtra={gift:false,msg:'',use:false,pts:xtra.pts};ptsAt=0;saveX();
+  if(paid&&!paid.test)ad('Purchase',{content_type:'product',content_ids:snap.items.map(i=>i.c),contents:snap.items.map(i=>({id:i.c,quantity:i.q})),num_items:snap.items.reduce((a,i)=>a+i.q,0),currency:'INR',value:amt},orderId);
   dropHold();
   $('#dt').textContent=T('thanks');
   $('#db').innerHTML=`<div class="okp" role="status"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 21-23"/></svg><h3>${T(paid?'rz_paid':shot?'shot_ok':'pay_ok')}</h3><p class="oa">${rs(amt)}</p><p>Order ID: <b>${esc(orderId)}</b>${paid?`<br>Payment ID: <b>${esc(pid)}</b>`:shot?'':`<br>UTR: <b>${esc(utr)}</b>`}</p>${PINC[cust.pin]?`<div class="etab">🚚 ${T('eta')}: <b>${etaDates(PINC[cust.pin].d)}</b></div>`:''}${got?`<p class="ptg">⭐ ${fillN('pt_got',got)}</p>`:''}${inbox?'':`<p>${T(paid?'rz_ok2':'pay_ok2')}</p>`}</div>
@@ -1778,7 +1794,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 $('#drawer').addEventListener('click',e=>{
   const t=e.target;
   if(t.dataset.d){const i=cart[+t.dataset.k];if(+t.dataset.d>0&&left(i.id)<1)return;i.q+=+t.dataset.d;if(i.q<1)cart.splice(+t.dataset.k,1);save();$('#cc').textContent=count();renderDrawer()}
-  else if(t.id==='toForm'){const a=!cust.name&&savedAddr();if(a){cust=a;goPay()}else{step='form';hold();renderDrawer()}}
+  else if(t.id==='toForm'){ad('InitiateCheckout',{content_type:'product',content_ids:ordItems().map(i=>i.c),num_items:cart.reduce((a,i)=>a+i.q,0),currency:'INR',value:total()});const a=!cust.name&&savedAddr();if(a){cust=a;goPay()}else{step='form';hold();renderDrawer()}}
   else if(t.id==='dlch'){step='form';hold();renderDrawer()}
   else if(t.id==='bk'){step=step==='pay'?'form':'cart';step==='form'?hold():dropHold();renderDrawer()}
   else if(t.id==='toPay'){
@@ -1910,9 +1926,9 @@ ta:()=>`<h2>திருப்பி அனுப்புதல் &amp; மா
 <ul><li><b>Return கிடையாது.</b></li><li><b>பொருள் சேதமடைந்து வந்தால் மட்டும் மாற்றித் தரப்படும்.</b></li><li>Delivery ஆன <b>2 நாளுக்குள்</b> WhatsApp-ல் தெரிவிக்கவும்.</li><li>Parcel திறப்பதிலிருந்து முழு <b>unboxing video</b> அவசியம்.</li><li>Video-வை சரிபார்த்த பின் மாற்றம் செய்து தருவோம்.</li></ul>
 <div class="box">WhatsApp: ${waL(CFG.whatsapp)}</div>`},
 privacy:{en:()=>`<h2>Privacy policy</h2>
-<ul><li>We ask for your name, mobile number and address only to deliver your order.</li><li>We do not sell your details. We share your address only with the courier who delivers your parcel.</li><li>You pay in your own UPI app or on the secure Razorpay payment page. We never see or store your card or bank details.</li><li>If you pay through Razorpay, your name, mobile number, address and order items are shared with Razorpay to process the payment.</li><li>Your cart, wishlist, My Orders list, language choice and your address for the next order are saved only in your own browser. You can untick this at checkout.</li><li>If you search by photo, the photo stays on your phone. It is not sent to us.</li><li>Your points are kept with your mobile number in a scrambled form.</li><li>If you search by voice, your browser turns your speech into text. We do not record or keep your voice.</li><li>If you write a review, the name, words and photos you send are shown to everyone on our website after we check them. Your order number, mobile number and address are never shown. To remove your review, tell us on WhatsApp.</li></ul>`,
+<ul><li>We ask for your name, mobile number and address only to deliver your order.</li><li>We do not sell your details. We share your address only with the courier who delivers your parcel.</li><li>You pay in your own UPI app or on the secure Razorpay payment page. We never see or store your card or bank details.</li><li>If you pay through Razorpay, your name, mobile number, address and order items are shared with Razorpay to process the payment.</li><li>Your cart, wishlist, My Orders list, language choice and your address for the next order are saved only in your own browser. You can untick this at checkout.</li><li>If you search by photo, the photo stays on your phone. It is not sent to us.</li><li>Your points are kept with your mobile number in a scrambled form.</li><li>If you search by voice, your browser turns your speech into text. We do not record or keep your voice.</li><li>If you write a review, the name, words and photos you send are shown to everyone on our website after we check them. Your order number, mobile number and address are never shown. To remove your review, tell us on WhatsApp.</li><li>We use the Meta Pixel to learn if our Facebook and Instagram ads work. It uses cookies and tells Meta which products are viewed, added to the cart and bought here, and the amount. We do not send your name, mobile number or address to Meta. <button type="button" class="lbtn" data-adt>${adTxt()}</button></li></ul>`,
 ta:()=>`<h2>தனியுரிமை</h2>
-<ul><li>உங்கள் பெயர், mobile எண், முகவரி — order-ஐ அனுப்ப மட்டுமே கேட்கிறோம்.</li><li>உங்கள் விவரங்களை விற்பதில்லை. Parcel-ஐ கொண்டு செல்லும் courier-க்கு மட்டும் முகவரி பகிரப்படும்.</li><li>Payment உங்கள் UPI app-லோ, Razorpay-ன் பாதுகாப்பான payment page-லோ நடக்கிறது. Card, bank விவரங்களை நாங்கள் பார்ப்பதும் இல்லை, சேமிப்பதும் இல்லை.</li><li>Razorpay மூலம் செலுத்தினால், payment-க்காக உங்கள் பெயர், mobile எண், முகவரி, order விவரம் Razorpay-உடன் பகிரப்படும்.</li><li>உங்கள் Cart, விருப்பப் பட்டியல், ஆர்டர் பட்டியல், மொழித் தேர்வு, அடுத்த order-க்கான முகவரி உங்கள் browser-ல் மட்டுமே சேமிக்கப்படும்.</li><li>நீங்கள் கருத்து எழுதினால், அதில் தரும் பெயர், கருத்து, photo ஆகியவை நாங்கள் பார்த்த பிறகு website-ல் எல்லோருக்கும் தெரியும். Order எண், mobile எண், முகவரி எப்போதும் தெரியாது. உங்கள் கருத்தை நீக்க WhatsApp-ல் சொல்லுங்கள்.</li></ul>`},
+<ul><li>உங்கள் பெயர், mobile எண், முகவரி — order-ஐ அனுப்ப மட்டுமே கேட்கிறோம்.</li><li>உங்கள் விவரங்களை விற்பதில்லை. Parcel-ஐ கொண்டு செல்லும் courier-க்கு மட்டும் முகவரி பகிரப்படும்.</li><li>Payment உங்கள் UPI app-லோ, Razorpay-ன் பாதுகாப்பான payment page-லோ நடக்கிறது. Card, bank விவரங்களை நாங்கள் பார்ப்பதும் இல்லை, சேமிப்பதும் இல்லை.</li><li>Razorpay மூலம் செலுத்தினால், payment-க்காக உங்கள் பெயர், mobile எண், முகவரி, order விவரம் Razorpay-உடன் பகிரப்படும்.</li><li>உங்கள் Cart, விருப்பப் பட்டியல், ஆர்டர் பட்டியல், மொழித் தேர்வு, அடுத்த order-க்கான முகவரி உங்கள் browser-ல் மட்டுமே சேமிக்கப்படும்.</li><li>நீங்கள் கருத்து எழுதினால், அதில் தரும் பெயர், கருத்து, photo ஆகியவை நாங்கள் பார்த்த பிறகு website-ல் எல்லோருக்கும் தெரியும். Order எண், mobile எண், முகவரி எப்போதும் தெரியாது. உங்கள் கருத்தை நீக்க WhatsApp-ல் சொல்லுங்கள்.</li><li>எங்கள் Facebook, Instagram விளம்பரங்கள் பயன் தருகின்றனவா என அறிய Meta Pixel பயன்படுத்துகிறோம். இது cookies பயன்படுத்தும். நீங்கள் பார்த்த, cart-ல் சேர்த்த, வாங்கிய பொருட்களும் தொகையும் Meta-வுக்குத் தெரியும். உங்கள் பெயர், mobile எண், முகவரியை Meta-வுக்கு அனுப்புவதில்லை. <button type="button" class="lbtn" data-adt>${adTxt()}</button></li></ul>`},
 terms:{en:()=>`<h2>Terms</h2>
 <ul><li>All prices are in Indian Rupees (₹).</li><li>An order is confirmed after your payment is received.</li><li>Saree colours may look slightly different on different phone and computer screens.</li><li>Returns and exchanges follow our Return &amp; exchange policy.</li><li>Points: ${CFG.points.per100} points for every ₹100 paid online. 1 point is ₹1 off a later order, up to ${CFG.points.maxPct}% of that bill. Points are valid for 1 year from your last order and cannot be changed into cash. We may change the points rules for future orders.</li><li>For any question, contact us on WhatsApp.</li></ul>
 <div class="box">${esc(CFG.payee)} · GSTIN: ${esc(CFG.gstin)}</div>`,
