@@ -12,7 +12,7 @@ with sync_playwright() as pw:
     b = pw.chromium.launch(); pg = b.new_page(); base = f'http://127.0.0.1:{srv.server_port}/'
     pg.route('**/*', lambda r: r.fulfill(body=page, content_type='text/html') if r.request.url == base else r.continue_() if '127.0.0.1' in r.request.url else r.abort())
     pg.goto(base); pg.wait_for_function('window.__AT')
-    P = pg.evaluate("""()=>__AT.P.map(p=>({c:p.code,n:p.name,cat:p.cat,k:p.kind,kids:!!p.kids,a:p.ageN||0,fam:p.fam||'',cf:p.cf||'',co:p.co||'',combo:isCombo(p),fab:FABC[p.cat]||DFAB[p.dz]||'',g:DSG[p.dz]||DSG[p.code]||{m:[],b:'-'},dz:p.dz||'',base:p.base||0,hide:!!p.hideList}))""")
+    P = pg.evaluate("""()=>__AT.P.map(p=>({c:p.code,n:p.name,cat:p.cat,k:p.kind,kids:!!p.kids,two:!!p.two,a:p.ageN||0,fam:p.fam||'',cf:p.cf||'',co:p.co||'',combo:isCombo(p),fab:FABC[p.cat]||DFAB[p.dz]||'',g:DSG[p.dz]||DSG[p.code]||{m:[],b:'-'},dz:p.dz||'',base:p.base||0,hide:!!p.hideList}))""")
     EN = pg.evaluate("()=>Object.fromEntries(Object.entries(I18N).filter(([k])=>/^(co|mo|bd)_/.test(k)).map(([k,v])=>[k,v.en]))"); SZ = pg.evaluate('()=>SIZES'); L1, L2 = pg.evaluate('()=>[CFG.sareeLength,CFG.blouseLength]'); b.close()
 IT = json.load(open(os.path.join(root, 'data', 'items.json'))); FAB = {'semi': 'Semi silk', 'sc': 'Silk cotton', 'cot': 'Cotton'}; END = 'Free shipping all over India, sent directly by the maker in Elampillai, Salem.'
 OUT = {}; seen = {}
@@ -30,6 +30,9 @@ for p in P:
     elif p['combo']:
         t = core.replace('Couple Combo (Saree + Vesti + Shirt)', f'{one} Couple Combo, Saree + Vesti + Shirt'.strip()) + no; x.update(p='Couple Combo', y='o', g='unisex', a='adult', z=f'{SZ[0]}-{SZ[-1]}' if p['cat'] == 'combo' else 'Free Size')
         x['d'] = f'Matching set for a couple: one saree ({fab.lower()}, {L1}, with {L2} blouse piece, not stitched), one shirt and one vesti. Colour: {col}. {END}' if fab else f'Matching set for a couple: one saree with blouse piece, one shirt and one vesti. Colour: {col}. {END}'
+    elif p['two']:
+        t = f'{core}, {" and ".join(cols)}, 2 Sarees with Blouse Pieces{no}'; x.update(p='Sarees > ' + IT[c][2].replace(' Saree', ''), y='s', g='female', a='adult', z='Free Size')
+        x['d'] = f'Set of 2 sarees, both as in the photo. Each saree is {L1} long, with a {L2} blouse piece (not stitched). Colours: {" and ".join(cols)}. {END}'
     else:
         t = core if p['cat'] == 'royal' else f'{one} {core}'.strip(); t += ('' if p['cat'] == 'royal' else ' Piece' if core.endswith('Blouse') else ' and Blouse Piece' if ' with ' in core else ' with Blouse Piece') + no; x.update(p='Sarees > ' + IT[c][2].replace(' Saree', ''), y='s', g='female', a='adult', z='Free Size')
         zari = not (p['cat'] in ('digital', 'fancy', 'narayana', 'spacesilk') or re.match(r'^(d\d+|n[12]|sp)$', p['dz']))
