@@ -27,6 +27,28 @@ const t = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice
 
 const withRates = (items, r) => { r = String(r || '').split(',').map(Number); return r.length === items.length && r.every(x => x > 0) ? items.map((i, k) => ({ ...i, r: r[k] })) : items; };
 
+// Customers who pressed PAY in the last 7 days and did not finish. Comes from Razorpay each time; we do not store the customer again.
+// KV "lft:<Razorpay order id>" keeps only a mark for 10 days: t = WhatsApp opened, x = taken off the list.
+async function unpaid(env, days = 7) {
+  const now = Date.now(), from = Math.floor(now / 1000) - days * 86400, wait = +(env.LEFT_MS || 1200000), all = [], bought = {}, marks = new Map(), seen = new Set(), out = [];
+  const ph = v => String(v || '').replace(/\D/g, '').slice(-10), bk = (p, at) => { if (p) bought[p] = Math.max(bought[p] || 0, at); };
+  for (let p = 0; p < 5; p++) { const l = (await rzp(env, `/orders?count=100&skip=${p * 100}&from=${from}`)).items || []; all.push(...l); if (l.length < 100) break; }
+  let cur; do { const r = await env.UTR_KV.list({ prefix: 'lft:', cursor: cur }); r.keys.forEach(k => marks.set(k.name.slice(4), (k.metadata || {}).s)); cur = r.list_complete ? null : r.cursor; } while (cur);
+  const hand = (await env.UTR_KV.list({ prefix: 'ord:AT' })).keys.filter(k => ((k.metadata || {}).ts || 0) >= from * 1000).slice(-50);
+  for (const k of hand) { const v = await env.UTR_KV.get(k.name, 'json'); if (v) bk(ph(v.phone), k.metadata.ts); }
+  const paid = o => o.amount_paid > 0 || o.status === 'paid';
+  all.forEach(o => paid(o) && bk(ph((o.notes || {}).phone), o.created_at * 1000));
+  for (const o of all.sort((a, b) => b.created_at - a.created_at)) {
+    const n = o.notes || {}, p = ph(n.phone), ts = o.created_at * 1000, items = itemsOf(n);
+    if (paid(o) || o.created_at < from || !/^AT\d{7}$/.test(o.receipt || '') || !/^[6-9]\d{9}$/.test(p) || !items.length || (bought[p] || 0) >= ts) continue;
+    if (now - ts < wait) { seen.add(p); continue; } // may still be paying
+    if (seen.has(p)) continue; seen.add(p); // one row for each customer: the latest try
+    if (marks.get(o.id) === 'x') continue;
+    out.push({ id: o.id, no: o.receipt, ts, amt: o.amount / 100, name: n.name || '', phone: p, pin: n.pincode || '', items: withRates(items, n.rates), tried: o.status === 'attempted', told: marks.get(o.id) === 't' });
+  }
+  return out;
+}
+
 async function list(env, days) {
   const out = [], from = Math.floor(Date.now() / 1000) - days * 86400;
   const st = new Map(); let cur;
@@ -84,6 +106,7 @@ export async function onRequestGet({ request, env }) {
   const P = new URL(request.url).searchParams;
   // products with 2 or fewer left; only rows with a number in the Stock column are known
   if (P.get('stock')) { const S = await sheetData(env), all = [...S.rows].filter(x => x[1].stock != null); return json({ ok: S.ok, counted: all.length, low: all.filter(x => x[1].stock <= 2).map(x => ({ c: x[0], n: x[1].stock })).sort((a, b) => a.n - b.n || a.c.localeCompare(b.c)) }); }
+  if (P.get('left')) { try { return json({ left: isTest(env) ? [] : await unpaid(env) }); } catch (e) { console.error('left:', e.status || '', e.message); return json({ error: 'gateway' }, 502); } }
   if (P.get('reviews')) return json(await allReviews(env.UTR_KV));
   if (P.get('rphoto')) return photo(env.UTR_KV, P.get('rphoto'));
   const days = Math.min(180, Math.max(1, +P.get('days') || 30));
@@ -162,6 +185,10 @@ export async function onRequestPost({ request, env }) {
     const r = await kv.getWithMetadata('ord:' + b.id), m = r.metadata || {}, w = m.w || '', x = b.s[0];
     if (!w.includes(x)) await kv.put('ord:' + b.id, r.value || '{}', { metadata: { ...m, w: w + x } });
     return json({ ok: true });
+  }
+  if (b.action === 'left') {
+    if (!/^order_\w{6,40}$/.test(b.id) || !['t', 'x'].includes(b.s)) return json({ error: 'input' }, 400);
+    await kv.put('lft:' + b.id, '', { metadata: { s: b.s }, expirationTtl: 864000 }); return json({ ok: true });
   }
   if (b.action === 'add') {
     const no = 'AT' + Date.now().toString().slice(-7), o = { ts: Date.now(), amt: Math.max(0, Math.round(+b.amt || 0)), name: t(b.name, 80), phone: t(b.phone, 20).replace(/\D/g, '').slice(-10), addr: t(b.addr, 300), pin: t(b.pin, 6), items: String(b.items || '').toUpperCase().split(/[\n,;]+/).map(x => t(x, 60)).filter(Boolean).slice(0, 40).map(x => { const m = x.match(/^(.*?)(?:\s*X\s*(\d{1,3}))?$/); return { c: m[1].trim(), z: '', q: +(m[2] || 1) }; }) };
